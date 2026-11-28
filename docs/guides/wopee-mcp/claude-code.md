@@ -52,13 +52,15 @@ The first time Claude Code starts in the repository, it asks whether to use the 
 
 ## Connect without a key (remote server)
 
-On Wopee.io cloud, Claude Code can use the remote server instead, with no key in any file:
+On Wopee.io cloud, Claude Code can use the remote server instead, with no key in any file. The one-prompt setup above (`@wopee-io/init` 1.4.0 or newer) writes this entry to `.mcp.json` for you; to add it yourself:
 
 ```shell
 claude mcp add --transport http wopee https://mcp.wopee.io/mcp
 ```
 
-Run `/mcp`, select `wopee` and authenticate. In the browser, pick the project and **Read only** or **Read and write**, then **Allow**. Details: [Remote server (OAuth)](index.md#remote-server-oauth). The test SDKs and CI still need the key from the steps above.
+Start Claude Code in the repository and choose **Use this MCP server** if it asks. Then run `/mcp`, select `wopee` and **Authenticate**. In the browser, pick the project (with the one-prompt setup, the one you approved the pairing for) and **Read only** or **Read and write**, then **Allow**. Running tests needs **Read and write**: a read-only connection lists only the tools that read. Details: [Remote server (OAuth)](index.md#remote-server-oauth).
+
+The test SDKs and CI do not use this sign-in. They read `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID`, which the one-prompt setup writes to the git-ignored `.env`, or which you set as in the steps above.
 
 ## Claude Code MCP config file location
 
@@ -134,6 +136,8 @@ Then name the server in your prompt: "Use wopee-admin to run the login test".
 | --- | --- |
 | `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | Claude Code was started from a shell without the variables. Export them (or `source .env` as above) and start `claude` again |
 | `claude mcp list` shows **✘ Failed** | Run `npx -y wopee-mcp` in the same shell to see the error. Usually Node.js is older than 20.18 or `npx` is not on the `PATH` |
+| `/mcp` shows `wopee` as needing authentication | The remote server is not signed in yet. Select `wopee`, **Authenticate** and approve in the browser |
+| Connected to the wrong project, or no tools that run tests | Disconnect it under **More** › **Settings** › **MCP Connections**, then authenticate again in `/mcp` with the right project and **Read and write** |
 | The server is missing in `/mcp` | You declined the project server on first start. Run `claude mcp reset-project-choices` and start again |
 | `-e` swallowed the server name | Put the name before the `-e` options, as in the command above |
 | Answers stop before the verdict | Runs take minutes. Ask "Check the Wopee.io run again" |
