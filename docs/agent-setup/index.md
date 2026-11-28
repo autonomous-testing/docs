@@ -2,7 +2,7 @@
 title: Set up Wopee.io with your coding agent
 description: Set up Wopee.io in a repository with npx -y @wopee-io/init@latest, run by you or Claude Code, Cursor, Copilot, Codex or OpenCode. What it changes, manual setup.
 type: How-to
-updated: 23 November 2026
+updated: 28 November 2026
 ---
 
 # Set up Wopee.io with your coding agent
@@ -39,7 +39,7 @@ The command configures Claude Code, Cursor, GitHub Copilot in VS Code, OpenAI Co
     The app must be reachable from the internet, because the tests run on Wopee.io's cloud runners. `localhost` does not work: [expose it with a tunnel or use a deployed URL](../guides/test-localhost.md).
 
 - **Project admin rights.** Only project admins can approve the pairing, because it creates a project API key. See [Find your API key and project UUID](../guides/api-keys.md).
-- **An agent that runs local (stdio) MCP servers.** For a client that takes only remote MCP servers, use the [remote server](../guides/wopee-mcp/index.md#remote-server-oauth) instead.
+- **An MCP client.** On Wopee.io Cloud, the command gives Claude Code the hosted [remote server](../guides/wopee-mcp/index.md#remote-server-oauth) and the other agents the local (stdio) server. For another client that takes only remote MCP servers, add the remote server yourself.
 
 ## What the agent does
 
@@ -47,18 +47,23 @@ The command configures Claude Code, Cursor, GitHub Copilot in VS Code, OpenAI Co
 2. **Detects your setup and shows a plan.** It works out the client, the operating system and the repository, then lists what will change and waits for your yes.
 3. **Checks Node.js.** `node --version` only reads. New to Wopee.io? It gives you the sign-up link first, because the pairing needs a project you administer.
 4. **Runs `npx -y @wopee-io/init@latest`.** The command returns within seconds with a link and three words, for example `brave-otter-42`. The agent shows you both and waits for you.
-5. **You approve in Commander.** Check that the words match, pick the project and click **Approve**, then tell the agent you approved. It runs `npx -y @wopee-io/init@latest --resume`, which receives a new, named API key, encrypted to the command, and writes the files. Then you restart or reload the agent.
-6. **Checks the connection.** It calls `wopee_setup_check` (or `wopee_fetch_test_inventory`), which only reads, and reports your project with its analyses and test cases. A new project with zero tests counts as a success.
+5. **You approve in Commander.** Check that the words match, pick the project and click **Approve**, then tell the agent you approved. It runs `npx -y @wopee-io/init@latest --resume`, which receives a new, named API key, encrypted to the command, and writes the files. Then you restart or reload the agent. Claude Code also signs in once: run `/mcp`, choose `wopee` and **Authenticate**, then in Commander pick the same project, **Read only** or **Read and write**, and click **Allow**.
+6. **Checks the connection.** It calls `wopee_setup_check` and, where the check gives no counts, `wopee_fetch_test_inventory`. Both only read. It reports your project with its analyses and test cases. A new project with zero tests counts as a success.
 7. **Offers one test run.** Runs use Wopee.io's cloud runners and your plan, so it starts one only after you say yes. See [Your first test from your coding agent](../guides/wopee-mcp/first-test.md).
 8. **Reports.** A short summary: what changed, where the key lives, the check result and how to undo the setup.
 
 ## What it changes
 
-The command writes `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` to `.env` (or to `.env.local` when the repository has one), adds that file to `.gitignore`, and adds one MCP server entry named `wopee` with **no key in it**. `wopee-mcp` reads the key from the env file itself.
+The command writes `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` to `.env` (or to `.env.local` when the repository has one), adds that file to `.gitignore`, and adds one MCP server entry named `wopee` with **no key in it**:
+
+- **Claude Code on Wopee.io Cloud** gets the hosted server, `https://mcp.wopee.io/mcp`. It needs no key: Claude Code signs in through your browser after the restart.
+- **The other agents**, and every agent on a dedicated or self-hosted instance, get the local `wopee-mcp`, which reads the key from the env file itself.
+
+The env file is written in both cases, because the test SDKs and CI read the key from it.
 
 | Client | File it writes |
 | --- | --- |
-| Claude Code | `.mcp.json` in the repository |
+| Claude Code | `.mcp.json` in the repository (the hosted server on Wopee.io Cloud) |
 | Cursor | `.cursor/mcp.json` |
 | GitHub Copilot in VS Code | `.vscode/mcp.json` |
 | OpenCode | `opencode.json` |
@@ -72,7 +77,7 @@ It never:
 - asks for the API key in the chat, reads your `.env` file or writes the key into a committed file;
 - uses `sudo`, pipes a download into a shell (`curl | bash`), installs with `--yes`, edits your shell profile or turns off TLS checks;
 - starts an analysis or a test run without your yes;
-- contacts hosts other than wopee.io, docs.wopee.io, cmd.wopee.io, api.wopee.io and the npm registry.
+- contacts hosts other than wopee.io, docs.wopee.io, cmd.wopee.io, api.wopee.io, mcp.wopee.io and the npm registry.
 
 ## Your API key stays out of the chat
 
@@ -95,6 +100,14 @@ It opens the approval page in your browser and asks which agents to configure. Y
 Or add the server for your client yourself, with the values in your environment:
 
 ### Claude Code
+
+On Wopee.io Cloud, add the hosted server, then run `/mcp`, choose `wopee` and **Authenticate**. No key is needed for MCP:
+
+```shell
+claude mcp add --transport http wopee https://mcp.wopee.io/mcp
+```
+
+Or the local server, with the values in your environment:
 
 ```shell
 claude mcp add --scope project wopee -e 'WOPEE_API_KEY=${WOPEE_API_KEY}' -e 'WOPEE_PROJECT_UUID=${WOPEE_PROJECT_UUID}' -- npx -y wopee-mcp
@@ -158,7 +171,7 @@ How many tests do I have in Wopee.io, and which ones have never run?
 
 ## Undo
 
-- **Claude Code:** `claude mcp remove wopee --scope project` (or `--scope user`).
+- **Claude Code:** `claude mcp remove wopee --scope project` (or `--scope user`). If it signed in to the hosted server, also disconnect it under **More** › **Settings** › **MCP Connections**.
 - **OpenAI Codex:** delete the `[mcp_servers.wopee]` table from `~/.codex/config.toml`.
 - **Other clients:** delete the `wopee` entry from the config file.
 - Remove the `WOPEE_*` lines from `.env`.
