@@ -58,7 +58,7 @@ On Wopee.io cloud, Claude Code can use the remote server instead, with no key in
 claude mcp add --transport http wopee https://mcp.wopee.io/mcp
 ```
 
-Start Claude Code in the repository and choose **Use this MCP server** if it asks. Then run `/mcp`, select `wopee` and **Authenticate**. In the browser, pick the project (with the one-prompt setup, the one you approved the pairing for) and **Read only** or **Read and write**, then **Allow**. Running tests needs **Read and write**: a read-only connection lists only the tools that read. Details: [Remote server (OAuth)](index.md#remote-server-oauth).
+Start Claude Code in the repository. If it asks about the new MCP server, choose **Use this MCP server** (the cursor starts on **Continue without using this MCP server**). Then run `/mcp`, select `wopee` and **Authenticate**. In the browser, pick the project (with the one-prompt setup, the one you approved the pairing for) and **Read only** or **Read and write**, then **Allow**. Running tests needs **Read and write**: a read-only connection lists only the tools that read. Details: [Remote server (OAuth)](index.md#remote-server-oauth).
 
 The test SDKs and CI do not use this sign-in. They read `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID`, which the one-prompt setup writes to the git-ignored `.env`, or which you set as in the steps above.
 

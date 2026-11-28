@@ -48,7 +48,7 @@ The command configures Claude Code, Cursor, GitHub Copilot in VS Code, OpenAI Co
 3. **Checks Node.js.** `node --version` only reads. New to Wopee.io? It gives you the sign-up link first, because the pairing needs a project you administer.
 4. **Runs `npx -y @wopee-io/init@latest`.** The command returns within seconds with a link and three words, for example `brave-otter-42`. The agent shows you both and waits for you.
 5. **You approve in Commander.** Check that the words match, pick the project and click **Approve**, then tell the agent you approved. It runs `npx -y @wopee-io/init@latest --resume`, which receives a new, named API key, encrypted to the command, and writes the files. Then you restart or reload the agent. Claude Code also signs in once: run `/mcp`, choose `wopee` and **Authenticate**, then in Commander pick the same project, **Read only** or **Read and write**, and click **Allow**.
-6. **Checks the connection.** It calls `wopee_setup_check` (or `wopee_fetch_test_inventory`), which only reads, and reports your project with its analyses and test cases. A new project with zero tests counts as a success.
+6. **Checks the connection.** It calls `wopee_setup_check` and, where the check gives no counts, `wopee_fetch_test_inventory`. Both only read. It reports your project with its analyses and test cases. A new project with zero tests counts as a success.
 7. **Offers one test run.** Runs use Wopee.io's cloud runners and your plan, so it starts one only after you say yes. See [Your first test from your coding agent](../guides/wopee-mcp/first-test.md).
 8. **Reports.** A short summary: what changed, where the key lives, the check result and how to undo the setup.
 
