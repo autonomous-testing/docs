@@ -308,7 +308,7 @@ Tools: `wopee_fetch_variables` (`PROJECT`) → `wopee_update_variables`. Variabl
 
 ## Tools reference
 
-All 15 tools work in the project set by `WOPEE_PROJECT_UUID`. **Write** tools change data in your project; let your agent ask before it calls them.
+A coding agent gets 15 tools, with a project key or with the [remote server](#remote-server-oauth) and **Read and write**: every tool below except the two chat tools. A **Read only** connection gets the 8 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
 
 | Tool | What it does | Access | Timing |
 | --- | --- | --- | --- |
@@ -325,8 +325,10 @@ All 15 tools work in the project set by `WOPEE_PROJECT_UUID`. **Write** tools ch
 | `wopee_fetch_variables` | Reads run-time variables at project or analysis level | read | seconds |
 | `wopee_update_variables` | Adds or overwrites run-time variables (merge, no delete) | write | seconds |
 | `wopee_create_github_issue` | Files a GitHub issue in the project's connected repository, with run evidence when given a run UUID | write | seconds |
-| `wopee_send_chat_message` | Posts to the project chat. For the in-app chat only; not available with a project API key | write | seconds |
-| `wopee_read_chat_history` | Reads the project chat. For the in-app chat only; not available with a project API key | read | seconds |
+| `wopee_send_chat_message` | Posts to the project chat. Only inside Commander's Assistant; not offered with a project key or the remote server | write | seconds |
+| `wopee_read_chat_history` | Reads the project chat. Only inside Commander's Assistant; not offered with a project key or the remote server | read | seconds |
+| `wopee_setup_check` | Checks the connection: the project, its app URL, the plan and steps left, and a Commander link. With a key, names the problem when the key belongs to another project or is rejected | read | seconds |
+| `wopee_search_docs` | Searches docs.wopee.io and returns the matching sections with their page URL | read | seconds |
 
 `wopee_generate_artifact` types: `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES_WITH_TEST_CASES`, `TEST_CASES`, `TEST_CASE_STEPS`, `REUSABLE_TEST_CASES`, `REUSABLE_TEST_CASE_STEPS`. Generate in order: app context, then user stories, then test cases, then steps.
 
