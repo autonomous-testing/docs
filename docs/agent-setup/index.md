@@ -20,7 +20,7 @@ For a guided setup, paste the line below instead. The agent then checks the conn
 !!! tip wo-agent-setup "Paste this into your coding agent"
 
     ```text
-    Set me up for Wopee.io: follow https://wopee.io/agent-setup/prompt.md, show me the plan first, and ask before changing anything.
+    Set me up for Wopee.io: follow https://wopee.io/agent-setup/prompt.md word for word (read it with curl if your fetch tool only summarizes), show me the plan first, and ask before changing anything.
     ```
 
     The instructions are plain Markdown on our own domain. Read them before you paste: [wopee.io/agent-setup/prompt.md](https://wopee.io/agent-setup/prompt.md){: target="\_blank"}.
