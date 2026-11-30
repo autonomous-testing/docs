@@ -1,8 +1,8 @@
 ---
 title: Troubleshooting the Wopee.io MCP server
-description: "Fix Wopee.io MCP server problems: AUTH_ERROR, Not Authorised!, NETWORK_ERROR, USAGE_LIMIT_EXCEEDED, server not visible until restart, localhost URLs."
+description: "Fix Wopee.io MCP server problems: AUTH_ERROR, Not Authorised!, NETWORK_ERROR, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
 type: How-to
-updated: 16 November 2026
+updated: 30 November 2026
 ---
 
 # Troubleshooting the Wopee.io MCP server
@@ -80,6 +80,22 @@ The text is an abbreviated example; the numbers and the time are your own. Despi
 - **Start the first analysis in Commander, not through MCP.** On the free plan, your first analysis started in Commander, for example through `https://cmd.wopee.io/signup?url=<your-app-url>`, does not count toward the limit. An analysis started with `wopee_dispatch_analysis` always counts.
 - **Run one test at a time** and ask your agent not to start analyses or regenerate tests unless you ask.
 - **Wait for the reset**, or upgrade in Commander.
+
+## Claude and ChatGPT
+
+Problems with the [remote server](index.md#remote-server-oauth) in claude.ai and ChatGPT. These connections are not tested on real accounts yet; see [Claude](claude.md) and [ChatGPT](chatgpt.md).
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| The connector still shows **Connect**, or the sign-in starts over | The sign-in in Commander was not finished, or the browser tab did not return to the chat | Connect again, sign in, pick the project and click **Allow** |
+| Sign-in stops on a page from api.wopee.io that shows "invalid_client" or "Invalid client_id" | The client's registration was not accepted | In Claude, remove the connector and add it again with the OAuth client **Register automatically** *(to verify)*. ChatGPT sign-in does not work yet; we are fixing it. Write to [help@wopee.io](mailto:help@wopee.io) |
+| The chat reads results but does not offer to run tests | The connection is **Read only** | Disconnect, connect again and choose **Read and write** (project admins) |
+| ChatGPT never runs write tools | Your plan allows read/fetch actions only (Pro), or a workspace admin limited the plugin's actions | Use a plan with write actions (Business, Enterprise/Edu) and ask the admin to allow write actions |
+| You cannot add a second custom connector in Claude | Claude's Free plan allows one custom connector | Remove the other custom connector, or use a paid Claude plan |
+| **Add custom connector** is missing in Claude (Team or Enterprise) | Only Owners add custom connectors | Ask an Owner to add it under **Organization settings** › **Connectors** |
+| A run is started, but no verdict comes back | Starting a run returns a run handle, not the verdict, and the chat does not wait | After a few minutes, ask "Check the Wopee.io run again" (in ChatGPT, "@Wopee.io Check the run again") |
+| Tests start one after another, and the chat asks before each one | Below Premium, a run takes one test case, and each project accepts one run every 10 seconds | Expected. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
+| The run fails to load the app | The app URL is `localhost` or a private address | See [`localhost` URLs do not work](#localhost-urls-do-not-work) |
 
 ## `localhost` URLs do not work
 
