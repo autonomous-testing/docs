@@ -15,12 +15,16 @@ nav:
       - Quickstart: ai-agent.md
       - Agent setup: agent-setup/index.md
       - "Can the agent reach your app?": guides/test-localhost.md
+      - Demo apps: get-started/demo-apps.md
+      - Plans and limits: get-started/plans-and-limits.md
       - API key and project UUID: guides/api-keys.md
       - Writing good prompts: concepts/prompting-guidelines.md
       - Pilot projects: pilot-projects.md
   - First green test:
       - Test an app behind a login: first-green-test/test-behind-a-login.md
       - Read your first results: first-green-test/read-your-first-results.md
+      - After your first analysis: first-green-test/after-your-first-analysis.md
+      - Test a live app safely: first-green-test/test-a-live-app-safely.md
   - Integrations:
       - Your own tests: visual-testing.md
       - Playwright: playwright-visual-testing.md
@@ -165,11 +169,15 @@ plugins:
           - "ai-agent.md": "create a project, let the AI agent explore your app and generate tests, read the verdicts, schedule a test plan"
           - "guides/test-localhost.md": "can the agent reach your app: check from outside your network, Commander's URL check messages (The app returned an error or is not reachable; This address is on a private network), Create anyway, Starting URL unreachable; localhost, internal DNS, non-standard port or IP allowlist, Vercel and Netlify deployment protection (Protection Bypass for Automation query parameter), Cloudflare and CAPTCHA test keys, basic auth (BASIC_AUTH_USER, BASIC_AUTH_PASSWORD), API host or store page instead of the app, test only apps you own; deployed staging or preview URL, Cloudflare quick tunnel (cloudflared tunnel --url), ngrok and its free-plan warning page, dev-server allowed hosts (Vite, Next.js, webpack), keep the tunnel up for runs, change the project URL (More › Settings › General › Change), test account, security"
           - "agent-setup/index.md": "set up Wopee.io testing for a repository with your coding agent: npx -y @wopee-io/init@latest and its browser pairing, the copy line, what it changes, prerequisites, manual setup, how the API key stays out of the chat"
+          - "get-started/demo-apps.md": "the E-shop, Website and Banking demos, why demo tests go red (Website demo planted bugs: Lorem ipsum, password in the URL; Banking demo frozen 2019-2021 data; SauceDemo test problems and problem_user), demos use the free first analysis and one of 2 open projects, move on to your own app, set the test account before or after the first exploration"
+          - "get-started/plans-and-limits.md": "free plan never expires (older accounts see Free Trial), 50 steps every 5 hours, refused below 5 steps, what a step is, the fixed 5-hour window, usage boosts, only the analysis started from NEW PROJECT is free (a demo uses it), 2 open projects including demos and locked projects, paid plans Starter 150 / Basic 500 / Premium 1,000 steps, several tests in one start only on Premium and Enterprise, free-plan tips"
           - "guides/api-keys.md": "find WOPEE_PROJECT_UUID and generate WOPEE_API_KEY (More › Settings › API Keys), admin only, shown once, rotation"
           - "glossary.md": "projects, baselines, branches, runs, scenarios, intent-driven and scripted tests, project context, steps, statuses"
         "First green test":
           - "first-green-test/test-behind-a-login.md": "give the agent a test account: TESTING_USERNAME and TESTING_PASSWORD under More › Settings › Environment Variables, re-run before a new analysis (free-plan steps), which account, several roles, Take control is not saved, ${TESTING_USERNAME} typed literally, Google/SSO/MFA/magic links (what is not supported), saved session auth.json, API login, Windows sign-in (Kerberos)"
           - "first-green-test/read-your-first-results.md": "tell a real bug from a test problem or a run with no result: three kinds of red, confirm a bug by hand, fix the test or project context and re-run (not a new analysis), by design, Incomplete, Stopped and the amber ring (verdict gate disagreed, gate codes in plain words), why the first board is red (up to 4 tests picked to catch bugs run first), green tests that only checked the login page"
+          - "first-green-test/after-your-first-analysis.md": "run the tests under NOT RUN (one by one with the play button, or a test plan with Run now below Premium; Scenarios Run (N) on Premium), re-run a test vs Re-run crawl vs a new analysis and the steps each uses, a daily test plan (New test plan, Add to test plan, the Schedule pencil on the Settings tab, Every day, Run now in the Test Plans list, Remove schedule), Notifications settings, run tests from a coding agent with npx -y @wopee-io/init@latest and wopee-mcp"
+          - "first-green-test/test-a-live-app-safely.md": "staging first, what can happen on a live app (orders, sign-ups, messages; up to 4 tests run on their own), a dedicated test account, a paste-ready MUST NOT block for the project context and a checkout intent test that stops before Place order, set rules before the first exploration, before you schedule, what to do if a test created records (Stop run, Remove schedule, read Steps, clean up, change the test)"
         "Wopee.io MCP server (AI coding agents)":
           - "guides/wopee-mcp/index.md": "quick start, remote server at mcp.wopee.io (OAuth), configuration, environment variables, prompt library, all 15 tools and 3 prompts, how runs work, limits, security, FAQ, comparison with Playwright MCP"
           - "guides/wopee-mcp/first-test.md": "first test from a coding agent with sample tool outputs: inventory (empty and non-empty), dispatch, polling, PASSED, FAILED and INCOMPLETE, Commander, free plan step limit"
