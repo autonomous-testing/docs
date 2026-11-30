@@ -300,11 +300,7 @@ Tools: `wopee_fetch_recent_executions` (finds the failed run) → `wopee_create_
 
 ### Point the tests at another environment
 
-```text
-Set the Wopee.io project variable BASE_URL to https://staging.example.com.
-```
-
-Tools: `wopee_fetch_variables` (`PROJECT`) → `wopee_update_variables`. Variable keys are uppercase. Existing keys you do not list are kept.
+Runs open the project URL set in Commander, and the MCP tools cannot change it. A `BASE_URL` variable does not move the run either. To test another environment, a project admin [changes the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
 
 ### Add an assertion and read it back
 
