@@ -170,7 +170,7 @@ The agent calls `wopee_fetch_test_inventory` (in OpenCode `wopee_wopee_fetch_tes
 
 ## Remote server (OAuth)
 
-Wopee.io also serves the MCP server at `https://mcp.wopee.io/mcp`. Your client connects with OAuth: you approve it in Commander, and no key is stored in any file. Use it for clients that take only remote MCP servers.
+Wopee.io also serves the MCP server at `https://mcp.wopee.io/mcp`. Your client connects with OAuth: you approve it in Commander, and the client needs no API key. Use it for clients that take only remote MCP servers.
 
 In Claude Code:
 
