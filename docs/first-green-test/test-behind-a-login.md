@@ -2,7 +2,7 @@
 title: Test an app behind a login
 description: "Give the Wopee.io testing agent a test account with TESTING_USERNAME and TESTING_PASSWORD: which account to use, several roles, SSO, MFA and saved sessions."
 type: How-to
-updated: 16 November 2026
+updated: 30 November 2026
 ---
 
 # Test an app behind a login
@@ -103,21 +103,37 @@ _Also called: Sign in with Google, Microsoft sign-in, Okta, single sign-on, 2FA,
 
 The agent signs in by typing a user name and password into your app's form. What works today:
 
-| Sign-in                                     | Works in test runs?      | What to do                                                                                                             |
-| ------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| User name and password                      | Yes                      | [Add a test account](#add-a-test-account).                                                                             |
-| Google, Microsoft or another SSO button     | Not with variables       | Give the test user a password login if your app allows it. Otherwise upload a [saved session](#auth-json).             |
-| MFA with an authenticator app (TOTP)        | No                       | Switch MFA off for the test user, or upload a [saved session](#auth-json). The agent cannot generate the codes.        |
-| One-time code by SMS or e-mail, magic links | No                       | Switch it off for the test user, or upload a [saved session](#auth-json). The agent cannot read your phone or mailbox. |
-| CAPTCHA on the sign-in page                 | No                       | Switch it off on your test environment, or use your CAPTCHA provider's test keys there.                                |
-| Windows sign-in (Kerberos)                  | Self-hosted runners only | See [Windows sign-in](#windows-sign-in).                                                                               |
-| Login through your own API                  | Yes, inside a test       | See [Log in through your API](#api-login).                                                                             |
+| Sign-in                                     | Works in test runs?      | What to do                                                                                                                                                                            |
+| ------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| User name and password                      | Yes                      | [Add a test account](#add-a-test-account).                                                                                                                                            |
+| Google, Microsoft or another SSO button     | Not with variables       | Give the test user a password login if your app allows it. Otherwise upload a [saved session](#auth-json).                                                                            |
+| MFA with an authenticator app (TOTP)        | No                       | Switch MFA off for the test user, or upload a [saved session](#auth-json). The agent cannot generate the codes.                                                                       |
+| One-time code by SMS or e-mail, magic links | No                       | Switch it off for the test user, use a test number with a fixed code ([example](#sms-sign-up)), or upload a [saved session](#auth-json). The agent cannot read your phone or mailbox. |
+| CAPTCHA on the sign-in page                 | No                       | Switch it off on your test environment, or use your CAPTCHA provider's test keys there.                                                                                               |
+| Windows sign-in (Kerberos)                  | Self-hosted runners only | See [Windows sign-in](#windows-sign-in).                                                                                                                                              |
+| Login through your own API                  | Yes, inside a test       | See [Log in through your API](#api-login).                                                                                                                                            |
 
 During a live analysis, the agent can hand the browser over to you for a code or a CAPTCHA: you type and submit it, then click **Resume agent**. This helps only that analysis, as described in [Take control is not saved](#take-control-is-not-saved). Unattended test runs have nobody to hand over to.
 
 !!! note "No TOTP secret variable"
 
     A variable named `TESTING_TOTP_SECRET` does not produce codes. If a test uses `${TESTING_TOTP_SECRET}`, the run types the secret itself, not a 6-digit code, and the app rejects it.
+
+### Example: sign-up with a phone number and an SMS code { #sms-sign-up }
+
+_Also called: phone verification, OTP at sign-up, verify your number, the only green test checks the e-mail step._
+
+A typical case: your app asks for a phone number at sign-up and sends a 6-digit code by SMS. The agent cannot receive that SMS, so the first analysis stops at the code field. Its only green test checks the step before it, and the tests that need a signed-in user stop at the same place.
+
+The sign-up itself cannot be tested unattended, because every run would need a new phone number and a new SMS. Test everything after it with an account that already exists:
+
+1. **Create the test account once, by hand.** Sign up in your own browser with a phone number you control and type the SMS code yourself.
+2. **Make the sign-in work without an SMS.** If your app signs in with an e-mail or phone number and a password, [add the account](#add-a-test-account) as `TESTING_USERNAME` and `TESTING_PASSWORD`. If every sign-in sends a new SMS code, choose one:
+    - **A test phone number with a fixed code** on your test environment. Many auth providers offer one, for example "Phone numbers for testing" in Firebase Authentication or test OTPs in Supabase Auth: the number never receives an SMS and always accepts the same code. Add the number and the code as project variables, for example `TESTING_PHONE` and `TESTING_SMS_CODE`, and name them in the test or the [project context](../guides/project-context.md): _"Sign in with ${TESTING_PHONE}; when asked for the SMS code, enter ${TESTING_SMS_CODE}."_
+    - **A [saved session](#auth-json)** of the signed-in account, if your app keeps sessions for days. Upload a new one when it expires.
+3. **Tell the agent the sign-up is out of scope**, so it stops writing tests that cannot pass. Add to the **Out of scope** section of the project context: _"Creating a new account needs an SMS code. Do not test the sign-up; sign in with the existing test account."_
+4. **Keep one sign-up test that stops at the code.** Give it the test phone number from step 2, so no real SMS is sent, and keep it out of scheduled plans. It can still check that the form accepts the number and shows the code field. Edit it to end there, with a **MUST NOT** line: _"The SMS code is entered."_
+5. **Re-run the tests that stopped at the code field**, then start a new analysis if you need tests for the pages behind the sign-in. See [After you add it](#after-you-add-it).
 
 ## Saved browser session (auth.json) { #auth-json }
 
@@ -152,6 +168,8 @@ The cloud runners at [cmd.wopee.io](https://cmd.wopee.io/login) cannot reach you
 ## Related topics
 
 - [Read your first results](read-your-first-results.md)
+- [After your first analysis](after-your-first-analysis.md)
+- [Plans and limits](../get-started/plans-and-limits.md)
 - [Variables](../concepts/intent-and-scripted-tests.md#variables)
 - [Project context](../guides/project-context.md)
 - [Browser local storage](../guides/browser-local-storage.md)
