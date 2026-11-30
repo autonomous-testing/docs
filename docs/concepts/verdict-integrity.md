@@ -90,6 +90,59 @@ Start with Report only: watch the amber rings for a few runs and fix the tests t
   <figcaption>The report quoted prices no assertion recorded, so the pass became Incomplete. Gates triggered names the integrity check; Shadow verdict is the verdict the evidence supports; the last line explains the change.</figcaption>
 </figure>
 
+## Keep the result as evidence { #evidence }
+
+Every agent run leaves a record you can keep: the Verdict Integrity section of the report, and the same result as fields through the [Wopee.io MCP server](../guides/wopee-mcp/index.md).
+
+### What the report section lists
+
+The Verdict Integrity section at the end of each run report has these lines:
+
+| Line                   | What it holds                                                                                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Enforcement mode`     | The project's mode for this run: `REPORT_ONLY` or `ENFORCE`.                                                                                                             |
+| `Defined assert steps` | Every assertion the test case defines: its step ID (for example `TS004`), its type (for example `TEXT_ASSERT`) and what happened to it (see the table below), or `none`. |
+| `Assertion records`    | How many assertions the run recorded, followed by **Flagged report values**: values the report quotes that no assertion recorded.                                        |
+| `Gates triggered`      | Each integrity check that fired, with its evidence, or `none`.                                                                                                           |
+| `Shadow verdict`       | The verdict the evidence supports. In Report only, when it differs from the run's verdict, the line says the verdict was left unchanged.                                 |
+
+Some runs add a line for a repeated-action goal or for the test's objective.
+
+What can happen to a defined assertion:
+
+| Outcome                 | Meaning                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `dispatched_passed`     | The assertion ran and passed.                                                                                |
+| `dispatched_failed`     | The assertion ran and failed.                                                                                |
+| `errored`               | The assertion ran but ended with an error, so it proved nothing.                                             |
+| `skipped`               | The assertion never ran.                                                                                     |
+| `downgraded_to_other`   | The step ran as an action instead of a check, for example a click.                                           |
+| `covered_type_fallback` | No assertion could be tied to this step, so a recorded assertion of the same type is counted as covering it. |
+
+### The same result through MCP or the API
+
+`wopee_fetch_executed_test_cases` returns every run of one analysis, each with these fields:
+
+| Field                     | What it holds                                                                                                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uuid`                    | The run's ID.                                                                                                                                                                                         |
+| `createdAt`, `finishedAt` | When the run was created and when it finished, as UTC timestamps.                                                                                                                                     |
+| `agentReportStatus`       | The run's verdict as stored: `PASSED`, `FAILED` or `INCOMPLETE`.                                                                                                                                      |
+| `agentReport`             | The full report text, including the Verdict Integrity section.                                                                                                                                        |
+| `verdictIntegrity`        | A JSON string, for example `{"shadowVerdict":"INCOMPLETE","gates":[{"gate":"defined-assert-completeness","evidence":"..."}]}`. It is `null` when no integrity check fired.                            |
+| `integrityFlagged`        | `true` when the shadow verdict differs from the stored verdict, which happens in Report only. Under Enforce the stored verdict already is the shadow verdict, so it is `false`. `null` on older runs. |
+
+The mode and the per-assertion outcomes are not separate fields: read them from the Verdict Integrity section in `agentReport`. For a quick overview, `wopee_fetch_test_inventory` marks a flagged pass with `verdictGateDisagreed: true`.
+
+### When a saved assertion did not run { #defined-assert-completeness }
+
+If the test case defines assertions (steps of type Text assert, Visual assert, Verify visibility, Verify state, Verify count or URL assert), a pass needs every one of them to have run. When the agent reports Passed and a defined assertion is `skipped`, `errored` or `downgraded_to_other`, the integrity check `defined-assert-completeness` fires. Its evidence names each such step: ID, type, name and what happened.
+
+- It checks only claimed passes. A Failed run is not checked by it.
+- A test case without saved steps defines no assertions, so this check never fires for it; other checks, such as `evidence-floor`, still apply.
+- You see it in the tooltip on the run (_Verdict gate disagreed: defined-assert-completeness_), in the **Gates triggered** line of the report, and as an entry in `verdictIntegrity.gates`.
+- In Report only, the run stays Passed with an amber ring and `integrityFlagged: true`. In Enforce, it becomes Incomplete.
+
 ## When a run is flagged or Incomplete
 
 A flag means the pass was not proven, not that it was wrong: the app may be fine.
