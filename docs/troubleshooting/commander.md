@@ -2,7 +2,7 @@
 title: Troubleshooting Commander
 description: Fix the messages Wopee.io Commander shows on a new project and a first analysis - the app returned an error or is not reachable, private network, we couldn't check your app's URL, project limit, waiting for a live browser session, agent needs your input, crawling failed, ran out of time, login failed, stopped before it could report, step limit, content policy.
 type: How-to
-updated: 16 November 2026
+updated: 30 November 2026
 ---
 
 # Troubleshooting Commander
@@ -97,9 +97,9 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 
 **Also called:** can't create a project, project locked, lock icon on my project, sign-up link only opened the project list.
 
-**Where:** a toast when you click **New project**, for example "Project limit reached: 2/2 projects". A project above your plan's limit shows a lock icon in the project list, and opening it offers an upgrade. When none of your projects is open to you, the list shows "Try demo projects for free".
+**Where:** a project above your plan's limit shows a lock icon in the project list, and opening it offers an upgrade. Creating a project is refused only far above the limit, with a toast such as "Project limit reached: 12/12 projects". When none of your projects is open to you, the list shows "Try demo projects for free".
 
-**Cause:** your plan allows a set number of projects you own; the free plan allows 2. Projects above the limit are locked; your oldest projects stay open. Demo projects are never locked. A sign-up link from wopee.io at the limit opens the project list without creating a project.
+**Cause:** your plan allows a set number of open projects you own; the free plan allows 2. Projects above the limit are locked; your oldest projects stay open. Demo projects are never locked, but a demo takes one of the open places. See [Plans and limits](../get-started/plans-and-limits.md#two-projects). A sign-up link from wopee.io at that creation limit opens the project list without creating a project.
 
 **Fix:**
 
