@@ -306,6 +306,14 @@ Set the Wopee.io project variable BASE_URL to https://staging.example.com.
 
 Tools: `wopee_fetch_variables` (`PROJECT`) → `wopee_update_variables`. Variable keys are uppercase. Existing keys you do not list are kept.
 
+### Add an assertion and read it back
+
+```text
+In Wopee.io, add a check to US001:TC002 that the confirmation heading contains "Thank you for your order", then show me the saved step.
+```
+
+Tools: `wopee_fetch_artifact` (`USER_STORIES`) → `wopee_update_artifact` (`USER_STORIES`, the whole array with the new step) → `wopee_fetch_artifact` again to confirm. The step format: [Save an assertion and read it back](../../concepts/tools-and-assertions.md#save-and-read-back).
+
 ## Tools reference
 
 A coding agent gets 15 tools, with a project key or with the [remote server](#remote-server-oauth) and **Read and write**: every tool below except the two chat tools. A **Read only** connection gets the 8 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
