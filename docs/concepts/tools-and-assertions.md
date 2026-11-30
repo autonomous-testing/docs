@@ -68,6 +68,45 @@ Use these to prove the UI is in the expected state.
 
 ---
 
+## Save an assertion and read it back { #save-and-read-back }
+
+An assertion saved as a step of the test case is part of the test: every run must perform it, and a pass that skipped it is flagged by the [defined-assert-completeness](verdict-integrity.md#defined-assert-completeness) check.
+
+**In Commander.** Open the test case › **Edit** › **Add test step**. Choose the action **Text assert**, fill **Locator** with the element and **To contain text** with the expected text, then save the test case.
+
+**Through the [Wopee.io MCP server](../guides/wopee-mcp/index.md).** The saved tests of an analysis are its `USER_STORIES` artifact: a JSON array of user stories, each with its test cases and their steps. `wopee_fetch_artifact` with `USER_STORIES` reads it, and every step comes back with the fields Commander saved. A Text assert step:
+
+```json
+{
+  "name": "Order confirmation says thank you",
+  "action": {
+    "actionType": "TEXT_ASSERT",
+    "data": {
+      "locator": "getByRole('heading', { level: 1 })",
+      "value": "Thank you for your order",
+      "negateAssert": false,
+      "cookieName": null,
+      "url": null,
+      "targetLocator": null,
+      "filament": null
+    }
+  },
+  "reusedUserStoryId": null,
+  "reusedTestCaseId": null
+}
+```
+
+| Field                      | For a Text assert                                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `action.actionType`        | `TEXT_ASSERT`. The other assertion types are `VISUAL_ASSERT`, `VERIFY_VISIBILITY`, `VERIFY_STATE`, `COUNT_ASSERT` and `URL_ASSERT`. |
+| `action.data.locator`      | The element to check, as a Playwright locator expression.                                                                           |
+| `action.data.value`        | The expected text: a plain string (case-insensitive), alternatives separated by a vertical bar, or a regex.                         |
+| `action.data.negateAssert` | `true` when the element must NOT contain the text.                                                                                  |
+
+To add an assertion through MCP, fetch `USER_STORIES`, add the step to the test case and send the whole array back with `wopee_update_artifact` (`USER_STORIES`). It replaces the artifact, it does not patch it. Or let `wopee_generate_artifact` with `TEST_CASE_STEPS` write the steps from your instruction; it replaces the steps of the test cases in scope. Fetch `USER_STORIES` again to confirm what was saved.
+
+---
+
 ## Custom tool
 
 Provide a short instruction (natural language). The agent will **choose the right tool automatically**, **select the optimal locator strategy** for each element, and Wopee.io will **translate it into explicit steps** in the generated code.
