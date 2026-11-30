@@ -1,6 +1,6 @@
 ---
 title: Plans and limits
-description: "The Wopee.io free plan never expires: 50 steps every 5 hours, 2 open projects including demos, and a free first analysis. What a step is and how to spend them."
+description: "The Wopee.io free plan never expires: 50 steps every 5 hours, 2 open projects (demos don't count) and a free first analysis. What a step is and how to spend them."
 type: Reference
 updated: 30 November 2026
 ---
@@ -23,7 +23,7 @@ The free plan has no end date. Commander calls it **Free**; accounts from before
 | -------------------------- | --------------------------------------------------------------------------------------- |
 | Steps                      | 50 every 5 hours                                                                        |
 | A run is refused below     | 5 steps left                                                                            |
-| Open projects              | 2, demo projects included                                                               |
+| Open projects              | 2, demo projects not counted                                                            |
 | First analysis             | Free, once per account                                                                  |
 | Several tests in one start | No: use a [test plan](../first-green-test/after-your-first-analysis.md#daily-test-plan) |
 
@@ -57,13 +57,13 @@ The analysis Commander starts when you create a project with **Explore the app a
 
 Every later analysis, every **Re-run crawl** and every test you start yourself counts. After a fix, re-run the tests you already have before you start a new analysis: see [Re-run a test or start a new analysis?](../first-green-test/after-your-first-analysis.md#rerun-or-new-analysis)
 
-## Two projects, demos included { #two-projects }
+## Two open projects { #two-projects }
 
 _Also called: project limit, third project, project locked, lock icon, delete a demo._
 
 On the free plan, your 2 oldest projects that you own stay open. You can create more, but every project after the second is locked: it shows a lock icon in the project list, and opening it offers an upgrade. Make room before you create one: a project created above the limit still starts its analysis and uses your steps, and it is locked afterwards.
 
-A demo project is never locked itself, but it takes one of the 2 open places. If you created a demo first, your first own app is the second open project and the next one is locked. To make room, delete the demo or a project you no longer need with **Delete this project** under **More** › **Settings** › **Danger Zone**, and the next project opens. Or reuse an open project: change its app address under **More** › **Settings** › **General**.
+Demo projects do not count towards your 2 and are never locked. To make room, delete a project you no longer need with **Delete this project** under **More** › **Settings** › **Danger Zone**, and the next project opens. Or reuse an open project: change its app address under **More** › **Settings** › **General**.
 
 Projects where you are a member but not an admin do not count towards your 2 and are never locked.
 
