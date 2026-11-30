@@ -91,10 +91,12 @@ Each Analysis has its own branch in the project's GitHub repository: the user fl
 
 !!! note "Free plan and step limits"
 
-    The free plan gives the agent 50 steps every 5 hours and 2 projects. Every paid plan starts with the first month on us: see **Upgrade** in the app.
+    The free plan gives the agent 50 steps every 5 hours and 2 projects, and it never expires. Every paid plan starts with the first month on us: see **Upgrade** in the app. Details: [Plans and limits](get-started/plans-and-limits.md).
 
 ## More
 
+- [After your first analysis](first-green-test/after-your-first-analysis.md): run the tests still waiting, re-run or new analysis, a daily test plan
+- [Demo apps](get-started/demo-apps.md): why some demo tests go red
 - [🛠️ Tools & Assertions](concepts/tools-and-assertions.md): how the agent interacts with your app
 - [🩹 Self-Healing](concepts/self-healing.md): how tests keep working when your UI changes
 - Run and generate tests from your coding agent (Claude Code, GitHub Copilot, Cursor, OpenCode and others): [🚀 Wopee.io MCP server](guides/wopee-mcp/index.md)

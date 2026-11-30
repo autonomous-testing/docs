@@ -2,7 +2,7 @@
 title: Read your first results
 description: "Tell a real bug from a test problem or a run with no result: Passed, Failed and Incomplete, the amber ring, what to fix and re-run, why the first board is red."
 type: How-to
-updated: 16 November 2026
+updated: 30 November 2026
 ---
 
 # Read your first results
@@ -123,7 +123,7 @@ At the end of the first analysis, the agent picks up to 3 of the tests it wrote 
 
 A red first board therefore often means the agent saw something odd while exploring, and these tests check it. [Read each red result](#three-kinds-of-red) before you decide anything about your app.
 
-To run the tests that are waiting, run them one by one, or select several and run them together. On the free plan, every run counts against your steps; only the first analysis and the tests it starts are free.
+To run the tests that are waiting, run them one by one, or put them in a test plan and click **Run now**: see [Run the tests that are waiting](after-your-first-analysis.md#run-the-rest). On the free plan, every run counts against your steps; only the first analysis and the tests it starts are free.
 
 ## Green tests on the login page { #green-on-the-login-page }
 
@@ -138,6 +138,8 @@ To fix it, [add a test account](test-behind-a-login.md#add-a-test-account) and [
 ## Related topics
 
 - [Test an app behind a login](test-behind-a-login.md)
+- [After your first analysis](after-your-first-analysis.md)
+- [Demo apps](../get-started/demo-apps.md)
 - [Verdict Integrity](../concepts/verdict-integrity.md)
 - [Roll out Enforce in 2 weeks](../guides/roll-out-enforce.md)
 - [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)
