@@ -9,9 +9,9 @@ updated: 30 November 2026
 
 Add Wopee.io to Claude as a custom connector, then ask in plain words: "Is checkout working on staging?", "Write tests for this user story", "What failed last night, and why?". Wopee.io's testing agent runs the tests in the cloud, and the verdict comes back into the chat. You need no IDE or repository, and the sign-in creates no API key. What the server does: [Wopee.io MCP server](index.md).
 
-!!! note "Not tested on a real account yet"
+!!! note "Web steps checked; desktop and mobile not yet"
 
-    This guide follows Claude's official connector documentation. The steps marked *(to verify)* have not been checked against `https://mcp.wopee.io/mcp` on a real Claude account yet, and the screenshots are still missing. If a step does not match what you see, write to [help@wopee.io](mailto:help@wopee.io).
+    The web steps were checked against `https://mcp.wopee.io/mcp` on claude.ai on 1 Dec 2026. Steps marked *(to verify)* follow Claude's official connector documentation and have not been checked on a real account yet. If a step does not match what you see, write to [help@wopee.io](mailto:help@wopee.io).
 
 ## What you need
 
@@ -23,7 +23,7 @@ Add Wopee.io to Claude as a custom connector, then ask in plain words: "Is check
 
 === "Web (claude.ai)"
 
-    1. Open **Customize** › **Connectors** ([claude.ai/customize/connectors](https://claude.ai/customize/connectors){: target="\_blank"}).
+    1. Open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins){: target="\_blank"}). The older **Customize** › **Connectors** link leads there too.
     2. Select **Add**, then **Add custom connector**.
     3. Name it `Wopee.io`, paste the URL and click **Continue**:
 
@@ -31,13 +31,12 @@ Add Wopee.io to Claude as a custom connector, then ask in plain words: "Is check
         https://mcp.wopee.io/mcp
         ```
 
-    4. Keep the settings Claude marks **Detected** (OAuth client: **Use Claude's published identity**) *(to verify)*, then click **Add**.
-    5. Click **Connect**. Commander opens.
-    6. In a chat, select **+** and check that **Wopee.io** is on under **Connectors** (or **Plugins**).
+    4. Keep the settings Claude marks **Detected** (Authentication: **Sign in now**, OAuth client: **Use Claude's published identity**), then click **Add**. Commander opens.
+    5. In a chat, select **+** and check that **Wopee.io** is on under **Connectors** (or **Plugins**).
 
 === "Desktop"
 
-    Select **Customize** in the sidebar, then **Connectors** (if the sidebar shows **Plugins**, select **Plugins**). Then follow the web steps. The sign-in page opens in your browser. *(to verify)*
+    Select **Plugins** in the sidebar (older versions: **Customize** › **Connectors**). Then follow the web steps. The sign-in page opens in your browser. *(to verify)*
 
 === "Mobile"
 
@@ -55,7 +54,7 @@ Add Wopee.io to Claude as a custom connector, then ask in plain words: "Is check
 When you connect, Commander opens:
 
 1. Sign in to Wopee.io.
-2. Pick the project the connector works in.
+2. Pick the project the connector works in. The list shows the projects you are a member of; type part of the name or the project UUID to find one.
 3. Choose **Read only** or **Read and write**, then **Allow**.
 
 **Running tests needs Read and write.** A Read only connection reads tests and results, and Claude does not get the tools that start runs or change tests. You can choose **Read and write** if you administer the project. To switch later, disconnect and connect again.
@@ -66,7 +65,7 @@ The connection works in one project. For another project, disconnect and connect
 
 Claude can ask for your approval before it calls a tool. Choose **Allow once**, or **Always allow** to skip the question for that tool from then on. Under the connector's **Tool permissions**, set **Always allow**, **Needs approval** or **Blocked** for each tool.
 
-Wopee.io marks every tool as read or write. Reads (listing tests, fetching results) change nothing. Writes start runs or change tests in your project. A sensible setup: **Always allow** for reads, **Needs approval** for writes, so Claude asks before it starts a run. *(to verify: Claude's defaults per tool)*
+Wopee.io marks every tool as read or write. Reads (listing tests, fetching results) change nothing. Writes start runs or change tests in your project. Claude starts every Wopee.io tool at **Needs approval**, reads included. A sensible setup: **Always allow** for reads, **Needs approval** for writes, so Claude asks before it starts a run. In **Auto** mode Claude may call tools without asking, even ones set to **Needs approval**; to be asked every time, choose **Always ask** on that tool's row.
 
 ## First prompts to try
 
@@ -90,7 +89,7 @@ A run takes a few minutes. Claude starts it and gets a run handle back, not the 
 
 ## Disconnect
 
-- In Claude: **Customize** › **Connectors**, open **Wopee.io** and disconnect or remove it.
+- In Claude: **Plugins**, open **Wopee.io**, then **⋯** › **Disconnect** or **Remove**.
 - In Commander: in the project, **More** › **Settings** › **MCP Connections**. Access ends on the connector's next request.
 
 ## Troubleshooting
@@ -98,7 +97,7 @@ A run takes a few minutes. Claude starts it and gets a run handle back, not the 
 | Problem | Fix |
 | --- | --- |
 | Sign-in fails, or stops on a page from api.wopee.io that shows "invalid_client" or "Invalid client_id" | Remove the connector and add it again with the OAuth client **Register automatically** (under **Advanced** if the dialog shows it). *(to verify)* |
-| The connector still shows **Connect** after you allow | Check that you clicked **Allow** in Commander and that the browser tab returned to Claude. Then connect again from **Customize** › **Connectors** |
+| The connector still shows **Connect** after you allow | Check that you clicked **Allow** in Commander and that the browser tab returned to Claude. Then connect again from **Plugins** |
 | Claude can read results but cannot run tests | The connection is **Read only**. Disconnect and connect again with **Read and write** |
 | You cannot add a second custom connector | Claude's Free plan allows one custom connector |
 | **Add custom connector** is missing (Team or Enterprise) | Only Owners add custom connectors. Ask an Owner to add it under **Organization settings** › **Connectors** |
@@ -112,7 +111,7 @@ All error messages: [Troubleshooting](troubleshooting.md#claude-and-chatgpt).
 
 ### Does Wopee.io work in claude.ai?
 
-It should: add it as a custom connector with the URL `https://mcp.wopee.io/mcp`. The steps above follow Anthropic's documentation and are being verified on a real account.
+It should: add it as a custom connector with the URL `https://mcp.wopee.io/mcp`. The web steps above were checked on claude.ai; the desktop and mobile steps are still being verified.
 
 ### Does the sign-in create an API key?
 
