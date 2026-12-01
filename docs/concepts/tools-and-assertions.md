@@ -27,7 +27,7 @@ Use these to drive the UI.
 _(Tip: prefer semantic/accessible targets first; fall back to visual only when needed.)_
 
 - **Click** – Click an element once. Double-click and right-click variants are available.
-- **Visual click** – Click by visual position (e.g., canvas elements or icons without a stable DOM locator). Positions can be viewport percentages, so they survive resolution changes.
+- **Visual click** – Click by visual position (e.g., canvas elements or icons without a stable DOM locator). The point is a percentage of the browser viewport, `{"x":"50%","y":"88%"}`, or CSS pixels, `{"x":640,"y":634}`. See [Click by coordinates: a click map](../guides/test-canvas-apps-and-games.md#click-map).
 - **Fill** – Set the value of an input/textarea in one step. The default for text input.
 - **Type** – Type character by character, for type-ahead and autocomplete fields that only show suggestions on real keystrokes. Replaces the current field content.
 - **Select** – Choose an option in a `<select>` or custom dropdown.
