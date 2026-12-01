@@ -52,12 +52,12 @@ SauceDemo also offers accounts with planted bugs, such as `problem_user`, where 
 
 ## Demos and your free plan { #demos-and-the-free-plan }
 
-_Also called: demo used my free analysis, demo took a project, project limit after the demo._
+_Also called: demo used my free analysis, does a demo take a project, project limit after the demo._
 
-A demo is a full project, and the free plan treats it like one:
+A demo is a full project, with one difference on the free plan:
 
 - **It uses your free first analysis.** Only the first analysis on your account is free. If it was the demo's, the first analysis of your own app counts against the 50 steps.
-- **It takes one of your 2 open projects.** A demo project itself is never locked, but if you then create two projects of your own, the second one is locked.
+- **It does not take one of your 2 open projects.** A demo is never locked and does not count towards the limit.
 
 Details: [Plans and limits](plans-and-limits.md). If you have not created a project yet and you have a staging URL, start with your own app.
 
@@ -66,7 +66,7 @@ Details: [Plans and limits](plans-and-limits.md). If you have not created a proj
 _Also called: test my own app, replace the demo, next step after the demo._
 
 1. **Check the URL.** Open it in a private window on your phone's mobile data. If it opens without a VPN, a password page or a bot check, the agent can reach it. If not, see [Can the agent reach your app?](../guides/test-localhost.md)
-2. **Make room if you need it.** With 2 projects already, delete the demo: **More** › **Settings** › **Danger Zone** › **Delete this project**.
+2. **Make room if you need it.** With 2 projects of your own, delete one you no longer need: **More** › **Settings** › **Danger Zone** › **Delete this project**.
 3. **Prefer staging.** The agent clicks, fills forms and submits them for real. See [Test a live app safely](../first-green-test/test-a-live-app-safely.md).
 4. **Create the project.** Click **NEW PROJECT**, choose **My app** and paste the URL. Under **Test instructions**, describe in one or two sentences the flow that matters most, for example _"Sign in, add a product to the cart and check the total."_ Do not type a password there.
 5. **Give it a test account** if your app has a login: [Add a test account](../first-green-test/test-behind-a-login.md#add-a-test-account).

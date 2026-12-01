@@ -99,7 +99,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 
 **Where:** a project above your plan's limit shows a lock icon in the project list, and opening it offers an upgrade. Creating a project is refused only far above the limit, with a toast such as "Project limit reached: 12/12 projects". When none of your projects is open to you, the list shows "Try demo projects for free".
 
-**Cause:** your plan allows a set number of open projects you own; the free plan allows 2. Projects above the limit are locked; your oldest projects stay open. Demo projects are never locked, but a demo takes one of the open places. See [Plans and limits](../get-started/plans-and-limits.md#two-projects). A sign-up link from wopee.io at that creation limit opens the project list without creating a project.
+**Cause:** your plan allows a set number of open projects you own; the free plan allows 2. Projects above the limit are locked; your oldest projects stay open. Demo projects are never locked and do not count towards the limit. See [Plans and limits](../get-started/plans-and-limits.md#two-projects). A sign-up link from wopee.io at that creation limit opens the project list without creating a project.
 
 **Fix:**
 
