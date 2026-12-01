@@ -12,6 +12,7 @@ A canvas draws its content as pixels. A slot game, a table game, a chart or a ma
 - [When you need this guide](#when-you-need-this-guide)
 - [How the agent acts on a canvas](#how-the-agent-acts-on-a-canvas)
 - [How it checks that the game reacted](#how-it-checks-that-the-game-reacted)
+- [Click by coordinates: a click map](#click-map)
 - [Write the tests](#write-the-tests)
 - [Games and wallets inside iframes](#games-and-wallets-inside-iframes)
 - [Timing](#timing)
@@ -50,11 +51,73 @@ A key press or a click can reach the browser while the game ignores it, for exam
 
 A press reported as having no effect is a finding in itself: either the game did not react, or the test pressed the wrong key at the wrong time. The run report shows which press it was.
 
+## Click by coordinates: a click map { #click-map }
+
+When a control has no key, the agent clicks a point on the screen. You can let the agent find the point on a screenshot, or give it the point yourself. On a game, give it yourself: the controls are small and close together, and a point from a table is the same on every run.
+
+### How a point is written
+
+A **Visual click** takes a point in one of two forms:
+
+| Form | Example | Meaning |
+|---|---|---|
+| Percentage of the browser viewport | `{"x":"50%","y":"88%"}` | `0%` is the left or top edge, `100%` the right or bottom edge |
+| CSS pixels | `{"x":640,"y":634}` | Pixels from the top-left corner of the viewport |
+
+- Both coordinates use the same form. A percentage outside 0-100 or a pixel outside the viewport is rejected, and the step fails with a message instead of clicking somewhere else.
+- The agent passes pixels written in a test through unchanged. When it picks a point from a screenshot itself, it uses percentages.
+- Agent runs use a browser viewport of **1280x720**, so 1% is 12.8 px across and 7.2 px down.
+
+!!! warning "Percentages are of the browser viewport, not of the game"
+
+    A point such as 50% across is measured on the whole browser window, including the page around the game. If the game keeps its size and position when the window changes, a point measured at 1280x720 lands somewhere else at another size. Keep one click map per viewport size, and if a test changes the size with **Resize viewport**, use the map for that size.
+
+### Build the map
+
+1. **Keys first.** Map only the controls the game offers no key for.
+2. **Take a screenshot at the run size.** Use a step screenshot from a run in Commander, which is 1280x720, or your own browser set to the same viewport.
+3. **Measure the centre of each control.** Divide its x by the width and its y by the height, and multiply by 100. The centre leaves the most room for a small error.
+4. **Write down what proves each click worked:** a panel opens, a value changes, a notice closes.
+5. **Put the map in the [project context](project-context.md),** so every test uses the same points.
+6. **Check the map with one test** that clicks each control and asserts its effect. A wrong point shows up as a click with no effect in the run report.
+7. **Measure again when the game layout changes,** for example after a new game version.
+
+### Example map
+
+A generic slot game at 1280x720:
+
+| Control | Key | Point (% of viewport) | Point (px at 1280x720) | What proves the click worked |
+|---|---|---|---|---|
+| Spin | Space | 50%, 88% | 640, 634 | The reels start moving |
+| Stake up | Arrow up | 62%, 88% | 794, 634 | The stake shows one step higher |
+| Stake down | Arrow down | 38%, 88% | 486, 634 | The stake shows one step lower |
+| Autoplay | none | 72%, 88% | 922, 634 | The autoplay panel opens |
+| Menu | none | 4%, 6% | 51, 43 | The game menu opens |
+| Continue on the play-for-fun notice | none | 50%, 62% | 640, 446 | The notice closes and the reels show |
+
+In the project context, write it as text the agent can follow:
+
+```text
+GAME CONTROLS (viewport 1280x720, points as % of the browser viewport)
+- Spin: press Space. If Space has no effect, visual click x 50%, y 88%.
+- Stake up: press Arrow up. Stake down: press Arrow down.
+- Autoplay: visual click x 72%, y 88%; the autoplay panel opens.
+- Menu: visual click x 4%, y 6%; the game menu opens.
+- Play-for-fun notice: visual click Continue at x 50%, y 62%; the notice closes.
+```
+
+In a scripted test, a **Visual click** step carries the point as its value, for example `{"x":"72%","y":"88%"}`.
+
+### How the agent uses the points
+
+- When the agent runs several actions as one fast sequence, it cannot stop to look for a control, so every visual click in the sequence needs a point. The map provides it.
+- Every click on a canvas is checked against the picture before and after. Outside a sequence, a click that changed nothing is corrected once, as described [above](#how-it-checks-that-the-game-reacted). Inside a sequence there is no correction, so a wrong point has to be fixed in the map.
+
 ## Write the tests
 
 Write canvas tests like any other [intent-driven test](../concepts/intent-and-scripted-tests.md#write-a-good-intent-test): the goal, what must be true afterwards, and the data. A few rules matter more on a canvas.
 
-1. **Name the control and its key.** If the game has keyboard controls, write them into the test or the [project context](project-context.md): "Space starts a spin. Arrow up raises the stake." The agent then presses keys instead of guessing positions.
+1. **Name the control, its key and its point.** If the game has keyboard controls, write them into the test or the [project context](project-context.md): "Space starts a spin. Arrow up raises the stake." For controls without a key, add their point from the [click map](#click-map). The agent then presses keys and clicks known points instead of guessing positions.
 2. **One action, then its proof.** After each action that matters, say what must change on screen: the balance goes down by the stake, the spin counter goes up, the win line appears.
 3. **Assert the change, not the number.** A balance differs on every run. Write "The balance is lower than before the spin by the stake" or check its format, never a literal amount. See the tip in [Tools & Assertions](../concepts/tools-and-assertions.md#assertion-tools).
 4. **Read values with a Visual assert.** A canvas has no text to select, so the **Visual assert** tool reads the balance, the stake or a message from the screen. Phrase it as a question about what a player sees: "Does the stake show 0.20?"
