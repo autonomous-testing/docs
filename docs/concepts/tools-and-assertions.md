@@ -32,7 +32,7 @@ _(Tip: prefer semantic/accessible targets first; fall back to visual only when n
 - **Type** – Type character by character, for type-ahead and autocomplete fields that only show suggestions on real keystrokes. Replaces the current field content.
 - **Select** – Choose an option in a `<select>` or custom dropdown.
 - **Hover** – Move the pointer over an element (tooltips/menus).
-- **Press** – Send keyboard keys or combos (e.g., `Enter`, `Ctrl+S`), optionally holding a key for a set duration (useful for games and canvas apps).
+- **Press** – Send keyboard keys or combos (e.g., `Enter`, `Ctrl+S`), optionally holding a key for a set duration (useful for games and canvas apps; see [Test canvas apps and games](../guides/test-canvas-apps-and-games.md)).
 - **Scroll** – Scroll the page or a specific container: up/down, by pixels, or to top/bottom.
 - **Resize viewport** – Change the browser viewport size mid-test (e.g., `1024x768`).
 - **Navigate to URL** – Open a specific URL or path.

@@ -62,6 +62,7 @@ nav:
       - Upload files: guides/upload-files.md
       - Download files: guides/download-files.md
       - Browser local storage: guides/browser-local-storage.md
+      - Test canvas apps and games: guides/test-canvas-apps-and-games.md
       - HTTP Request Tool: guides/http-tools.md
       - Roll out Enforce in 2 weeks: guides/roll-out-enforce.md
       - POM example - Login: concepts/pom-login-example.md
