@@ -50,6 +50,8 @@ nav:
       - JetBrains AI Assistant and Junie: guides/wopee-mcp/jetbrains.md
       - Devin Desktop (Windsurf): guides/wopee-mcp/devin-desktop-windsurf.md
       - Visual Studio: guides/wopee-mcp/visual-studio.md
+      - Claude: guides/wopee-mcp/claude.md
+      - ChatGPT: guides/wopee-mcp/chatgpt.md
       - Other MCP clients: guides/wopee-mcp/other-clients.md
       - Troubleshooting: guides/wopee-mcp/troubleshooting.md
   - CI:
@@ -191,6 +193,8 @@ plugins:
           - "guides/wopee-mcp/jetbrains.md": "IDE settings, `.junie/mcp/mcp.json`"
           - "guides/wopee-mcp/devin-desktop-windsurf.md": "`~/.config/devin/mcp_config.json`, Devin cloud"
           - "guides/wopee-mcp/visual-studio.md": "GitHub Copilot in Visual Studio 2026 and 2022 17.14+"
+          - "guides/wopee-mcp/claude.md": "claude.ai web, Claude Desktop and mobile: Customize › Connectors › Add custom connector with https://mcp.wopee.io/mcp, Team and Enterprise via Organization settings, sign-in, Read only or Read and write, tool permissions, disconnect (not tested yet)"
+          - "guides/wopee-mcp/chatgpt.md": "ChatGPT on the web: Plugins › Add custom MCP server with https://mcp.wopee.io/mcp, plans (Business, Enterprise/Edu, Pro read-only), confirmation before write tools, disconnect (not tested yet)"
           - "guides/wopee-mcp/other-clients.md": "Zed, Cline, Kilo Code, Warp, Kiro, Goose, Continue, Augment, Claude Desktop"
         "Concepts":
           - "concepts/analysis-process.md": "how an analysis explores a web app and generates tests, in the analysis workspace (default) and the legacy analysis view; switching views, live agent, generating, running and publishing scenarios"

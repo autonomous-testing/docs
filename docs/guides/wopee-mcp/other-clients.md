@@ -167,11 +167,11 @@ In Augment (VS Code, JetBrains or the Auggie CLI), open **Settings** › **MCP**
 
 ## Claude Desktop
 
-Claude Desktop reads the [universal configuration](index.md#universal-configuration) (`mcpServers` with `command`, `args` and `env`) from its `claude_desktop_config.json`. Put the real values into `env`, restart Claude Desktop and check that the `wopee` tools appear in a new chat.
+Claude Desktop reads the [universal configuration](index.md#universal-configuration) (`mcpServers` with `command`, `args` and `env`) from its `claude_desktop_config.json`. Put the real values into `env`, restart Claude Desktop and check that the `wopee` tools appear in a new chat. To connect without an API key, add the [remote server as a connector](claude.md) instead.
 
 ## Remote-only clients
 
-Agents that accept only remote (HTTP) MCP servers, such as ChatGPT on the web and Replit Agent, cannot start the local server. Connect them to the [remote server](index.md#remote-server-oauth) at `https://mcp.wopee.io/mcp` instead; only Claude Code is tested with it so far.
+Agents that accept only remote (HTTP) MCP servers, such as ChatGPT on the web and Replit Agent, cannot start the local server. Connect them to the [remote server](index.md#remote-server-oauth) at `https://mcp.wopee.io/mcp` instead; only Claude Code is tested with it so far. For ChatGPT on the web, see [ChatGPT](chatgpt.md); for claude.ai, see [Claude](claude.md).
 
 ## First prompt to try
 

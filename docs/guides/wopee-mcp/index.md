@@ -28,7 +28,9 @@ Playwright MCP gives your agent a browser to drive step by step. The Wopee.io MC
 | JetBrains AI Assistant, Junie | IDE settings, `.junie/mcp/mcp.json` | no | [JetBrains](jetbrains.md) |
 | Devin Desktop (formerly Windsurf) | `~/.config/devin/mcp_config.json` | no | [Devin Desktop](devin-desktop-windsurf.md) |
 | Visual Studio | `.mcp.json`, `.vs\mcp.json` | no | [Visual Studio](visual-studio.md) |
-| Zed, Cline, Kilo Code, Warp, Kiro, Goose, Continue, Augment, Claude Desktop | varies | Goose only | [Other MCP clients](other-clients.md) |
+| Zed, Cline, Kilo Code, Warp, Kiro, Goose, Continue, Augment, Claude Desktop (local server) | varies | Goose only | [Other MCP clients](other-clients.md) |
+| Claude (claude.ai on the web, desktop, mobile) | none, a custom connector with the URL | no, paste the URL | [Claude](claude.md) |
+| ChatGPT (web) | none, a custom MCP server on the Plugins page | no, paste the URL | [ChatGPT](chatgpt.md) |
 
 Tested on 27 October 2026 with `wopee-mcp` 1.32.0: Claude Code, GitHub Copilot in VS Code 1.143, Copilot CLI 1.0.40, Cursor 3.15 and OpenCode 1.18. The other guides follow each vendor's documentation.
 
@@ -180,7 +182,7 @@ claude mcp add --transport http wopee https://mcp.wopee.io/mcp
 
 Run `/mcp`, select `wopee` and authenticate. Commander opens in the browser: pick the project, choose **Read only**, or **Read and write** if you administer the project, and click **Allow**. A read-only connection lists only the tools that read.
 
-- **Tested with Claude Code.** Other clients that connect to remote MCP servers with OAuth use the same URL but are not tested yet.
+- **Tested with Claude Code.** Other clients that connect to remote MCP servers with OAuth use the same URL but are not tested yet. Setup steps for chat clients: [Claude](claude.md) and [ChatGPT](chatgpt.md).
 - **Disconnect** a client in the project under **More** › **Settings** › **MCP Connections**. Access ends on its next request.
 - **The `.env` key stays** for the test SDKs and CI, which do not use OAuth. `npx -y @wopee-io/init@latest` still writes it. From version 1.4.0 it gives Claude Code this remote server and the other agents the local one; `--stdio` keeps the local server for Claude Code too.
 - **Wopee.io cloud only.** Dedicated and self-hosted instances use the local server.
@@ -300,11 +302,7 @@ Tools: `wopee_fetch_recent_executions` (finds the failed run) → `wopee_create_
 
 ### Point the tests at another environment
 
-```text
-Set the Wopee.io project variable BASE_URL to https://staging.example.com.
-```
-
-Tools: `wopee_fetch_variables` (`PROJECT`) → `wopee_update_variables`. Variable keys are uppercase. Existing keys you do not list are kept.
+Runs open the project URL set in Commander, and the MCP tools cannot change it. A `BASE_URL` variable does not move the run either. To test another environment, a project admin [changes the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
 
 ### Add an assertion and read it back
 
@@ -313,6 +311,75 @@ In Wopee.io, add a check to US001:TC002 that the confirmation heading contains "
 ```
 
 Tools: `wopee_fetch_artifact` (`USER_STORIES`) → `wopee_update_artifact` (`USER_STORIES`, the whole array with the new step) → `wopee_fetch_artifact` again to confirm. The step format: [Save an assertion and read it back](../../concepts/tools-and-assertions.md#save-and-read-back).
+
+### Prompts for testers and test managers
+
+These work from a chat window, in [Claude](claude.md) or [ChatGPT](chatgpt.md), as well as from a coding agent. Add "in Wopee.io" when the chat has other tools too (in ChatGPT, start with `@Wopee.io`). Prompts that start or change something need a **Read and write** connection, and the chat can ask before it starts a run.
+
+**1. Health check of staging**
+
+```text
+Is checkout working on staging? Run the checkout tests and tell me what failed.
+```
+
+**2. Tests from a user story**
+
+```text
+Here is a user story. Write test cases for its acceptance criteria and add them to my project: <paste the story>
+```
+
+**3. Last night's failures**
+
+```text
+What failed last night, and why? Show the failing step for each test.
+```
+
+**4. Smoke run for the team chat**
+
+```text
+Run the smoke tests and give me a pass/fail summary I can paste into Slack.
+```
+
+**5. Re-run what failed**
+
+```text
+Re-run the tests that failed in the last run and tell me whether they pass now.
+```
+
+**6. Explain a failure**
+
+```text
+Explain this failure in plain words and tell me whether it looks like a bug in the app or in the test.
+```
+
+**7. What is failing now**
+
+```text
+Which tests are failing right now, and which suite and user story does each one belong to?
+```
+
+**8. Tests never run**
+
+```text
+Which tests have never been run? List them by suite.
+```
+
+**9. Stories without tests**
+
+```text
+Which user stories in my project have no test cases yet?
+```
+
+**10. Where testing stands, for a test manager**
+
+```text
+Summarise where testing stands for my test manager: how many tests we have, how many pass, what fails and what has never run.
+```
+
+- **Where the tests run.** The tests run against the app URL set in your Wopee.io project, so point the project at your staging or public URL. Naming an environment in the prompt does not change it.
+- **Smoke tests.** Name the suite or user story that holds your smoke tests; Test Plans cannot be started from the chat.
+- **Generating test cases takes a few minutes.** If the chat reports a timeout, don't ask again; ask it to show the new test cases a few minutes later.
+- **Run history.** `wopee_fetch_recent_executions` returns the 20 newest runs in the project; for older runs the chat reads one analysis at a time with `wopee_fetch_executed_test_cases`, or you open the results in Commander.
 
 ## Tools reference
 
@@ -413,7 +480,7 @@ An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the offi
 
 ### Which coding agents does the Wopee.io MCP server work with?
 
-Any MCP client that can start a local (stdio) server, and clients that connect to remote MCP servers with OAuth through the [remote server](#remote-server-oauth). This documentation has setup guides for [Claude Code](claude-code.md), [GitHub Copilot](github-copilot.md), [Cursor](cursor.md), [OpenCode](opencode.md), [OpenAI Codex](codex.md), [Google Antigravity and Gemini CLI](antigravity.md), [JetBrains AI Assistant and Junie](jetbrains.md), [Devin Desktop (formerly Windsurf)](devin-desktop-windsurf.md), [Visual Studio](visual-studio.md) and [other clients](other-clients.md).
+Any MCP client that can start a local (stdio) server, and clients that connect to remote MCP servers with OAuth through the [remote server](#remote-server-oauth). This documentation has setup guides for [Claude Code](claude-code.md), [GitHub Copilot](github-copilot.md), [Cursor](cursor.md), [OpenCode](opencode.md), [OpenAI Codex](codex.md), [Google Antigravity and Gemini CLI](antigravity.md), [JetBrains AI Assistant and Junie](jetbrains.md), [Devin Desktop (formerly Windsurf)](devin-desktop-windsurf.md), [Visual Studio](visual-studio.md), [Claude](claude.md), [ChatGPT](chatgpt.md) and [other clients](other-clients.md).
 
 ### Does the Wopee.io MCP server work with Cursor?
 
