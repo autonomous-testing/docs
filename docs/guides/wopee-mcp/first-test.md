@@ -109,7 +109,6 @@ A good agent repeats the test case and asks before it starts, because the run us
 DISPATCH SUCCESSFUL — tests are now RUNNING (not yet completed).
 
 Tracking:
-- Suite UUID: <agent-suite-uuid>
 - Analysis Suite UUID: <analysis-suite-uuid>
 - Analysis Identifier: A001
 
@@ -138,9 +137,12 @@ Recent test executions (1 most recent):
 
 - US001:TC001 [A001] → IN_PROGRESS (2026-11-09T10:02:11.000Z)
   executedTestCaseUuid: <executed-test-case-uuid>
+  analysisSuiteUuid: <analysis-suite-uuid>
 
-Suite UUID of most recent: <agent-suite-uuid>
+Analysis suite UUID of most recent: <analysis-suite-uuid>
 Analysis Identifier of most recent: A001
+
+For a run's full report, call wopee_fetch_executed_test_cases with suiteUuid = the run's analysisSuiteUuid, its analysisIdentifier and its executedTestCaseUuid.
 ```
 
 The list holds up to 20 runs of the project, newest first; the agent matches its run by `executedTestCaseUuid`. If your agent stops waiting before a verdict (Copilot gives up after about 45 seconds), ask:
@@ -156,19 +158,22 @@ When the run is done, the line shows the verdict and the start of the testing ag
 ```text
 - US001:TC001 [A001] → PASSED (2026-11-09T10:04:37.000Z)
   executedTestCaseUuid: <executed-test-case-uuid>
-  Report: <first 200 characters of the agent's report>...
+  analysisSuiteUuid: <analysis-suite-uuid>
+  Report (first 200 characters): <first 200 characters of the agent's report>...
 ```
 
 ```text
 - US001:TC001 [A001] → FAILED (2026-11-09T10:04:37.000Z)
   executedTestCaseUuid: <executed-test-case-uuid>
-  Report: <first 200 characters of the agent's report>...
+  analysisSuiteUuid: <analysis-suite-uuid>
+  Report (first 200 characters): <first 200 characters of the agent's report>...
 ```
 
 ```text
 - US001:TC001 [A001] → INCOMPLETE (2026-11-09T10:04:37.000Z)
   executedTestCaseUuid: <executed-test-case-uuid>
-  Report: <first 200 characters of the agent's report>...
+  analysisSuiteUuid: <analysis-suite-uuid>
+  Report (first 200 characters): <first 200 characters of the agent's report>...
 ```
 
 | Verdict | What it means | Next |
@@ -176,6 +181,20 @@ When the run is done, the line shows the verdict and the start of the testing ag
 | `PASSED` | The testing agent proved the expected result with evidence | Nothing to do. Ask for the full report if you want the steps |
 | `FAILED` | The app did not do what the test expects, or the test is out of date | Ask the agent to read the full report (`wopee_fetch_executed_test_cases`), then fix the app or the test. "File the failed run as a GitHub issue" creates an issue with the evidence |
 | `INCOMPLETE` | The run could not prove a result, for example because of an infrastructure problem. It says nothing about your app | Read the report for the reason, then run the test again |
+
+For the full report of one run, the agent calls `wopee_fetch_executed_test_cases` with the run's `analysisSuiteUuid`, analysis identifier and `executedTestCaseUuid`.
+
+When a verdict gate disagreed with a pass, the run's lines name the gate, its evidence and the verdict the gates gave:
+
+```text
+- US001:TC001 [A001] → PASSED (2026-11-09T10:04:37.000Z)
+  executedTestCaseUuid: <executed-test-case-uuid>
+  analysisSuiteUuid: <analysis-suite-uuid>
+  Verdict gate disagreed (the gates' verdict: FAILED):
+  - <gate>: <evidence>
+```
+
+The run still counts as a pass; ask the agent to explain the disagreement.
 
 More on verdicts: [Verdict Integrity](../../concepts/verdict-integrity.md).
 
