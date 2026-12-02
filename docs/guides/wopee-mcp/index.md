@@ -425,7 +425,7 @@ The server also ships three MCP prompts. In Claude Code they appear as slash com
 
 - **Dispatch returns at once.** `wopee_dispatch_agent` and `wopee_dispatch_analysis` start the work on Wopee.io's runners and return within seconds. They do not return the verdict.
 - **The agent polls.** Nothing is pushed back to your editor. The agent calls `wopee_fetch_recent_executions` or `wopee_fetch_executed_test_cases` until the run is `PASSED`, `FAILED` or `INCOMPLETE`. A test run usually takes a few minutes, an analysis longer. If the agent stops waiting, ask it to check again.
-- **Two suite UUIDs.** `wopee_dispatch_agent` creates a new agent suite and prints it as "Suite UUID", next to the "Analysis Suite UUID". To fetch results, use the **analysis** suite UUID.
+- **Fetch results by analysis suite.** `wopee_dispatch_agent` and `wopee_fetch_recent_executions` print each run's analysis suite UUID (`analysisSuiteUuid`). `wopee_fetch_executed_test_cases` takes it, with the run's `executedTestCaseUuid` to return just that run and its full report.
 - **10 seconds between dispatches.** Each project accepts one dispatch every 10 seconds. The server retries automatically after a rate-limit answer.
 - **One test case per dispatch below Premium.** On plans below Premium, `wopee_dispatch_agent` takes one test case per call; the agent dispatches them one by one. Several test cases in one call need a Premium or Enterprise plan.
 - **Runs queue per dispatch.** Test cases sent in one dispatch run one after another when the project's Run Queue is **Sequential** (the default), or all at once when it is **Parallel**. Separate dispatches each make their own queue and run at the same time. See [Run Queue](../../concepts/agent-skills.md#run-queue).
