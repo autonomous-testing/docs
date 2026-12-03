@@ -171,7 +171,7 @@ Claude Desktop reads the [universal configuration](index.md#universal-configurat
 
 ## Remote-only clients
 
-Agents that accept only remote (HTTP) MCP servers, such as ChatGPT on the web and Replit Agent, cannot start the local server. Connect them to the [remote server](index.md#remote-server-oauth) at `https://mcp.wopee.io/mcp` instead; only Claude Code is tested with it so far. For ChatGPT on the web, see [ChatGPT](chatgpt.md); for claude.ai, see [Claude](claude.md).
+Agents that accept only remote (HTTP) MCP servers, such as ChatGPT on the web and Replit Agent, cannot start the local server. Connect them to the [remote server](index.md#remote-server-oauth) at `https://mcp.wopee.io/mcp` instead; that section lists the clients it is tested with. For ChatGPT on the web, see [ChatGPT](chatgpt.md); for claude.ai, see [Claude](claude.md).
 
 ## First prompt to try
 

@@ -1,6 +1,6 @@
 ---
 title: Add the Wopee.io MCP server to Cursor
-description: Set up the Wopee.io MCP server in Cursor with .cursor/mcp.json or the install link. API key from .env, enable it in Customize › MCPs, Cursor CLI, first prompt.
+description: Set up the Wopee.io MCP server in Cursor with the install link or .cursor/mcp.json. Remote server with a browser sign-in, or the local server with an API key from .env. Enable it in Customize › MCPs, Cursor CLI, first prompt.
 type: How-to
 verified: 27 October 2026
 ---
@@ -9,13 +9,41 @@ verified: 27 October 2026
 
 Connect Cursor to your Wopee.io project, so its agent can generate tests, run them with Wopee.io's testing agent and read the verdicts. The same configuration works in the Cursor editor and the Cursor CLI (`agent`). What the server does: [Wopee.io MCP server](index.md).
 
-Before you start: Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
+There are two ways to connect:
 
-Tested on 27 October 2026 with `wopee-mcp` 1.32.0 and Cursor 3.15 using `${env:...}`; `envFile` follows Cursor's documented config schema. The install link and the Cursor CLI follow Cursor's documentation.
+- **Remote server** (recommended): Cursor connects to `https://mcp.wopee.io/mcp` and you sign in once in the browser. No API key and no Node.js. Wopee.io cloud only.
+- **Local server**: Cursor starts `wopee-mcp` with `npx`, using an API key from `.env`. Use it for a dedicated or self-hosted Wopee.io instance. It needs Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
+
+The remote server was tested with Cursor on 24 November 2026. The local server was tested on 27 October 2026 with `wopee-mcp` 1.32.0 and Cursor 3.15 using `${env:...}`; `envFile` follows Cursor's documented config schema. The install links and the Cursor CLI follow Cursor's documentation.
 
 --8<-- "agent-setup-callout.md"
 
-## Add to .cursor/mcp.json
+## Connect the remote server
+
+[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=wopee&config=eyJ1cmwiOiJodHRwczovL21jcC53b3BlZS5pby9tY3AifQ==){ .md-button .md-button--primary }
+
+The link opens Cursor and adds a server named `wopee` with this configuration. To add it by hand, put it into `.cursor/mcp.json` in your project, or into `~/.cursor/mcp.json` for all projects:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "wopee": {
+      "url": "https://mcp.wopee.io/mcp"
+    }
+  }
+}
+```
+
+Then sign in:
+
+1. Open **Customize** › **MCPs**, switch the `wopee` server on and start its sign-in.
+2. Commander opens in the browser. Sign in (or sign up), pick the project, choose **Read only**, or **Read and write** if you administer the project, and click **Allow**. Running tests needs **Read and write**: a read-only connection lists only the tools that read.
+
+One sign-in connects one project. To use another, remove the connection under **More** › **Settings** › **MCP Connections** in Commander, then sign in again. More about the remote server: [Remote server (OAuth)](index.md#remote-server-oauth).
+
+The test SDKs and CI do not use this sign-in. They read `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from `.env`, as below.
+
+## Run the server locally with an API key
 
 Create `.cursor/mcp.json` in your project:
 
@@ -73,11 +101,11 @@ Cursor must see the exported variables:
 
 For a dedicated or self-hosted instance, also add `"WOPEE_API_URL": "${env:WOPEE_API_URL}"` and set that variable; leave the line out otherwise, because an unset variable becomes an empty string.
 
-## One-click install
+## One-click install of the local server
 
-[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=wopee&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIndvcGVlLW1jcCJdLCJlbnYiOnsiV09QRUVfQVBJX0tFWSI6IiR7ZW52OldPUEVFX0FQSV9LRVl9IiwiV09QRUVfUFJPSkVDVF9VVUlEIjoiJHtlbnY6V09QRUVfUFJPSkVDVF9VVUlEfSJ9fQ==){ .md-button }
+[Add the local server to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=wopee&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIndvcGVlLW1jcCJdLCJlbnYiOnsiV09QRUVfQVBJX0tFWSI6IiR7ZW52OldPUEVFX0FQSV9LRVl9IiwiV09QRUVfUFJPSkVDVF9VVUlEIjoiJHtlbnY6V09QRUVfUFJPSkVDVF9VVUlEfSJ9fQ==){ .md-button }
 
-The link opens Cursor and adds a server named `wopee` with the `env` references shown above. If the link does nothing (reported on some Linux desktops), add the configuration by hand.
+The link opens Cursor and adds a server named `wopee` with the `env` references shown above. If an install link does nothing (reported on some Linux desktops), add the configuration by hand.
 
 ## Cursor MCP config file location
 
@@ -130,6 +158,7 @@ An agent in Cursor combines the Wopee.io, Playwright and Atlassian MCP servers t
 
 | Problem | Fix |
 | --- | --- |
+| The remote server stays signed out, or lists only a few tools | Start the sign-in again from **Customize** › **MCPs**. A **Read only** connection lists only the tools that read; to run tests, remove the connection in Commander and allow **Read and write** |
 | `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | With `envFile`, check that `.env` is in the project root and holds both values. With `${env:...}`, Cursor does not see the variables; start it from a shell where they are exported (`cursor .`), or keep the values in your user-level `~/.cursor/mcp.json` |
 | The server is listed as **Disabled** | Project servers start disabled. Open the server in **Customize** › **MCPs** and switch on the `.cursor/mcp.json` source |
 | No server is listed at all | Check that the file is valid JSON under `mcpServers`, then switch the server on in **Customize** › **MCPs** |
@@ -142,7 +171,7 @@ All error messages and their fixes: [Troubleshooting](troubleshooting.md).
 
 ### How do I add an MCP server to Cursor?
 
-Add the server to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) under `mcpServers`, or use an install link. Then switch it on in **Customize** › **MCPs**.
+Add the server to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) under `mcpServers`, or use an install link. Then switch it on in **Customize** › **MCPs**. A remote server is a `url` entry; Cursor asks you to sign in if the server uses OAuth.
 
 ### Where is the Cursor MCP config file?
 

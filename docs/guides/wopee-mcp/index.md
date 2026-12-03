@@ -182,7 +182,7 @@ claude mcp add --transport http wopee https://mcp.wopee.io/mcp
 
 Run `/mcp`, select `wopee` and authenticate. Commander opens in the browser: pick the project, choose **Read only**, or **Read and write** if you administer the project, and click **Allow**. A read-only connection lists only the tools that read.
 
-- **Tested with Claude Code, and with claude.ai and ChatGPT on the web** (1 December 2026). Other clients that connect to remote MCP servers with OAuth use the same URL but are not tested yet. Setup steps for chat clients: [Claude](claude.md) and [ChatGPT](chatgpt.md) (in ChatGPT, choose DCR when you add the server).
+- **Tested with Claude Code, Cursor, VS Code, Codex and OpenCode** (24 November 2026), **and with claude.ai and ChatGPT on the web** (1 December 2026). Other clients that connect to remote MCP servers with OAuth use the same URL but are not tested yet. Setup steps: [Cursor](cursor.md), [Codex](codex.md), and for chat clients [Claude](claude.md) and [ChatGPT](chatgpt.md) (in ChatGPT, choose DCR when you add the server).
 - **Disconnect** a client in the project under **More** › **Settings** › **MCP Connections**. Access ends on its next request.
 - **The `.env` key stays** for the test SDKs and CI, which do not use OAuth. `npx -y @wopee-io/init@latest` still writes it. From version 1.4.0 it gives Claude Code this remote server and the other agents the local one; `--stdio` keeps the local server for Claude Code too.
 - **Wopee.io cloud only.** Dedicated and self-hosted instances use the local server.

@@ -1,6 +1,6 @@
 ---
 title: Add the Wopee.io MCP server to OpenAI Codex
-description: Set up the Wopee.io MCP server in OpenAI Codex (CLI, IDE extension, ChatGPT desktop app) with codex mcp add or config.toml. API key via env_vars, verify.
+description: Set up the Wopee.io MCP server in OpenAI Codex (CLI, IDE extension, ChatGPT desktop app). Remote server with codex mcp login, the Wopee.io plugin, or the local server with an API key via env_vars. Verify.
 type: How-to
 updated: 27 October 2026
 ---
@@ -9,11 +9,35 @@ updated: 27 October 2026
 
 Connect OpenAI Codex to your Wopee.io project, so it can generate tests, run them with Wopee.io's testing agent and read the verdicts. The Codex CLI, the Codex IDE extension and the ChatGPT desktop app share one configuration, so you set it up once. What the server does: [Wopee.io MCP server](index.md).
 
-Before you start: Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
+There are two ways to connect:
+
+- **Remote server** (recommended): Codex connects to `https://mcp.wopee.io/mcp` and you sign in once in the browser. No API key and no Node.js. Wopee.io cloud only. Tested with the Codex CLI on 24 November 2026.
+- **Local server**: Codex starts `wopee-mcp` with `npx`, using an API key. Use it for a dedicated or self-hosted Wopee.io instance. It needs Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
 
 --8<-- "agent-setup-callout.md"
 
-## Add to config.toml
+## Connect the remote server
+
+```shell
+codex mcp add wopee --url https://mcp.wopee.io/mcp
+codex mcp login wopee
+```
+
+`codex mcp login` opens Commander in the browser. Sign in (or sign up), pick the project, choose **Read only**, or **Read and write** if you administer the project, and click **Allow**. Running tests needs **Read and write**: a read-only connection lists only the tools that read. Then start a new Codex session.
+
+Or install the Wopee.io plugin, which adds the same server and a setup skill that guides the sign-in:
+
+```shell
+codex plugin marketplace add Wopee-io/agent-plugins
+codex plugin add wopee@wopee
+codex mcp login wopee
+```
+
+One sign-in connects one project. To use another, run `codex mcp logout wopee`, then `codex mcp login wopee` again. More about the remote server: [Remote server (OAuth)](index.md#remote-server-oauth).
+
+The test SDKs and CI do not use this sign-in. They read `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID`, as below.
+
+## Run the server locally: add to config.toml
 
 Add the server to `~/.codex/config.toml`:
 
@@ -26,7 +50,7 @@ env_vars = ["WOPEE_API_KEY", "WOPEE_PROJECT_UUID"]
 
 `env_vars` passes the two variables from the environment Codex runs in to the server, so the key is not stored in the file.
 
-## Add with the Codex CLI
+## Run the server locally: add with the Codex CLI
 
 ```shell
 codex mcp add wopee --env WOPEE_API_KEY=your-api-key --env WOPEE_PROJECT_UUID=your-project-uuid -- npx -y wopee-mcp
@@ -55,7 +79,7 @@ The IDE extension and the desktop app need the variables in the environment they
 
 ## Verify the Wopee.io MCP server is connected
 
-- CLI: `codex mcp list`, or `/mcp` inside a session.
+- CLI: `codex mcp list`, or `/mcp` inside a session. For the remote server, the **Auth** column shows whether you are signed in.
 - ChatGPT desktop app: `/mcp` in the composer.
 - IDE extension: the gear menu › MCP servers.
 
@@ -78,6 +102,7 @@ Codex connects with a project `.codex/config.toml`, lists the tests, writes a ne
 
 | Problem | Fix |
 | --- | --- |
+| `codex mcp list` shows the remote server as **Not logged in** | Run `codex mcp login wopee` and allow the connection in Commander |
 | `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | With `env_vars`, the variables were not set when Codex started. Export them and restart |
 | The project `.codex/config.toml` is ignored | Codex reads project config only in trusted projects |
 | The server does not start | Run `npx -y wopee-mcp` in a terminal to see the error. Usually Node.js is older than 20.18 |
@@ -88,7 +113,7 @@ All error messages and their fixes: [Troubleshooting](troubleshooting.md).
 
 ### How do I add an MCP server to Codex?
 
-Run `codex mcp add <name> -- <command>`, or add a `[mcp_servers.<name>]` table to `~/.codex/config.toml`.
+Run `codex mcp add <name> --url <url>` for a remote server or `codex mcp add <name> -- <command>` for a local one, or add a `[mcp_servers.<name>]` table to `~/.codex/config.toml`. Sign in to a remote server with `codex mcp login <name>`.
 
 ### Where is the Codex MCP config file?
 
@@ -96,4 +121,4 @@ Run `codex mcp add <name> -- <command>`, or add a `[mcp_servers.<name>]` table t
 
 ### Does the Wopee.io MCP server work in ChatGPT?
 
-In the ChatGPT desktop app, yes: it uses the Codex configuration. ChatGPT on the web cannot start local MCP servers; the [remote server](index.md#remote-server-oauth) is not tested with it yet. Setup steps: [ChatGPT](chatgpt.md).
+In the ChatGPT desktop app, yes: it uses the Codex configuration. ChatGPT on the web cannot start local MCP servers; it connects to the [remote server](index.md#remote-server-oauth). Setup steps: [ChatGPT](chatgpt.md).
