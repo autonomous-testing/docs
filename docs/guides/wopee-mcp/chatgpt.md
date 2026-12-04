@@ -51,11 +51,11 @@ When you connect, Commander opens:
 
 Commander shows a warning that the app registered itself, so anyone could have chosen its name. That is how DCR works: continue if you started the connection from ChatGPT just now.
 
-**Running tests needs Read and write.** A Read only connection reads tests and results, and ChatGPT does not get the tools that start runs or change tests. You can choose **Read and write** if you administer the project. To switch later, disconnect and connect again.
+**Running tests needs Read and write.** A Read only connection reads tests and results, and Wopee.io refuses runs and changes. If you switch from Read and write to Read only, ChatGPT may still offer the run tool; Wopee.io refuses the call and ChatGPT asks you to reconnect. You can choose **Read and write** if you administer the project. To switch later, disconnect and connect again.
 
 ## Choose when ChatGPT asks
 
-Wopee.io marks every tool as read or write, and none of its tools deletes anything. A new plugin starts with the permission **Allow low-risk**, and with it ChatGPT started a run (`wopee_dispatch_agent`) without asking. To be asked before runs, open **Settings** › **Plugins** › **Wopee.io** and choose a stricter **Permission**. *(to verify: the names of the stricter levels and the confirmation dialog)*
+Wopee.io marks every tool as read or write, and none of its tools deletes anything. A new plugin starts with the permission **Allow low-risk**, and with it ChatGPT started a run (`wopee_dispatch_agent`) without asking. To be asked before runs, open **Settings** › **Plugins** › **Wopee.io** › **Permission** and choose **Allow read-only tools**: reads run without asking, and before a run ChatGPT asks "Allow ChatGPT to use Wopee.io?" with **Allow once**, **Always allow** or **Deny**. **Always ask** also asks before every read, and **Allow all tools** never asks.
 
 ## First prompts to try
 
