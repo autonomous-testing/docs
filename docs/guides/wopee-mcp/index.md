@@ -429,7 +429,7 @@ A coding agent with a project key (the local server) gets 18 tools: every tool b
 | Status | Meaning |
 | --- | --- |
 | `ok` | Matches the baseline: a pass |
-| `new` | No baseline existed, so this screenshot became the baseline. Nothing was compared: neither a pass nor a fail |
+| `new` | No baseline yet, so nothing was compared: neither a pass nor a fail. Approve it in Commander to make it the baseline; until then, every check of this step stays `new` |
 | `unresolved` | Differs from the baseline and waits for someone to approve or reject it in Commander: neither a pass nor a fail yet |
 | `approved`, `autoApproved` | Approved in Commander, by a person or automatically for a difference approved before: a pass |
 | `failed` | Rejected in Commander: a fail |
@@ -438,7 +438,7 @@ A coding agent with a project key (the local server) gets 18 tools: every tool b
 - **Baselines per environment.** A baseline belongs to a `trackName` (default `<scenario>-<step>`) and to the `os`, `browser`, `device` and `viewport` labels. Screenshots taken on your machine rarely match baselines taken on CI runners, so keep local baselines on their own branch, or pass `baselineBranch` on purpose. See [Baselines and branches](../../visual-testing.md#baselines-and-branches).
 - **Only workspace files.** The server reads a PNG only inside the folders your client opened (or its working directory), up to 25 MB.
 - **Repeats replay.** The same check with the same inputs within 10 minutes returns the first answer. To compare a screenshot again, check it in a new run.
-- **Counts as of finish.** `wopee_finish_visual_run` counts the statuses when the run closes. Approvals made later in Commander do not change its answer.
+- **Finish again after a review.** `wopee_finish_visual_run` counts the statuses at the time of the call. After someone approves or rejects screenshots in Commander, ask the agent to finish the run again: it changes nothing and counts the new decisions.
 
 ### Prompts
 
