@@ -45,7 +45,7 @@ The top-level key in `.vscode/mcp.json` is `servers`, not `mcpServers`. The file
 
 ### Start the server
 
-1. Open `.vscode/mcp.json`. Above the `wopee` entry, click **Start**. The CodeLens changes to **Running | 15 tools | 3 prompts**.
+1. Open `.vscode/mcp.json`. Above the `wopee` entry, click **Start**. The CodeLens changes to **Running | 18 tools | 3 prompts**.
 
     ![.vscode/mcp.json in VS Code with the Running, 15 tools, 3 prompts CodeLens above the wopee entry](../../img/guides/wopee-mcp/vscode-mcp-json-running.webp){ width="895" height="385" }
 
@@ -108,7 +108,7 @@ VS Code does not pass servers that use `${input:...}` on to Copilot agent sessio
 
 ### Verify the Wopee.io MCP server is connected
 
-1. The CodeLens in `.vscode/mcp.json` shows **Running | 15 tools | 3 prompts**.
+1. The CodeLens in `.vscode/mcp.json` shows **Running | 18 tools | 3 prompts**.
 2. Or run **MCP: List Servers** from the Command Palette and select `wopee`. It shows the state; **Show Output** shows the server log.
 
 ## Copilot CLI

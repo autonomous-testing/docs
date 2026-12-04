@@ -1,11 +1,11 @@
 ---
 title: Wopee.io MCP server for AI coding agents
-description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 15 tools, limits.
+description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 18 tools, limits.
 ---
 
 # Wopee.io MCP server
 
-The Wopee.io MCP server (npm package [`wopee-mcp`](https://www.npmjs.com/package/wopee-mcp){: target="\_blank"}, registry name `io.github.Wopee-io/wopee-mcp`) connects your AI coding agent to your Wopee.io project over the Model Context Protocol. From the chat, the agent can explore your web app, generate user stories and test cases, start Wopee.io's testing agent on them, read the verdicts with the agent's report, and file a failed run as a GitHub issue. The browsers run on Wopee.io's runners, not on your machine.
+The Wopee.io MCP server (npm package [`wopee-mcp`](https://www.npmjs.com/package/wopee-mcp){: target="\_blank"}, registry name `io.github.Wopee-io/wopee-mcp`) connects your AI coding agent to your Wopee.io project over the Model Context Protocol. From the chat, the agent can explore your web app, generate user stories and test cases, start Wopee.io's testing agent on them, read the verdicts with the agent's report, and file a failed run as a GitHub issue. The browsers run on Wopee.io's runners, not on your machine. It can also compare screenshots your agent already has with their visual baselines in Commander.
 
 Playwright MCP gives your agent a browser to drive step by step. The Wopee.io MCP server gives it a tester: one call starts a test run in the cloud, and the agent gets back a verdict with evidence. Your tests, their history and the reports stay in your Wopee.io project, where your team can open them in [Commander](https://cmd.wopee.io/login){: target="\_blank"}.
 
@@ -100,7 +100,7 @@ On Windows PowerShell use `$env:WOPEE_API_KEY = "your-api-key"`. To keep them ac
     }
     ```
 
-    Click **Start** above the entry; it shows **Running | 15 tools | 3 prompts**. If the server shows **Error**, switch the chat session type to **Local**. Details, install link and Copilot CLI: [GitHub Copilot](github-copilot.md).
+    Click **Start** above the entry; it shows **Running | 18 tools | 3 prompts**. If the server shows **Error**, switch the chat session type to **Local**. Details, install link and Copilot CLI: [GitHub Copilot](github-copilot.md).
 
 === "Cursor"
 
@@ -229,7 +229,7 @@ One server entry works with one project. To use several projects, add one entry 
 ## Verify the connection
 
 1. Check that your agent lists the server as connected: `/mcp` in Claude Code, Copilot CLI, Codex and Gemini CLI; the **Start** CodeLens in `.vscode/mcp.json` or **MCP: List Servers** in VS Code; **Customize** › **MCPs** in Cursor; `opencode mcp list` in OpenCode. Each agent's guide has the exact place.
-2. Check that it shows **15 tools** starting with `wopee_`.
+2. Check that it shows **18 tools** starting with `wopee_` (15 with the [remote server](#remote-server-oauth)).
 3. Ask a read-only question: "List my Wopee.io analysis suites". You get the suites of your project with their identifiers (`A001`, `A002`, ...) and status.
 
 If the tools load but every answer contains an error such as `[AUTH_ERROR]`, see [Troubleshooting](troubleshooting.md). The server returns errors as normal text, so the client may show the call as successful.
@@ -312,6 +312,14 @@ In Wopee.io, add a check to US001:TC002 that the confirmation heading contains "
 
 Tools: `wopee_fetch_artifact` (`USER_STORIES`) → `wopee_update_artifact` (`USER_STORIES`, the whole array with the new step) → `wopee_fetch_artifact` again to confirm. The step format: [Save an assertion and read it back](../../concepts/tools-and-assertions.md#save-and-read-back).
 
+### Check screenshots visually
+
+```text
+Take screenshots of the checkout pages with Playwright and check them visually with Wopee.io.
+```
+
+Tools: `wopee_start_visual_run` → `wopee_check_visual` for each PNG → `wopee_finish_visual_run`. The agent brings the screenshots itself; the tools upload them and compare them with their baselines, as the [visual testing SDKs](../../visual-testing.md) do. Needs the local server and version 1.43.0 or later. What each status means: [Visual check statuses](#visual-check-statuses).
+
 ### Prompts for testers and test managers
 
 These work from a chat window, in [Claude](claude.md) or [ChatGPT](chatgpt.md), as well as from a coding agent. Add "in Wopee.io" when the chat has other tools too (in ChatGPT, start with `@Wopee.io`). Prompts that start or change something need a **Read and write** connection, and the chat can ask before it starts a run.
@@ -383,7 +391,7 @@ Summarise where testing stands for my test manager: how many tests we have, how 
 
 ## Tools reference
 
-A coding agent gets 15 tools, with a project key or with the [remote server](#remote-server-oauth) and **Read and write**: every tool below except the two chat tools. A **Read only** connection gets the 8 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
+A coding agent with a project key (the local server) gets 18 tools: every tool below except the two chat tools. The [remote server](#remote-server-oauth) with **Read and write** gets 15: not the three visual tools either, because they read screenshots from your disk. A **Read only** connection gets the 8 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
 
 | Tool | What it does | Access | Timing |
 | --- | --- | --- | --- |
@@ -404,12 +412,33 @@ A coding agent gets 15 tools, with a project key or with the [remote server](#re
 | `wopee_read_chat_history` | Reads the project chat. Only inside Commander's Assistant; not offered with a project key or the remote server | read | seconds |
 | `wopee_setup_check` | Checks the connection: the project, its app URL, the plan and steps left, and a Commander link. With a key, names the problem when the key belongs to another project or is rejected | read | seconds |
 | `wopee_search_docs` | Searches docs.wopee.io and returns the matching sections with their page URL | read | seconds |
+| `wopee_start_visual_run` | Opens a new visual run on a branch (default `master`) and returns its `runId`, or joins an existing run by `runId`. Local server only | write | seconds |
+| `wopee_check_visual` | Uploads a PNG from your workspace and compares it with its baseline. Returns the status, the diff percentage, the checkpoint ID and a Commander link. Local server only | write | seconds, up to 3 min |
+| `wopee_finish_visual_run` | Closes the run and returns its steps and scenarios counted by status, with a Commander link to the run. Local server only | write | seconds |
 
 `wopee_generate_artifact` types: `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES_WITH_TEST_CASES`, `TEST_CASES`, `TEST_CASE_STEPS`, `REUSABLE_TEST_CASES`, `REUSABLE_TEST_CASE_STEPS`. Generate in order: app context, then user stories, then test cases, then steps.
 
 !!! warning "Generations that replace your tests"
 
     `USER_STORIES_WITH_TEST_CASES` rebuilds every user story and test case of the suite, `TEST_CASE_STEPS` regenerates steps, and `TEST_CASES` with `mode: CREATE` replaces test cases and their run history. Use them on an existing suite only when you mean it. `TEST_CASES` defaults to `UPDATE` from version 1.32.0; older versions defaulted to `CREATE`.
+
+### Visual check statuses
+
+`wopee_check_visual` returns one of these statuses, with its meaning, so the agent reports it correctly:
+
+| Status | Meaning |
+| --- | --- |
+| `ok` | Matches the baseline: a pass |
+| `new` | No baseline existed, so this screenshot became the baseline. Nothing was compared: neither a pass nor a fail |
+| `unresolved` | Differs from the baseline and waits for someone to approve or reject it in Commander: neither a pass nor a fail yet |
+| `approved`, `autoApproved` | Approved in Commander, by a person or automatically for a difference approved before: a pass |
+| `failed` | Rejected in Commander: a fail |
+
+- **One run per start.** Each `wopee_start_visual_run` opens a new run: the date, time and 4 random characters are added to its name. To add screenshots to a run an SDK opened in CI, pass its suite UUID as `runId`.
+- **Baselines per environment.** A baseline belongs to a `trackName` (default `<scenario>-<step>`) and to the `os`, `browser`, `device` and `viewport` labels. Screenshots taken on your machine rarely match baselines taken on CI runners, so keep local baselines on their own branch, or pass `baselineBranch` on purpose. See [Baselines and branches](../../visual-testing.md#baselines-and-branches).
+- **Only workspace files.** The server reads a PNG only inside the folders your client opened (or its working directory), up to 25 MB.
+- **Repeats replay.** The same check with the same inputs within 10 minutes returns the first answer. To compare a screenshot again, check it in a new run.
+- **Counts as of finish.** `wopee_finish_visual_run` counts the statuses when the run closes. Approvals made later in Commander do not change its answer.
 
 ### Prompts
 
@@ -452,10 +481,10 @@ The server also ships three MCP prompts. In Claude Code they appear as slash com
 - **The key is a project key.** It gives access to one project and acts with the rights of the user who created it. Give it the same care as a password.
 - **Keep keys out of prompts, chats and committed files.** Use environment variables, your client's secret input or a secret manager.
 - **Rotate a key** by generating a new one under **API Keys** and deleting the old one under **Existing keys**.
-- **Review write tools.** The server tells your client which tools only read and which change something, but it does not ask for confirmation itself. Keep your client's tool approval on for tools that dispatch runs, generate tests, change artifacts or variables, or create issues.
+- **Review write tools.** The server tells your client which tools only read and which change something, but it does not ask for confirmation itself. Keep your client's tool approval on for tools that dispatch runs, generate tests, change artifacts or variables, upload screenshots, or create issues.
 - **Treat results as data.** Test reports, artifacts, variables and chat history can hold text from your app, from web pages or from other people. Since version 1.39.1, the server returns this stored data between marker lines, removes invisible characters and tells the agent not to follow instructions in it.
 - **Know what marking cannot do.** It lowers the risk of prompt injection but cannot remove it: a model can still be misled by text it reads. Setup checks and run confirmations are cleaned but not marked, and they can include project and suite names. Check what an agent proposes before you approve a change.
-- **What leaves your machine.** The server sends only the tool arguments to the Wopee.io API: identifiers, instructions, variables and content your agent chooses to upload. It does not read your repository by itself.
+- **What leaves your machine.** The server sends only the tool arguments to the Wopee.io API: identifiers, instructions, variables and content your agent chooses to upload. It does not read your repository by itself. The one file it reads is the screenshot (and page HTML) whose path the agent passes to `wopee_check_visual`, only inside your workspace folders, and it uploads that to Wopee.io.
 
 ## What is not possible through MCP
 
@@ -476,7 +505,7 @@ Every error message and its fix, and the setup problems (the server not visible 
 
 ### What is the Wopee.io MCP server?
 
-An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the official MCP Registry as `io.github.Wopee-io/wopee-mcp`. It gives AI coding agents 15 tools to explore a web app, generate tests, run them with Wopee.io's testing agent in the cloud, read verdicts and file GitHub issues. Source: [github.com/Wopee-io/wopee-mcp](https://github.com/Wopee-io/wopee-mcp){: target="\_blank"}.
+An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the official MCP Registry as `io.github.Wopee-io/wopee-mcp`. It gives AI coding agents 18 tools to explore a web app, generate tests, run them with Wopee.io's testing agent in the cloud, read verdicts, file GitHub issues and check screenshots against their visual baselines. Source: [github.com/Wopee-io/wopee-mcp](https://github.com/Wopee-io/wopee-mcp){: target="\_blank"}.
 
 ### Which coding agents does the Wopee.io MCP server work with?
 
@@ -519,7 +548,7 @@ The server is open source. Using it needs a Wopee.io account and an API key; run
 
 ### Is my source code sent to Wopee.io?
 
-Not by the server. It sends only what your agent passes in tool calls, for example an app description it wrote from your code or a spec it uploads as `APP_CONTEXT`.
+Not by the server. It sends only what your agent passes in tool calls, for example an app description it wrote from your code, a spec it uploads as `APP_CONTEXT`, or a screenshot it checks with `wopee_check_visual`.
 
 ### Does it have a remote (HTTP) endpoint?
 

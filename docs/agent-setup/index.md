@@ -181,4 +181,4 @@ How many tests do I have in Wopee.io, and which ones have never run?
 
 - [Your first test from your coding agent](../guides/wopee-mcp/first-test.md): from the first question to a verdict, with sample outputs
 - [Troubleshooting](../guides/wopee-mcp/troubleshooting.md): every error message and its fix
-- [Wopee.io MCP server](../guides/wopee-mcp/index.md): all 15 tools, prompts and how runs work
+- [Wopee.io MCP server](../guides/wopee-mcp/index.md): all 18 tools, prompts and how runs work
