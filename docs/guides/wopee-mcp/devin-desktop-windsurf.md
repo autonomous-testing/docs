@@ -44,7 +44,7 @@ Before you start: Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT
 
 ## Verify the Wopee.io MCP server is connected
 
-In the Cascade panel, open the **...** menu › **MCPs**. The `wopee` server lists 15 tools. Devin Desktop allows up to 100 tools across all servers; disable tools you do not need if you reach the limit.
+In the Cascade panel, open the **...** menu › **MCPs**. The `wopee` server lists 18 tools. Devin Desktop allows up to 100 tools across all servers; disable tools you do not need if you reach the limit.
 
 ## Devin (cloud)
 
