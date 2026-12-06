@@ -187,7 +187,7 @@ The status chips on each panel show which levels currently have a file and when 
 
 ## Supported storage types
 
-Wopee.io AI Agent automatically loads data from the `data` directory. It is based on Playwright's [browser context](https://playwright.dev/docs/test-state#browser-context) and supports multiple browser storage mechanisms:
+Wopee.io AI Agent automatically loads data from the `data` directory. It is based on Playwright's [browser context](https://playwright.dev/docs/browser-contexts) and supports multiple browser storage mechanisms:
 
 ### localStorage
 
