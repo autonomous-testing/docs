@@ -94,6 +94,8 @@ The agent opens the protection page, not your app. Because these pages often ans
 
     `x-vercel-set-bypass-cookie=true` makes Vercel set a cookie, so the pages the agent opens next get through too. The secret is then part of the project URL: everyone in the project sees it, and screenshots, video and traces can show it. Use a secret only for testing and revoke it in Vercel when you are done.
 
+For an app built with Vercel, Lovable or Base44, [Testing Apps Built With Vercel, Lovable or Base44](https://wopee.io/blog/test-vercel-lovable-base44-apps/){: target="\_blank"} walks through the three things that usually stop the first run: preview protection, Google-only sign-in and test users.
+
 **Netlify:** password protection and team login on Deploy Previews stop the agent the same way. Turn them off for the deploy you test, or test a deploy without them. A `Basic-Auth` rule in Netlify's `_headers` file is [basic auth](#basic-auth).
 
 ## Cloudflare, bot checks and CAPTCHA { #cloudflare-captcha }
