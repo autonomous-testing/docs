@@ -90,7 +90,7 @@ claude mcp list
 claude mcp get wopee
 ```
 
-`claude mcp list` shows `wopee` as **✔ Connected**. Inside a session, run `/mcp`: the list shows **wopee · 18 tools**. The server's three prompts appear as slash commands: `/mcp__wopee__fetch-project-summary`, `/mcp__wopee__fetch-test-results` and `/mcp__wopee__run-test`.
+`claude mcp list` shows `wopee` as **✔ Connected**. Inside a session, run `/mcp`: the list shows **wopee · 19 tools**. The server's three prompts appear as slash commands: `/mcp__wopee__fetch-project-summary`, `/mcp__wopee__fetch-test-results` and `/mcp__wopee__run-test`.
 
 ![The /mcp list in Claude Code with wopee connected and 15 tools](../../img/guides/wopee-mcp/claude-code-mcp.webp){ width="600" height="197" }
 
