@@ -1,6 +1,7 @@
 ---
 title: Agent Skills and Run Queue
 description: "How Wopee.io Agent Skills work: SKILL.md files in the project repository, how the agent loads them, the Off, Read-only and Auto-update modes, and how the Sequential and Parallel Run Queue and Stop queue on failure interact with them."
+type: Concept
 updated: 8 December 2026
 ---
 
@@ -16,7 +17,7 @@ The **Run Queue** decides how tests that you start together are executed: one af
 
 ## What this page covers
 
-Where the settings are, what each mode does, how the Run Queue works and how it combines with skills, what a skill is and where it lives, how the agent loads skills, and how Auto-update writes them. A reference section at the end lists the file format rules, the log lines and the limits. For advice on which mode to use when, how to write skills and how to review the agent's changes, see [Agent Skills: good practices](../guides/agent-skills.md).
+Where the settings are, what each mode does, a summary of the Run Queue and how it combines with skills, what a skill is and where it lives, how the agent loads skills, and how Auto-update writes them. A reference section at the end lists the file format rules, the log lines and the limits. For advice on which mode to use when, how to write skills and how to review the agent's changes, see [Agent Skills: good practices](../guides/agent-skills.md).
 
 ---
 
@@ -24,8 +25,10 @@ Where the settings are, what each mode does, how the Run Queue works and how it 
 
 Open the project and go to **More** › **Settings** › **Skills**. This opens the **Skills** tab of the Project Settings dialog. The tab has two sections:
 
-- **Agent Skills** – a toggle with **Off**, **Read-only** and **Auto-update**. The help text under it changes with your choice.
-- **Run Queue** – a toggle with **Sequential** and **Parallel**. When **Sequential** is selected, a **Stop queue on failure** checkbox appears below it.
+![Project Settings, Skills tab: Agent Skills set to Off, Run Queue set to Sequential, and the Stop queue on failure checkbox](../img/guides/run-tests/settings-skills.webp){ width="636" height="459" loading="lazy" }
+
+- **Agent Skills**: a toggle with **Off**, **Read-only** and **Auto-update**. The help text under it changes with your choice.
+- **Run Queue**: a toggle with **Sequential** and **Parallel**. When **Sequential** is selected, a **Stop queue on failure** checkbox appears below it.
 
 | Setting | Default |
 | --- | --- |
@@ -83,69 +86,18 @@ A run that is already going keeps its mode, with one exception: if you switch aw
 
 ## Run Queue
 
-The Run Queue applies to tests that are **started together**: in one click, one run request or one test plan.
+The Run Queue applies to tests that are **started together**: in one click, one run request or one test plan. **Sequential** (the default) runs them one by one, oldest first. **Parallel** starts them all at once. The full description lives in one place: [Order and queue](../guides/run-tests.md#order-and-queue) in _Run tests and test plans_.
 
-| Mode | What happens |
-| --- | --- |
-| **Sequential** (default) | The first test starts. The others show as **Queued** and start one by one, each after the previous run has its final verdict and, with **Auto-update**, its skill update is committed. They run oldest first, in the order they were sent. |
-| **Parallel** | Every test starts at once, each as its own run. How many really run at the same time depends on free test runners; the rest wait for a runner. |
-
-Speed and cost: each test is one run in both modes, so the queue mode does not change how a single run is executed or counted. Only the total time differs. A **Sequential** batch takes at least the sum of its runs, plus processing between them: ten five-minute tests take 50 minutes or more. A **Parallel** batch takes about as long as its slowest test, if enough runners are free.
-
-### Stop queue on failure
-
-With **Stop queue on failure** checked, a test that ends badly stops the rest of its queue: all tests still **Queued** in that batch become **Stopped**, and the batch shows as failed. A test ends badly when its verdict is **Failed** or **Incomplete**, or when the run errors out. Not only **Failed** counts: an **Incomplete** verdict from [Verdict Integrity](verdict-integrity.md), a cancelled job or a run that never reported back stop the queue too.
-
-Unchecked, a failed test does not hold up the queue: the next test starts as soon as the failure is recorded.
-
-Two exceptions:
-
-- If Wopee.io fails to process a finished test, the remaining queued tests are stopped even when **Stop queue on failure** is unchecked.
-- A failed skill commit does not stop the queue.
-
-The checkbox is hidden when **Parallel** is selected, but its saved value is kept and still applies to the scenarios the agent runs after a crawl. Those are always queued one by one, even on a **Parallel** project.
-
-### What counts as started together
-
-Each start makes its own queue. A second start in the same project within 10 seconds of the previous one is refused with "Dispatch rate limit exceeded". Starts further apart each make their own queue and run at the same time on a **Sequential** project.
-
-| How you start tests | Queues |
-| --- | --- |
-| Run one test | Starts at once. |
-| Select several tests in an analysis and run them | One queue. |
-| **Run all N tests** in the analysis workspace | One queue. |
-| Run a test plan | One queue across all analyses in the plan. |
-| **Run (N)** in **Scenarios** with tests from several analyses | One queue across all the selected tests. |
-| Scenarios the agent runs automatically after a crawl (up to 4 by default) | Their own queue, always run one by one, even on a **Parallel** project. |
-
-To run a mixed selection strictly one at a time, put the tests into a test plan and run the plan.
-
-### Stopping a queue
-
-- In the analysis test list, **Stop queue** opens "Stop all queued tests?". **Stop all** stops the current test and cancels every queued one.
-- Each test's menu has **Stop/Dequeue** for a single test.
-
-Stopping marks the tests **Stopped** in Commander at once, but does not cancel a job that is already running. That run keeps going, its result can replace **Stopped**, and with **Auto-update** it can still commit a skill update. To prevent that, switch to **Read-only** before it finishes.
-
-### Runs that never report back
-
-If a running test's workflow finished without reporting back, Wopee.io closes it as **Incomplete** automatically, usually a few minutes after GitHub reports the run as completed. If GitHub never created a workflow run for the start, it is closed after about 15 minutes. Only then does the queue continue, or stop if **Stop queue on failure** is checked.
-
-A run that GitHub still reports as queued or in progress, for example while it waits for a free runner, is never closed automatically, however long it takes. A **Sequential** queue waits behind it. A longer time limit applies only when GitHub cannot be asked about the run at all.
+- **Stop queue on failure**{ #stop-queue-on-failure }: on a **Sequential** project, a test that ends **Failed** or **Incomplete**, or a run that errors out, turns the tests still **Queued** into **Stopped**. See [Stop queue on failure](../guides/run-tests.md#stop-queue-on-failure).
+- **What counts as started together**{ #what-counts-as-started-together }: each start makes its own queue. See [What counts as started together](../guides/run-tests.md#started-together).
+- **Stopping a queue**{ #stopping-a-queue }: stopping marks tests **Stopped** at once, but does not cancel a job that is already running. See [Stop runs](../guides/run-tests.md#stop-runs).
+- **Runs that never report back**{ #runs-that-never-report-back }: Wopee.io closes them as **Incomplete**, and only then does the queue continue. See [Runs that never report back](../guides/run-tests.md#runs-that-never-report-back).
 
 ## How Run Queue and skills work together
 
-With **Auto-update** and **Sequential**, Wopee.io commits a run's skill update before it starts the next test in the queue. The next test uses the repository after that commit, so it can use what the previous test learned. This is what the **Sequential** help text means by "each run benefits from skills learned in previous runs".
+With **Auto-update** and **Sequential**, Wopee.io commits a run's skill update before it starts the next test in the queue, so each test can use what the tests before it learned. On **Parallel**, tests in one batch do not see each other's updates; only the next batch does. The agent itself does not know the Run Queue mode.
 
-| Combination | Effect |
-| --- | --- |
-| **Auto-update** + **Sequential** | Each test in the batch starts with the skills committed by the tests before it, and a wrong lesson spreads the same way. **Stop queue on failure** ends the batch at the first Failed or Incomplete run, but that run's update is still committed, and lessons from passed runs are never stopped. Review the commits after the batch. |
-| **Auto-update** + **Parallel** | Every test can still commit one skill, so the next batch starts with what this batch learned. Tests inside this batch do not see each other's updates. If two tests update the same skill, the later commit replaces the earlier one completely. |
-| **Read-only** + **Parallel** | All tests read the same reviewed skills. Fast, and nothing is written. |
-| **Read-only** + **Sequential** | No learning between tests. Useful when tests share accounts or data, or the test environment cannot take many runs at once. |
-| **Off** + either | No skills. The queue only controls order and load. |
-
-The agent itself does not know the Run Queue mode. Ordering and stopping are handled by Wopee.io between runs. Only a **Sequential** batch passes lessons from one test to the next. Separate starts run at the same time and start from the same skills; later starts see what earlier batches committed.
+Every combination of skills mode and queue mode, with its effect: [Run Queue and Agent Skills](../guides/run-tests.md#queue-and-skills).
 
 ## What a skill is
 

@@ -2,6 +2,7 @@
 title: Intent-driven and Scripted Tests
 description: "Intent-driven tests (description only) and scripted tests (saved steps) in Wopee.io: how each runs, when to use which and how to switch."
 updated: 8 December 2026
+type: Concept
 ---
 
 # Intent-driven and Scripted Tests
@@ -230,6 +231,6 @@ When you generate scenarios again, keep **Keep existing scenarios** on. With it 
 - [Verdict Integrity](verdict-integrity.md)
 - [Self-Healing](self-healing.md)
 - [Tools & Assertions](tools-and-assertions.md)
-- [Prompting Guidelines](prompting-guidelines.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Write test instructions](../guides/write-test-instructions.md)
+- [Quickstart](../ai-agent.md)
 - [Run tests and test plans](../guides/run-tests.md)

@@ -86,9 +86,16 @@ OpenCode prefixes tool names with the server name, so the agent calls the tools 
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-OpenCode calls `wopee_wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+OpenCode calls `wopee_wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ![OpenCode reports that a Wopee.io test passed, with the steps and the verdict](../../img/guides/wopee-mcp/opencode-test-passed.webp){ width="1400" height="196" loading="lazy" }
+
+## Watch it done
+
+<div class="yt-facade"><a href="https://youtu.be/YAdk6--xxVE" data-yt="YAdk6--xxVE" data-title="OpenCode MCP Setup for Testing"><img src="https://i.ytimg.com/vi/YAdk6--xxVE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: OpenCode with the Wopee.io MCP server, 5:10</span></a></div>
+
+OpenCode gets the Wopee.io MCP server as its testing agent, from the setup to a test run. 5:10.
+{ .wo-video-caption }
 
 ## Troubleshooting
 
@@ -115,3 +122,10 @@ Add it under `mcp` in `opencode.json` with `"type": "local"` and `command` as an
 ### Can OpenCode run end-to-end tests with MCP?
 
 Yes. With the Wopee.io MCP server, OpenCode starts Wopee.io's testing agent on your test cases, waits for the verdicts and reads the agent's report. The browsers run in the cloud.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

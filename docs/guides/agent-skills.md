@@ -50,42 +50,15 @@ When to use **Off**:
 
 ## Combine skills with the Run Queue
 
-| Combination | Use it for | Watch out for |
-| --- | --- | --- |
-| **Auto-update** + **Sequential** + Stop queue on failure | Learning batches. Each test starts with the skills the tests before it committed. | Tests run one at a time, so the batch takes longer. |
-| **Read-only** + **Parallel** | Fast regression on reviewed skills. | Tests must not share accounts or data whose state they change. |
-| **Read-only** + **Sequential** | Tests that share accounts or data, or an environment that cannot take many runs at once. | Order gives no learning benefit here. |
-| **Auto-update** + **Parallel** | Rarely useful: only when the tests touch unrelated parts of the app. | Tests in the batch do not learn from each other, and two updates to the same skill overwrite each other completely. The next batch does see the surviving updates. |
-
-Only a **Sequential** batch passes lessons from one test to the next. Separate starts run at the same time and start from the same skills; later starts see what earlier batches committed. A **Run (N)** in **Scenarios** makes one queue, also across several analyses.
+Only a **Sequential** batch passes lessons from one test to the next, so run learning batches with **Auto-update**, **Sequential** and **Stop queue on failure**. For fast regression on reviewed skills, use **Read-only** with **Parallel**, when the tests do not share accounts or data. The table of every combination, with what to use it for and what to watch out for: [Run Queue and Agent Skills](run-tests.md#queue-and-skills).
 
 ### Stop queue on failure
 
-Turn it **on** when:
-
-- an early failure makes the rest meaningless, for example a broken sign-in;
-- you run **Auto-update** batches, so a failing run does not keep feeding the rest of the batch. Its own update is still committed, so review it;
-- you run a short smoke or gate suite.
-
-Turn it **off** when:
-
-- you want the full list of failures, for example in a nightly regression run;
-- you measure the effect of skills, because stopping early drops the later results.
-
-Remember that the queue stops on **Incomplete** and on runs that error out, not only on **Failed**. A stopped queue is a partial result: tests that never ran are untested, not passed. Rerun the full set after the fix.
-
-On **Parallel** the checkbox is hidden, but its saved value still applies to the scenarios the agent runs after a crawl, which always run one by one.
+Turn it on for learning batches, smoke suites and gates. Turn it off when you want the full list of failures or measure the effect of skills. The queue also stops on **Incomplete** and on runs that error out. When to use it and its exceptions: [Stop queue on failure](run-tests.md#stop-queue-on-failure).
 
 ### Make tests safe to run in parallel
 
-Before you switch a project to **Parallel**:
-
-- Each test creates the data it needs and gives new records a unique suffix.
-- Tests that change an account's state (cart, profile, settings) use different accounts.
-- No test relies on another test having run first.
-- Nobody deploys to the test environment during the run.
-
-A good check: run the suite once **Sequential** and once **Parallel**, both on **Read-only**. If verdicts change, some test depends on state left by another test. Fix the test, not the order.
+Before you switch a project to **Parallel**, make sure no test relies on data, accounts or state left by another test. The checklist and a way to check it: [Make tests safe to run in parallel](run-tests.md#parallel-safe).
 
 ## Write skills by hand
 
@@ -233,10 +206,10 @@ Only project admins can change the settings. Ask a project admin.
 
 Check the run's logs (open the run and switch to **Logs**) of a run started after your commit:
 
-- `Skills: OFF` – the project is on **Off**. Switch to **Read-only** and save.
-- Your skill is not in `[SKILLS] Loaded ... valid skill(s)` – check the path (`wopee/skills/<folder>/SKILL.md`, file name exactly `SKILL.md`), the branch (the default branch, not a pull request) and the front matter (`name` and `description` present and quoted). Look for a skip warning naming your folder.
-- `Skills: <mode> — catalog empty` together with `[SKILLS] Failed to load skills` – one skill has front matter that breaks loading for all skills. Quote every `name` and `description` value.
-- The skill is in the catalog but not in `Skills used:` – the catalog is larger than the preload budget and the test did not ask for it. Make the description match the words the test uses, mention the skill name in the test, or add a routing table to the project context.
+- `Skills: OFF`: the project is on **Off**. Switch to **Read-only** and save.
+- Your skill is not in `[SKILLS] Loaded ... valid skill(s)`: check the path (`wopee/skills/<folder>/SKILL.md`, file name exactly `SKILL.md`), the branch (the default branch, not a pull request) and the front matter (`name` and `description` present and quoted). Look for a skip warning naming your folder.
+- `Skills: <mode> — catalog empty` together with `[SKILLS] Failed to load skills`: one skill has front matter that breaks loading for all skills. Quote every `name` and `description` value.
+- The skill is in the catalog but not in `Skills used:`: the catalog is larger than the preload budget and the test did not ask for it. Make the description match the words the test uses, mention the skill name in the test, or add a routing table to the project context.
 
 ### My hand edit was overwritten
 
@@ -321,14 +294,14 @@ Yes. It adds one review call after every run, whether or not anything is saved. 
 
 ## Further reading
 
-- [Agent Skills specification](https://agentskills.io/specification) – the open `SKILL.md` format Wopee.io uses.
-- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (Anthropic) – concise skills, descriptions that trigger, progressive disclosure.
-- [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) (Anthropic) – how skills load and why to audit them.
-- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (Anthropic) – repeated trials, pass^k, capability and regression sets.
-- [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) – research showing web agents improve by reusing routines learned in earlier runs.
-- [An empirical study of memory management in LLM agents](https://arxiv.org/abs/2505.16067) – why agents copy stored experience and why learning only from verified results matters.
-- [SkillsBench](https://arxiv.org/abs/2602.12670) – curated skills help, self-generated skills on average do not.
-- [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) – memory and context poisoning (ASI06) and how to limit it.
+- [Agent Skills specification](https://agentskills.io/specification): the open `SKILL.md` format Wopee.io uses.
+- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (Anthropic): concise skills, descriptions that trigger, progressive disclosure.
+- [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) (Anthropic): how skills load and why to audit them.
+- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (Anthropic): repeated trials, pass^k, capability and regression sets.
+- [Agent Workflow Memory](https://arxiv.org/abs/2409.07429): research showing web agents improve by reusing routines learned in earlier runs.
+- [An empirical study of memory management in LLM agents](https://arxiv.org/abs/2505.16067): why agents copy stored experience and why learning only from verified results matters.
+- [SkillsBench](https://arxiv.org/abs/2602.12670): curated skills help, self-generated skills on average do not.
+- [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/): memory and context poisoning (ASI06) and how to limit it.
 
 ## Related topics
 

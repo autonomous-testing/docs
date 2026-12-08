@@ -1,6 +1,8 @@
 ---
 title: Verdict Integrity
 description: "How Wopee.io checks that an AI agent's Passed verdict rests on evidence the run observed: Passed, Failed and Incomplete, and the Report only and Enforce modes."
+type: Concept
+updated: 8 December 2026
 ---
 
 # Verdict Integrity
@@ -163,4 +165,4 @@ Some problems come from the test browser, not from your app: a dropped click, a 
 - [Self-Healing](self-healing.md)
 - [Intent-driven and Scripted Tests](intent-and-scripted-tests.md)
 - [Analysis Process](analysis-process.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Quickstart](../ai-agent.md)

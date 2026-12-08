@@ -1,6 +1,8 @@
 ---
 title: Run Wopee.io in CI
 description: Run Playwright, Cypress, WebdriverIO and Robot Framework tests with Wopee.io in any CI system. Secrets, branches, suite names and the MCP server in pipelines.
+type: How-to
+updated: 8 December 2026
 ---
 
 # Run in CI

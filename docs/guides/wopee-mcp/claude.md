@@ -16,7 +16,7 @@ Add Wopee.io to Claude as a custom connector, then ask in plain words: "Is check
 ## What you need
 
 - A Wopee.io account on any plan (the free plan never expires) and a project. [Create a project](../../ai-agent.md) in [Commander](https://cmd.wopee.io/login){: target="\_blank"} if you have none yet.
-- Your app on a public or staging URL. Wopee.io runs in the cloud, so `localhost` does not work ([options](../test-localhost.md)).
+- Your app on a public or staging URL. Wopee.io runs in the cloud, so `localhost` does not work ([options](../expose-local-app.md)).
 - A Claude account on any plan: Free (one custom connector), Pro, Max, Ultra, Team or Enterprise. On Team and Enterprise, an Owner adds the connector for the organization (on Enterprise also a member whose role can manage the organization's libraries), and each member then connects.
 
 ## Add the connector
@@ -83,9 +83,9 @@ Is checkout working on staging? Run the Wopee.io checkout tests and tell me what
 What failed last night in Wopee.io, and why? Show the failing step for each test.
 ```
 
-Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
+Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../expose-local-app.md#when-the-url-changes-update-the-project) in Commander.
 
-A run takes a few minutes. Claude starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If Claude stops before the verdict, ask "Check the Wopee.io run again". More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
+A run takes a few minutes. Claude starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If Claude stops before the verdict, ask "Check the Wopee.io run again". More prompts: [Prompts for testers and test managers](prompt-library.md#prompts-for-testers-and-test-managers).
 
 ## Disconnect
 
@@ -101,7 +101,7 @@ A run takes a few minutes. Claude starts it, then waits for the verdict with **W
 | Claude can read results but cannot run tests | The connection is **Read only**. Disconnect and connect again with **Read and write** |
 | You cannot add a second custom connector | Claude's Free plan allows one custom connector |
 | **Add custom connector** is missing (Team or Enterprise) | Only Owners add custom connectors. Ask an Owner to add it under **Organization settings** › **Connectors** |
-| The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
+| The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Expose a local app](../expose-local-app.md) |
 | Claude reports a started run but no verdict | Runs take minutes and Claude may stop waiting. Ask "Check the Wopee.io run again" |
 | Tests start one after another, and the chat asks before each one | Each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 
@@ -120,3 +120,10 @@ The sign-in creates no API key. Claude holds an access token for the project you
 ### Why use Wopee.io instead of letting Claude click through my app?
 
 Wopee.io keeps the tests, their run history, screenshots and verdicts in your project, where your team can open and share them, and the same tests run on a schedule or in CI.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

@@ -15,6 +15,8 @@ The project context is one Markdown text per project. It tells Wopee.io how your
 
 ## Where to paste it
 
+![Project Settings, General tab with the Project context field below the project name and default screen](../img/guides/project-context/settings-general.webp){ width="636" height="459" loading="lazy" }
+
 1. Open the project and go to **More** › **Settings** › **General**. If you pinned **Settings** to the top bar, use that instead. From an analysis, you can also open **Variables & Knowledge** and click **Project context**.
 2. Click into the **Project context** field.
 3. **Click Switch to markdown before you paste.** See the warning below.
@@ -329,12 +331,12 @@ You can ask the **Assistant** to change the project context. It proposes the cha
 ## Related topics
 
 - [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)
-- [Prompting Guidelines](../concepts/prompting-guidelines.md)
+- [Write test instructions](write-test-instructions.md)
 - [Verdict Integrity](../concepts/verdict-integrity.md)
 - [Self-Healing](../concepts/self-healing.md)
 - [Agent Skills and Run Queue](../concepts/agent-skills.md)
 - [Tools & Assertions](../concepts/tools-and-assertions.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Quickstart](../ai-agent.md)
 
 !!! note "Need help?"
 

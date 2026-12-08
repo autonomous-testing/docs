@@ -80,4 +80,4 @@ _Also called: test my own app, replace the demo, next step after the demo._
 - [Read your first results](../first-green-test/read-your-first-results.md)
 - [Plans and limits](plans-and-limits.md)
 - [Test an app behind a login](../first-green-test/test-behind-a-login.md)
-- [Getting started](../ai-agent.md)
+- [Quickstart](../ai-agent.md)

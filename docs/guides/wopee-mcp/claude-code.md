@@ -92,7 +92,7 @@ claude mcp get wopee
 
 `claude mcp list` shows `wopee` as **✔ Connected**. Inside a session, run `/mcp`: the list shows **wopee · 19 tools**. The server's three prompts appear as slash commands: `/mcp__wopee__fetch-project-summary`, `/mcp__wopee__fetch-test-results` and `/mcp__wopee__run-test`.
 
-![The /mcp list in Claude Code with wopee connected and 15 tools](../../img/guides/wopee-mcp/claude-code-mcp.webp){ width="600" height="197" }
+![The /mcp list in Claude Code with wopee connected and its tools listed](../../img/guides/wopee-mcp/claude-code-mcp.webp){ width="600" height="197" }
 
 ## First prompt to try
 
@@ -100,7 +100,7 @@ claude mcp get wopee
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-Claude Code asks to use `wopee_fetch_test_inventory`, then lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+Claude Code asks to use `wopee_fetch_test_inventory`, then lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ![Claude Code reports a passed Wopee.io test run with the steps the testing agent checked](../../img/guides/wopee-mcp/claude-code-test-passed.webp){ width="1400" height="482" loading="lazy" }
 
@@ -157,3 +157,10 @@ With `claude mcp add <name> -- <command>`, or by adding it to `.mcp.json`. For W
 ### Can Claude Code run end-to-end tests with MCP?
 
 Yes. With the Wopee.io MCP server, Claude Code starts Wopee.io's testing agent on your test cases, waits for the verdicts and reads the agent's report. The browsers run in the cloud, not on your machine.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

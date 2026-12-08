@@ -2,7 +2,7 @@
 title: Add Wopee.io MCP to Antigravity and Gemini CLI
 description: Set up the Wopee.io MCP server in Google Antigravity with mcp_config.json and in Gemini CLI with gemini mcp add. Config locations, API key, verify with /mcp.
 type: How-to
-updated: 27 October 2026
+updated: 8 December 2026
 ---
 
 # Add the Wopee.io MCP server to Google Antigravity and Gemini CLI
@@ -96,7 +96,7 @@ Run `gemini mcp list`, or `/mcp` in a session. In a folder you have not trusted,
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ## Troubleshooting
 
@@ -117,3 +117,10 @@ All error messages and their fixes: [Troubleshooting](troubleshooting.md).
 ### Where is the Gemini CLI MCP config file?
 
 `~/.gemini/settings.json` for the user, and `.gemini/settings.json` in a project.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

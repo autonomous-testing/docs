@@ -41,6 +41,8 @@ _Also called: session, reset, when can I run again, usage limit reached._
 
 The window starts when you start a run after the previous window has ended, and it lasts 5 hours. When it ends, the count goes back to zero with your next run. It is not a rolling window: steps from 4 hours ago count until the window ends, then all of them drop at once.
 
+![The steps meter in Commander's top bar: "0 of 50 steps left · new runs blocked until 01:10" with an Upgrade link](../img/get-started/steps-meter.webp){ width="560" height="48" loading="lazy" }
+
 When fewer than 5 steps are left, Commander refuses the run with a toast such as _"Step limit reached: 47/50 steps used"_, and your coding agent gets `[USAGE_LIMIT_EXCEEDED]` with the time the window resets. See [Step limit reached](../troubleshooting/commander.md#step-limit-reached).
 
 During some promotions a **usage boost** raises the limit for a few days. The toast says when a boost is included.

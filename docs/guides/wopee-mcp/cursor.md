@@ -143,15 +143,15 @@ In the agent chat:
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-Cursor calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+Cursor calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ![Cursor agent reports that the new Wopee.io test passed, with its ID, verdict and finish time](../../img/guides/wopee-mcp/cursor-test-passed.webp){ width="420" height="542" loading="lazy" }
 
 ## Watch it done
 
-<div class="yt-facade"><a href="https://youtu.be/9qk64KKUZJw" data-yt="9qk64KKUZJw" data-title="Build an AI QA agent that reads Jira, runs Playwright, and closes the ticket"><img src="https://i.ytimg.com/vi/9qk64KKUZJw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: AI QA agent in Cursor, 4:36</span></a></div>
+<div class="yt-facade"><a href="https://youtu.be/kAjM1m2fHN0" data-yt="kAjM1m2fHN0" data-title="Cursor MCP for Testing: Add a Testing Agent"><img src="https://i.ytimg.com/vi/kAjM1m2fHN0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: Cursor with the Wopee.io MCP server, 5:02</span></a></div>
 
-An agent in Cursor combines the Wopee.io, Playwright and Atlassian MCP servers to retest a fixed Jira bug and report back. 4:36. [Video page](https://wopee.io/videos/ai-qa-agent-jira-playwright/){: target="\_blank"}
+Cursor gets the Wopee.io MCP server as its testing agent, from the setup to a test run. 5:02.
 { .wo-video-caption }
 
 ## Troubleshooting
@@ -180,3 +180,17 @@ Add the server to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) 
 ### Can Cursor run end-to-end tests with MCP?
 
 Yes. With the Wopee.io MCP server, Cursor's agent starts Wopee.io's testing agent on your test cases, waits for the verdicts and reads the agent's report. The browsers run in the cloud.
+
+## Watch an AI QA agent retest a Jira bug
+
+<div class="yt-facade"><a href="https://youtu.be/9qk64KKUZJw" data-yt="9qk64KKUZJw" data-title="Build an AI QA agent that reads Jira, runs Playwright, and closes the ticket"><img src="https://i.ytimg.com/vi/9qk64KKUZJw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: AI QA agent in Cursor, 4:36</span></a></div>
+
+An agent in Cursor combines the Wopee.io, Playwright and Atlassian MCP servers to retest a fixed Jira bug and report back. 4:36. [Video page](https://wopee.io/videos/ai-qa-agent-jira-playwright/){: target="\_blank"}
+{ .wo-video-caption }
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

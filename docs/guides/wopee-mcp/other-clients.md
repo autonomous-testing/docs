@@ -2,7 +2,7 @@
 title: Add the Wopee.io MCP server to other MCP clients
 description: "Wopee.io MCP server configuration for Zed, Cline, Kilo Code, Warp, Kiro, Goose, Continue, Augment and Claude Desktop: config file locations and API key."
 type: How-to
-updated: 27 October 2026
+updated: 8 December 2026
 ---
 
 # Add the Wopee.io MCP server to other MCP clients
@@ -179,4 +179,11 @@ Agents that accept only remote (HTTP) MCP servers, such as ChatGPT on the web an
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library). Error messages and fixes: [Troubleshooting](troubleshooting.md).
+The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md). Error messages and fixes: [Troubleshooting](troubleshooting.md).
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

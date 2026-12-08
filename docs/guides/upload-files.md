@@ -1,200 +1,109 @@
 ---
-description: Upload files to Wopee.io for testing file upload workflows. Support for images, documents, and other file types in your web app tests.
+title: "Files in tests: upload and download"
+description: "Test file upload and download in Wopee.io: where test files live (the data folder of the project repository), the Upload file step, naming a file in a test description, and what the agent can check about a downloaded file."
+type: How-to
+updated: 8 December 2026
 ---
 
-# Upload files
+# Files in tests: upload and download
 
-Upload files to your testing environment to ensure your tests can interact with file upload functionality in your web application.
+Many apps let users attach a file or export one. This page shows how a Wopee.io test uploads a file into your app, and what a test can check when your app starts a download.
 
-## Overview
+## Before you start
 
-File uploads are a common feature in web applications. Wopee.io allows you to upload files that your tests can use during test execution, ensuring realistic testing scenarios for file upload workflows.
+- You have a project in [Commander](https://cmd.wopee.io/login) with at least one analysis.
+- You have access to the project's GitHub repository. Accept the GitHub invitation Wopee.io sent you.
+- The files are safe to share with everyone who can read that repository. Do not use real customer documents.
 
-## Supported file types
+## Where test files live { #where-files-live }
 
-There is no limit on the file types you can upload.
+_Also called: test data, attachments, fixtures, data directory._
 
-## How to upload files
+A test can upload only files from the `data` folder of the project's GitHub repository. Commander has no control for attaching a test file to a project or to a test: you add the file on GitHub or with git.
 
-Files used for testing should be stored in GitHub.
+1. Open the project's repository on GitHub.
+2. Add the file to the `data` folder on the default branch, for example `data/invoice.pdf`. Create the folder if it does not exist. Subfolders work, for example `data/documents/invoice.pdf`.
+3. Commit the change.
 
-1. Upload files to the `data` directory in your GitHub repository.
-2. Create new step manually, generate new test or modify existing test step in Commander UI.
-3. Run the test.
+**Result:** the next run finds the file. A test refers to it by its path inside `data`: `invoice.pdf` or `documents/invoice.pdf`.
 
-### Creating tests with file uploads
+Limits:
 
-You can create tests that use file uploads in several ways:
+- **Only `data`.** A file name that points outside the `data` folder, such as `../config.json`, is refused.
+- **Exact name.** Write the name exactly as it is in the repository, with its extension.
+- **Type and size.** Wopee.io does not restrict the file type or size. GitHub refuses a single file over 100 MB in the repository.
+- **`data/auth.json` is reserved.** That path holds the project's saved browser session. See [Browser local storage](browser-local-storage.md).
 
-#### Method 1: Using AI prompt to generate new test
+## Upload a file in a test { #upload }
 
-Create new user story and use prompt to generate test that uses file upload.
+_Also called: file upload, attach a file, file input, choose file._
 
-![Add new user story](../img/guides/upload-files/add-stories.webp){ width="499" height="319" }
+The agent uploads a file by setting it on the page's file input. It does not use the file dialog of the operating system. There are two ways to ask for an upload.
 
-!!! tip "Use prompt"
+### In an intent-driven test
 
-    Create new user story and use prompt to generate test that use file upload.
+Name the file in the test's **Description**:
 
-    ```prompt
-    Create test with following steps:
-
-    - Navigate to `https://the-internet.herokuapp.com/upload`
-    - Upload file `wopee.png`
-    - Verify that the message `File Uploaded!` was displayed.
-    ```
-
-    ![Generate test with prompt](../img/guides/upload-files/prompt-new-test.webp){ width="436" height="268" loading="lazy" }
-
-#### Method 2: Manual test creation
-
-You can also create tests manually that include file upload steps:
-
-![Create new test with file upload](../img/guides/upload-files/new-test-upload-file.webp){ width="587" height="315" loading="lazy" }
-
-1. Navigate to your project in [Wopee.io Commander](https://cmd.wopee.io/login): Project > Analysis > Test
-2. Click "Add new user story" or "Add new test" for existing user story
-3. Add steps that include file upload interactions
-4. Reference your uploaded files by their filename or relative path.
-5. Save and run the test.
-
-## File management
-
-### Organizing uploaded files
-
-- Files are organized by project
-- If you use files heavily consider using a folder structure in your `data` directory
-- Files can be referenced in tests by their filename or relative path
-- Maximum file size limit: 100MB per file (GitHub limit)
-
-### File naming conventions
-
-For better organization:
-
-- Use descriptive names: `sample-document.pdf` instead of `file1.pdf`
-- Avoid special characters and spaces in filenames
-- Use lowercase with hyphens: `test-image-large.jpg`
-- Consider using folders: `data/images/product-photo.jpg`, `data/documents/sample.pdf`
-
-### Folder structure example
-
-```
-your-repository/
-├── data/
-│   ├── images/
-│   │   ├── wopee.png
-│   │   ├── product-photo.jpg
-│   │   └── user-avatar.png
-│   ├── documents/
-│   │   ├── sample.pdf
-│   │   ├── test-invoice.pdf
-│   │   └── user-manual.docx
-│   └── archives/
-│       ├── backup.zip
-│       └── export-data.csv
+```text
+GOAL: A signed-in user attaches an invoice to a new expense.
+PASSES WHEN:
+- The expense detail lists the attachment "invoice.pdf".
+MUST NOT:
+- An error message appears at any point.
+DATA: Upload the file invoice.pdf. Sign in with ${TESTING_USERNAME} and ${TESTING_PASSWORD}.
 ```
 
-## Using uploaded files in tests
+How to write such a description: [Write test instructions](write-test-instructions.md).
 
-### AI testing agent
+### In a scripted test
 
-When using AI testing agent, uploaded files are automatically detected and can be used for:
+1. Open the test and click **Edit**.
+2. Click **Add test step** and choose **Upload file** under **Action**.
+3. In **Locator**, enter the locator of the file input.
+4. In **File name**, enter the path inside `data`, for example `invoice.pdf`. A variable works too, for example `${INVOICE_FILE}`.
+5. Click **Save** and run the test.
 
-- Form submissions with file inputs
-- Document processing workflows
-- Image upload validation
-- Multi-file upload scenarios
+**Result:** the run sets the file on the input. Add a step after it that checks what your app shows, such as the file name in a list.
 
-The AI agent will automatically:
+## Check a download { #download }
 
-- Locate file input fields on the page
-- Select the appropriate file from your data directory
-- Handle the upload process
-- Verify upload completion
+_Also called: file download, export, print to PDF, save as, downloaded file._
 
-## Best practices
+When a click starts a download, the agent is told the name and the size of the file, and the file is saved with the run's result files. The agent stays on the page it was on.
 
-!!! tip "File upload best practices"
+A document that your app opens in a new tab, such as a PDF invoice, can end the same way: the headless browser cannot display a PDF, so the tab becomes a download and is closed.
 
-    - **Test with realistic files**: Use files similar to what your users would upload
-    - **Vary file sizes**: Test with small and large files to ensure proper handling
-    - **Test different formats**: Upload various file types to validate format restrictions
-    - **Organize with folders**: Use a clear folder structure in your `data` directory
-    - **Descriptive naming**: Use clear, descriptive filenames for easy identification
-    - **Version control**: Keep test files in your repository for consistency across environments
+What a test can check:
 
-## Common use cases
+| Check | Works? |
+| --- | --- |
+| A download started after the click | Yes |
+| The name of the downloaded file | Yes |
+| The text or data inside the file | No. The agent cannot read the file |
 
-### E-commerce applications
+Write the check as a fact about the file name:
 
-- Product image uploads
-- Customer document verification
-- Bulk product catalog imports
-
-### Content management systems
-
-- Media file uploads
-- Document publishing workflows
-- User avatar uploads
-
-### Business applications
-
-- Report uploads
-- Data import functionality
-- Compliance document submissions
-
-## File upload test scenarios
-
-### Single file upload
-
-```prompt
-Test single file upload:
-- Navigate to upload page
-- Select file `test-document.pdf`
-- Click upload button
-- Verify success message appears
+```text
+GOAL: A signed-in user exports the order list.
+PASSES WHEN:
+- Clicking "Export CSV" starts a download of a file whose name ends with ".csv".
 ```
 
-### Multiple file upload
-
-```prompt
-Test multiple file upload:
-- Navigate to multi-upload page
-- Select files `image1.jpg`, `image2.png`, `document.pdf`
-- Upload all files
-- Verify all files appear in upload list
-```
-
-### File format validation
-
-```prompt
-Test file format restrictions:
-- Try uploading unsupported file type `script.exe`
-- Verify error message about invalid format
-- Upload supported file `image.jpg`
-- Verify successful upload
-```
+To prove what the export contains, check the same data on the page before you export it.
 
 ## Troubleshooting
 
-### Upload fails
+| Symptom | Cause and fix |
+| --- | --- |
+| The upload step fails because the file is not found | The file is not in `data` on the default branch, or the name differs. Compare the name in the step with the repository, including capital letters and the extension. |
+| _"fileUpload refused: ... resolves outside the test data directory"_ | The file name leaves the `data` folder. Give the path relative to `data`. |
+| The upload fails on a file named `${INVOICE_FILE}` | The variable does not exist. Add it under **More** › **Settings** › **Environment Variables**. |
+| The agent reports that it cannot read a downloaded document | The test asks for the contents of the file. Change the check to the file name. |
 
-- Check file size (must be ≤ 100MB for GitHub)
-- Verify file exists in your repository's `data` directory
-- Ensure file path is correct (case-sensitive)
+## Related topics
 
-### File not found in tests
-
-- Verify file was committed to your GitHub repository
-- Check file path reference in test (relative to `data` directory)
-- Ensure file name matches exactly (case-sensitive)
-
-### Performance issues
-
-- Large files may take longer to upload during tests
-- Consider using smaller test files for faster execution
-- Monitor GitHub repository size limits
-
-!!! note "Need help?"
-
-    If you encounter issues with file uploads, contact our support team at [help@wopee.io](mailto:help@wopee.io) or visit our [community discussions](https://github.com/orgs/Wopee-io/discussions).
+- [Write test instructions](write-test-instructions.md)
+- [Tools & Assertions](../concepts/tools-and-assertions.md)
+- [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)
+- [Browser local storage](browser-local-storage.md)
+- [Read a run and debug a failure](debug-a-run.md)

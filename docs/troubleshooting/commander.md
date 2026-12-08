@@ -37,7 +37,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 - For an app on your computer or inside your network, use a public tunnel or a deployed preview URL.
 - If you are sure the app is up, you can still create the project. The warning does not block creation.
 
-**More:** [Can the agent reach your app?](https://docs.wopee.io/guides/test-localhost/) and [Enterprise Connectivity](../security/enterprise-connectivity.md)
+**More:** [Can the agent reach your app?](../guides/test-localhost.md) and [Enterprise Connectivity](../security/enterprise-connectivity.md)
 
 ## This address is on a private network, so Wopee can't check it from the cloud. Runs from your own runner may still reach it. { #private-network }
 
@@ -52,7 +52,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 - Use a public tunnel or a deployed URL for the app.
 - To test an internal app without exposing it, run the tests on your own runner or connect your network. See [Enterprise Connectivity](../security/enterprise-connectivity.md).
 
-**More:** [Can the agent reach your app?](https://docs.wopee.io/guides/test-localhost/)
+**More:** [Can the agent reach your app?](../guides/test-localhost.md)
 
 ## The URL couldn't be checked right now. { #url-check-failed }
 
@@ -91,7 +91,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 - **Use a different URL** takes you to the project list, where **New project** lets you enter another address.
 - **Create project anyway** creates the project and starts the analysis on this address. Choose it when you know the app is reachable from the internet, for example when it was only down for a moment.
 
-**More:** [Can the agent reach your app?](https://docs.wopee.io/guides/test-localhost/)
+**More:** [Can the agent reach your app?](../guides/test-localhost.md)
 
 ## Project limit reached { #project-limit-reached }
 
@@ -124,7 +124,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 - If the **Browser** | **Logs** switch is shown, switch to **Logs** to see what the agent is doing or where it stopped.
 - If the run is over, open the crawl run to see its result. If it failed, follow its message below, for example [Starting URL unreachable.](#starting-url-unreachable) or [The crawl stopped before it could report.](#crawl-stopped-before-report)
 
-**More:** [Read your first results](https://docs.wopee.io/first-green-test/read-your-first-results/)
+**More:** [Read your first results](../first-green-test/read-your-first-results.md)
 
 ## Agent needs your input { #agent-needs-your-input }
 
@@ -144,7 +144,7 @@ A login you type in the live browser helps only this run. So that the generated 
 
 If the agent asks a question with options instead, pick one. Until you answer, the control button reads "Answer the agent's question first".
 
-**More:** [Test an app behind a login](https://docs.wopee.io/first-green-test/test-behind-a-login/)
+**More:** [Test an app behind a login](../first-green-test/test-behind-a-login.md)
 
 ## Crawling failed { #crawling-failed }
 
@@ -214,7 +214,7 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 - If the app is internal, make sure Wopee.io's runners can reach it (VPN, firewall allowlist).
 - Then re-run the crawl.
 
-**More:** [Can the agent reach your app?](https://docs.wopee.io/guides/test-localhost/) and [Enterprise Connectivity](../security/enterprise-connectivity.md)
+**More:** [Can the agent reach your app?](../guides/test-localhost.md) and [Enterprise Connectivity](../security/enterprise-connectivity.md)
 
 ## Starting URL is not valid. { #starting-url-not-valid }
 
@@ -240,7 +240,7 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 - Use a dedicated test account without MFA or CAPTCHA, or with test keys for them.
 - Then re-run the tests you already have. Start a new analysis only if you need new tests for the pages behind the login.
 
-**More:** [Test an app behind a login](https://docs.wopee.io/first-green-test/test-behind-a-login/)
+**More:** [Test an app behind a login](../first-green-test/test-behind-a-login.md)
 
 ## The agent could not finish exploring. { #agent-could-not-finish }
 
@@ -252,7 +252,7 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 
 **Fix:** read the agent report below the box. It names the cause. Fix that, then re-run the crawl.
 
-**More:** [Read your first results](https://docs.wopee.io/first-green-test/read-your-first-results/) and [Verdict Integrity](../concepts/verdict-integrity.md)
+**More:** [Read your first results](../first-green-test/read-your-first-results.md) and [Verdict Integrity](../concepts/verdict-integrity.md)
 
 ## The agent reported a problem. { #agent-reported-a-problem }
 
@@ -264,7 +264,7 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 
 **Fix:** read the agent report below the box, then re-run the crawl.
 
-**More:** [Read your first results](https://docs.wopee.io/first-green-test/read-your-first-results/)
+**More:** [Read your first results](../first-green-test/read-your-first-results.md)
 
 ## The crawl stopped before it could report. { #crawl-stopped-before-report }
 

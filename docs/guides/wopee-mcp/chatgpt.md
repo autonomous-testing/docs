@@ -18,7 +18,7 @@ For the ChatGPT desktop app with Codex, see [OpenAI Codex](codex.md): it uses th
 ## What you need
 
 - A Wopee.io account on any plan (the free plan never expires) and a project. [Create a project](../../ai-agent.md) in [Commander](https://cmd.wopee.io/login){: target="\_blank"} if you have none yet.
-- Your app on a public or staging URL. Wopee.io runs in the cloud, so `localhost` does not work ([options](../test-localhost.md)).
+- Your app on a public or staging URL. Wopee.io runs in the cloud, so `localhost` does not work ([options](../expose-local-app.md)).
 - A ChatGPT plan that allows custom MCP servers. **Plus** works, including running tests (checked on 1 December 2026). OpenAI documents full MCP support, with write actions, for **Business** and **Enterprise/Edu**, and read/fetch actions for **Pro**. Go and Free are not checked. *(to verify)*
 - On Business and Enterprise/Edu, an admin turns on **Create plugins with MCPs** in the workspace settings. On Business, admins and owners create the plugin; Enterprise/Edu can allow selected members. *(to verify)*
 
@@ -73,9 +73,9 @@ Type `@`, pick **Wopee.io**, then paste the rest of the prompt. ChatGPT uses an 
 @Wopee.io What failed last night, and why? Show the failing step for each test.
 ```
 
-Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
+Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../expose-local-app.md#when-the-url-changes-update-the-project) in Commander.
 
-A run takes a few minutes. ChatGPT starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If ChatGPT stops before the verdict, ask "@Wopee.io Check the run again" (type `@` and pick **Wopee.io**). More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
+A run takes a few minutes. ChatGPT starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If ChatGPT stops before the verdict, ask "@Wopee.io Check the run again" (type `@` and pick **Wopee.io**). More prompts: [Prompts for testers and test managers](prompt-library.md#prompts-for-testers-and-test-managers).
 
 ## Disconnect
 
@@ -91,7 +91,7 @@ A run takes a few minutes. ChatGPT starts it, then waits for the verdict with **
 | ChatGPT starts runs without asking | The plugin's permission is **Allow low-risk**. Choose a stricter one under **Settings** › **Plugins** › **Wopee.io** |
 | **Add custom MCP server** is missing | Your plan or workspace does not allow custom MCP servers, an admin has not turned on **Create plugins with MCPs**, you are a Business member (only admins and owners add servers), or you are in the mobile app (web only) |
 | ChatGPT can read results but cannot run tests | The connection is **Read only**, or your plan allows read/fetch actions only (Pro). Reconnect with **Read and write** on a plan with write actions |
-| The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
+| The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Expose a local app](../expose-local-app.md) |
 | ChatGPT reports a started run but no verdict | Runs take minutes and ChatGPT may stop waiting. Ask "@Wopee.io Check the run again" |
 | Tests start one after another, and the chat asks before each one | Each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 
@@ -110,3 +110,10 @@ The sign-in creates no API key. ChatGPT holds an access token for the project yo
 ### Why use Wopee.io instead of letting ChatGPT click through my app?
 
 Wopee.io keeps the tests, their run history, screenshots and verdicts in your project, where your team can open and share them, and the same tests run on a schedule or in CI.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

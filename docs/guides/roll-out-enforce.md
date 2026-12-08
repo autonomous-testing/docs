@@ -1,6 +1,8 @@
 ---
 title: Roll out Enforce in 2 weeks
 description: "A two-week plan to move a Wopee.io project from Report only to Enforce: read the flagged passes, enforce one project, resolve each Incomplete, then widen."
+type: How-to
+updated: 8 December 2026
 ---
 
 # Roll out Enforce in 2 weeks
@@ -57,4 +59,4 @@ Go one project at a time, starting with the projects whose results gate releases
 
 - [Verdict Integrity](../concepts/verdict-integrity.md)
 - [Tools & Assertions](../concepts/tools-and-assertions.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Quickstart](../ai-agent.md)

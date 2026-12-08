@@ -2,7 +2,7 @@
 title: Add the Wopee.io MCP server to Visual Studio
 description: Set up the Wopee.io MCP server for GitHub Copilot in Visual Studio 2026 and 2022 (17.14+). Config locations (.mcp.json, .vs/mcp.json), enable tools, verify.
 type: How-to
-updated: 27 October 2026
+updated: 8 December 2026
 ---
 
 # Add the Wopee.io MCP server to Visual Studio
@@ -59,7 +59,7 @@ Open the tools picker in Copilot Chat (Agent mode). The tools of a new server ar
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-Copilot calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+Copilot calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ## Troubleshooting
 
@@ -70,3 +70,10 @@ Copilot calls `wopee_fetch_test_inventory` and lists the analyses and test cases
 | `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | The `env` block is missing or empty |
 
 All error messages and their fixes: [Troubleshooting](troubleshooting.md).
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

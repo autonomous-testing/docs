@@ -14,6 +14,13 @@ Add visual checks to your existing Cypress tests with the `@wopee-io/wopee.cy` p
 
 This page walks through a complete example on [Sauce Demo](https://www.saucedemo.com){: target="\_blank"}: two screenshots, a first run that creates the baselines, and a second run that catches a visual bug. Verified with `@wopee-io/wopee.cy` 4.13.1 and Cypress 16.2.0. Prefer a ready project? Start from the [template project](02-template-project.md).
 
+## Watch it done
+
+<div class="yt-facade"><a href="https://youtu.be/FY-zjfVdktY" data-yt="FY-zjfVdktY" data-title="Cypress visual testing: from sample to caught bug"><img src="https://i.ytimg.com/vi/FY-zjfVdktY/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: Cypress visual testing with Wopee.io, 5:22</span></a></div>
+
+Cypress visual testing with Wopee.io, from a sample test to a caught visual bug. 5:22.
+{ .wo-video-caption }
+
 ## Prerequisites
 
 - **Cypress 13 to 16**, with `@wopee-io/wopee.cy` 4.13.4 or newer, which waits for web fonts and images before each screenshot (4.12.2 and older work with Cypress 13 and 14 only)

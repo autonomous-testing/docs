@@ -1,4 +1,5 @@
 ---
+title: "WebdriverIO"
 description: Add Wopee.io visual testing to WebdriverIO tests. Install the @wopee-io/wopee.wdio service, add track commands and review differences in Commander.
 type: How-to
 verified: 23 November 2026
