@@ -25,6 +25,8 @@ Where the settings are, what each mode does, a summary of the Run Queue and how 
 
 Open the project and go to **More** › **Settings** › **Skills**. This opens the **Skills** tab of the Project Settings dialog. The tab has two sections:
 
+![Project Settings, Skills tab: Agent Skills set to Off, Run Queue set to Sequential, and the Stop queue on failure checkbox](../img/guides/run-tests/settings-skills.webp){ width="636" height="459" loading="lazy" }
+
 - **Agent Skills**: a toggle with **Off**, **Read-only** and **Auto-update**. The help text under it changes with your choice.
 - **Run Queue**: a toggle with **Sequential** and **Parallel**. When **Sequential** is selected, a **Stop queue on failure** checkbox appears below it.
 

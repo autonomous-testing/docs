@@ -15,6 +15,8 @@ The project context is one Markdown text per project. It tells Wopee.io how your
 
 ## Where to paste it
 
+![Project Settings, General tab with the Project context field below the project name and default screen](../img/guides/project-context/settings-general.webp){ width="636" height="459" loading="lazy" }
+
 1. Open the project and go to **More** › **Settings** › **General**. If you pinned **Settings** to the top bar, use that instead. From an analysis, you can also open **Variables & Knowledge** and click **Project context**.
 2. Click into the **Project context** field.
 3. **Click Switch to markdown before you paste.** See the warning below.

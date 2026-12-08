@@ -19,6 +19,8 @@ _Also called: is it a real bug, false failure, false positive, failed test, why 
 
 Open the red test and click **Report**. The report tells you which of three kinds it is:
 
+![A failed test's report with an Issues Encountered section that names a defect in the app, followed by Final Analysis and Verdict: FAILED](../img/first-green-test/failed-report-app-defect.webp){ width="728" height="410" loading="lazy" }
+
 | Kind                       | What happened                                                                                                        | How the report shows it                                                                                                                         | Next step                                                                   |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | **A real bug in your app** | The app did something wrong. Running the test again fails the same way.                                              | **Issues Encountered** describes what the app did wrong, or a step marked ❌ shows the value the app should have shown and the one it showed.    | [Confirm it by hand](#real-bug), then report it to your team.               |
@@ -83,6 +85,8 @@ For the exact messages Commander shows and what each one means, see [Commander t
 ## Incomplete and the amber ring { #incomplete-and-amber }
 
 _Also called: verdict labels, status colours, amber dot, orange, yellow, verdict gate disagreed, shadow verdict._
+
+![A test card with a green dot inside an amber ring and the text "Test passed · verdict gate disagreed"](../img/first-green-test/amber-ring.webp){ width="430" height="240" loading="lazy" }
 
 Every test shows a coloured dot. Hover it for the label.
 

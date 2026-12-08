@@ -24,6 +24,8 @@ On the E-shop demo, a test stops at the login because no test account is set. Af
 
 _Also called: credentials, login details, test user, username and password._
 
+![Project Settings, Environment Variables: TESTING_USERNAME with a visible value and TESTING_PASSWORD shown as dots](../img/first-green-test/environment-variables.webp){ width="636" height="459" loading="lazy" }
+
 1. Open the project and go to **More** › **Settings** › **Environment Variables**. If you pinned **Settings** to the top bar, use that instead.
 2. Click **Add** and type `TESTING_USERNAME` as the key. Enter the user name or e-mail address as the value.
 3. Click **Add** again and type `TESTING_PASSWORD` as the key. Enter the password as the value.

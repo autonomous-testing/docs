@@ -23,6 +23,8 @@ _Also called: run a test, run several tests, run all, bulk run, re-run, play but
 
 A test without steps is an intent-driven test: the agent works out the clicks on every run. Some ways of starting a run save the steps of a passing run, which turns the test into a scripted test. The difference is explained in [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md).
 
+![The Run test case dialog with the Interactive run (headed) switch and the Cancel and Run buttons](../img/guides/run-tests/run-test-case-dialog.webp){ width="500" height="240" loading="lazy" }
+
 | How you start it                                                                                            | Tests                          | A test without steps                                                                                                               |
 | ----------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | ▶ on a test card that has never run, or **Run** in an open test                                             | One                            | Runs. **Save steps from this run** is on by default: if the run passes, its steps are saved. Switch it off to keep the test intent-driven. |
@@ -60,6 +62,8 @@ A test plan is a saved list of tests that you run with one click or on a schedul
 _Also called: order, sequence, run in order, one after another, run order, priority, sequential, parallel._
 
 **A plan runs all its tests, in the order they were added.** There is no control to reorder them or to run only part of a plan. Tests are grouped by analysis: the tests of the analysis you added first run first, in the order you added them, then the tests of the next analysis. Each test runs with the settings of its own analysis: its starting URL, test account and variables.
+
+![Project Settings, Skills tab: Agent Skills set to Off, Run Queue set to Sequential, and the Stop queue on failure checkbox](../img/guides/run-tests/settings-skills.webp){ width="636" height="459" loading="lazy" }
 
 To move a test to the end of the plan, remove it and add it again.
 

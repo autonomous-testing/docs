@@ -23,6 +23,8 @@ _Also called: run details, test result, run report, where are the results, open 
 
 In the analysis workspace, click a test. Its panel shows **Steps** (the test's own steps and description) and, under **Test Runs:**, one entry per run, such as _Run 3_ with the time it finished. Run 1 is the oldest. Click a run to open it. A row of views sits under it:
 
+![The run panel of a test in Commander: Test Runs with Run 12 selected, and the Report, Steps, Playwright report and Logs tabs above the report](../img/guides/debug-a-run/run-panel.webp){ width="728" height="410" loading="lazy" }
+
 | View                     | What it shows                                                                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Report**               | The agent's report: the verdict, **Detailed Steps** with what was expected and what was verified, **Issues Encountered** and a final analysis. |
@@ -80,6 +82,8 @@ What the messages mean:
 _Also called: trace, Playwright trace, trace.zip, Trace Viewer, replay the run, network requests, browser console._
 
 The trace is the run's Playwright trace. In the Trace Viewer you step through the browser actions and see the page, the network requests and the browser console at each one. It answers questions the screenshots cannot, such as whether a request failed or the page was still loading.
+
+![The Logs menu open on a run: Open GitHub Actions run, Download trace with its size and the date it is kept until, and Open Trace Viewer](../img/guides/debug-a-run/logs-menu.webp){ width="784" height="318" loading="lazy" }
 
 1. Open the run and hover **Logs ▾**.
 2. Click **Download trace**. The line under it shows the size and how long the trace is kept.
