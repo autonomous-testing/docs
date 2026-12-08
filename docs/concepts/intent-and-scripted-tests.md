@@ -232,3 +232,4 @@ When you generate scenarios again, keep **Keep existing scenarios** on. With it 
 - [Tools & Assertions](tools-and-assertions.md)
 - [Prompting Guidelines](prompting-guidelines.md)
 - [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Run tests and test plans](../guides/run-tests.md)

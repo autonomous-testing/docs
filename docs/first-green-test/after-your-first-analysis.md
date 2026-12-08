@@ -99,3 +99,4 @@ The agent lists the tests with `wopee_fetch_test_inventory`, starts each with `w
 - [Test a live app safely](test-a-live-app-safely.md)
 - [Run in CI](../ci/index.md)
 - [Run Queue](../concepts/agent-skills.md#run-queue)
+- [Run tests and test plans](../guides/run-tests.md)
