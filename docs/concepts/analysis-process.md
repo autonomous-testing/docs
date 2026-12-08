@@ -1,5 +1,6 @@
 ---
 description: "How a Wopee.io analysis explores your web app and turns it into tests: start an analysis, steer the live agent, edit user flows and publish scenarios."
+updated: 8 December 2026
 ---
 
 # Analysis Process
@@ -34,7 +35,7 @@ Commander remembers your choice for each project, in this browser. On another br
 
 | You want to | Workspace | Legacy view |
 | --- | --- | --- |
-| Watch the agent explore, take control, answer its questions | Yes, in the **Live** stage | Yes, with **Run interactively** |
+| Watch the agent explore, take control, answer its questions | Yes, in the **Live** stage | Yes, with **Interactive run (headed)** |
 | Crawl without a live view | No | Yes, with **Run analysis** |
 | Give the crawl written instructions for this analysis | No, use the [project context](../guides/project-context.md) | Yes, in **Instructions** |
 | Generate tests from an earlier crawl or from uploaded screenshots and HTML | No | Yes, **Previous executions** or **Manual upload** |
@@ -137,7 +138,7 @@ Generated scenarios take concrete values such as prices and limits from the appl
 
 The **Scenarios** board groups the scenarios of the analysis into **RUNNING NOW**, **QUEUED**, **NOT RUN** and **COMPLETED**. The **Initial crawl** card is the crawl itself.
 
-- **Run a scenario:** click ▶ on its card, or open it and click **Run**. Interactive mode is on, so you can watch the run live. If the scenario has no steps yet, **Save steps from this run** stores the steps the agent takes.
+- **Run a scenario:** click ▶ on its card, or open it and click **Run**. **Interactive run (headed)** is on, so you can watch the run live. If the scenario has no steps yet, **Save steps from this run** stores the steps the agent takes.
 - **Read a result:** open a scenario. **Test Runs** lists its runs; each has a **Report** with the verdict and every step, **Steps**, **Playwright report** and **Logs**. See [Read your first results](../first-green-test/read-your-first-results.md).
 - **Edit steps:** in **Steps**, click **Edit**, change the steps and click **Save**.
 - **Write a scenario by hand:** click **+ New test**, give it a name and a description, click **Create** and add its steps. Hand-written scenarios are filed under the user story "Manually added scenarios".
@@ -170,7 +171,7 @@ Click **New analysis**. Commander creates an empty analysis and opens **1. Input
     - **Project URL** shows where it starts. To change it, edit the project settings.
     - **Instructions** tell the agent what it needs for this analysis: setup before each test such as signing in or accepting cookies, rules and quirks of the app, and the main user flow to cover. The agent also receives them on every run of this analysis.
     - **Run analysis** crawls in the background, without a live view.
-    - **Run analysis** ▾ › **Run interactively** opens the **Live Cockpit**: you watch the agent's browser, can **Take control** and **Resume agent**, and send it messages. Click **Done** to end it. Only an interactive crawl runs the first scenarios automatically when it ends.
+    - **Run analysis** ▾ › **Interactive run (headed)** opens the **Live Cockpit**: you watch the agent's browser, can **Take control** and **Resume agent**, and send it messages. Click **Done** to end it. Only an interactive crawl runs the first scenarios automatically when it ends.
 - **Previous executions:** reuse the screenshots and results of an earlier crawl. Choose it in **Select a suite** and click **Analyze existing**. Available once the project has a crawled analysis.
 - **Manual upload:** upload screenshots (`.png`) and the matching HTML (`.html`), for example mockups or Figma exports, and click **Upload & analyze**.
 
@@ -215,7 +216,7 @@ With no test cases yet, the step offers **Generate test cases**, **Add user stor
 **Run.** Click ▶ next to a test case, or select several and click **Run tests**. The run dialog has two switches:
 
 - **Save steps from this run** (on): when the test case has no steps yet, the agent's steps are saved to it.
-- **Interactive mode** (off): watch the run live and take control.
+- **Interactive run (headed)** (off): watch the run live and take control. Off means a headless run.
 
 The selection menu next to **Run tests** also has **Re-run test cases via code**, which replays the generated Playwright code instead of the agent, **Generate steps**, **Stop/Dequeue**, **Duplicate** and **Delete**. **Stop queue** stops every queued run.
 

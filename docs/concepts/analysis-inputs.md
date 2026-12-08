@@ -1,5 +1,6 @@
 ---
 description: Feed Jira stories, Figma designs, or app crawl data into Wopee.io to generate higher-quality test cases with richer context.
+updated: 8 December 2026
 ---
 
 # Analysis - Inputs
@@ -53,13 +54,9 @@ Technical Notes:
 - Maximum 5 recipients per message
 ```
 
-Step 1: Add an user story:
+Step 1: In the [Test Cases](analysis-process.md#legacy-test-cases) step of the analysis, click **Add user story** and enter its name and category.
 
-![Add an user story](../img/concepts/analysis-inputs/add-user-story.webp){ width="501" height="318" }
-
-Step 2: Prompt for user story:
-
-![Prompt for user story](../img/concepts/analysis-inputs/prompt-user-story.webp){ width="440" height="363" loading="lazy" }
+Step 2: Open the side drawer, pick the new user story as the scope, paste the story's text into **Additional instructions** and click **Generate test cases**.
 
 Step 3: Test case generated:
 
@@ -69,7 +66,7 @@ Step 3: Test case generated:
 
 **Upload Requirements**:
 
-- **Format**: Export your Figma frame as PNG, JPG
+- **Format**: Export your Figma frame as PNG and upload it with **Manual upload**
 - **Context**: Include relevant UI states (empty, filled, error)
 - **Instructions**: Add all important information for complex interactions into instructions.
 
@@ -93,10 +90,12 @@ Expected Result: Message is sent successfully and is visible in outbox
 
 ## Artifact Mapping Table
 
+Wopee.io has no Jira or Figma connector. Paste stories and documents into Commander as text, and upload designs as exported images.
+
 | Artifact Type        | What Wopee.io Extracts                                    | Affects User Stories        | Affects Tests                  |
 | -------------------- | --------------------------------------------------------- | --------------------------- | ------------------------------ |
-| **Jira Story**       | Title, description, acceptance criteria, labels, priority | ✅ Creates/updates stories  | ✅ Generates test scenarios    |
-| **Figma Design**     | UI elements, interactions, states, design tokens          | ✅ Adds visual context      | ✅ Creates visual tests        |
+| **Jira Story**       | Title, description and acceptance criteria you paste      | ✅ Creates/updates stories  | ✅ Generates test scenarios    |
+| **Figma Design**     | UI elements and states shown in the exported images       | ✅ Adds visual context      | ✅ Creates visual tests        |
 | **Draft Test Case**  | Steps, expected results, preconditions                    | ✅ Validates requirements   | ✅ Generates test code         |
 | **Bug Report**       | Issue description, steps to reproduce                     | ✅ Creates regression tests | ✅ Generates negative tests    |
 | **Requirements Doc** | Business rules, constraints, workflows                    | ✅ Creates user stories     | ✅ Generates integration tests |

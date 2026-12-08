@@ -1,6 +1,7 @@
 ---
 title: Wopee.io MCP server for AI coding agents
 description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 19 tools, limits.
+updated: 8 December 2026
 ---
 
 # Wopee.io MCP server
@@ -458,7 +459,6 @@ The server also ships three MCP prompts. In Claude Code they appear as slash com
 - **When a client stops waiting.** Some clients end the turn early. Ask "Check the Wopee.io run again": the agent reads the result with `wopee_fetch_recent_executions` or `wopee_fetch_executed_test_cases`. Servers older than 1.44.0 have no wait tool and always work this way.
 - **Fetch results by analysis suite.** `wopee_dispatch_agent` and `wopee_fetch_recent_executions` print each run's analysis suite UUID (`analysisSuiteUuid`). `wopee_fetch_executed_test_cases` takes it, with the run's `executedTestCaseUuid` to return just that run and its full report.
 - **10 seconds between dispatches.** Each project accepts one dispatch every 10 seconds. The server retries automatically after a rate-limit answer.
-- **One test case per dispatch below Premium.** On plans below Premium, `wopee_dispatch_agent` takes one test case per call; the agent dispatches them one by one. Several test cases in one call need a Premium or Enterprise plan.
 - **Runs queue per dispatch.** Test cases sent in one dispatch run one after another when the project's Run Queue is **Sequential** (the default), or all at once when it is **Parallel**. Separate dispatches each make their own queue and run at the same time. See [Run Queue](../../concepts/agent-skills.md#run-queue).
 - **Usage counts.** Runs started through MCP count toward the plan of the user who signed in (the [remote server](#remote-server-oauth)) or who created the API key (the local server). When the limit is reached, calls return `[USAGE_LIMIT_EXCEEDED]`.
 - **Your app must be reachable from Wopee.io.** The runners are in the cloud, so `localhost` does not work. Use a public or staging URL, [expose your local app with a tunnel](../test-localhost.md), or see [Enterprise connectivity](../../security/enterprise-connectivity.md).

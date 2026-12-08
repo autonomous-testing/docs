@@ -1,6 +1,7 @@
 ---
 title: Intent-driven and Scripted Tests
 description: "Intent-driven tests (description only) and scripted tests (saved steps) in Wopee.io: how each runs, when to use which and how to switch."
+updated: 8 December 2026
 ---
 
 # Intent-driven and Scripted Tests
@@ -28,7 +29,7 @@ Commander has no "intent" or "scripted" switch. The difference is whether the te
 | What it contains | A name and a description, no steps | A name, a description and saved steps |
 | How you recognise it | The steps panel shows **No steps yet**; the scenario card shows no step count | The scenario card shows the step count after the status, for example `Passed · 6 steps` |
 | What the agent does | Reads the name and description, plans, and finds every element on the live page | Follows the saved steps in order, starting from each step's recorded locator |
-| Run dialog | Shows *This test doesn't have detailed steps yet. It will be executed by an AI agent that interprets the description and performs the test autonomously.* and the **Save steps from this run** switch | Plain **Run** |
+| Run dialog | Shows *This test doesn't have detailed steps yet. It will be executed by an AI agent that interprets the description and performs the test autonomously.*, the **Save steps from this run** switch and the **Interactive run (headed)** switch | Shows *Run this test case with the AI agent.* and the **Interactive run (headed)** switch |
 
 ## How each one runs
 
@@ -154,12 +155,13 @@ A variable that does not exist is not filled in.
 1. In **Analysis**, select the scenario and click its run control (**Run scenario**). You can also click **Run** inside the test-case dialog.
 2. The **Run test case** dialog shows that the test has no detailed steps yet.
 3. To keep the test intent-driven, switch **Save steps from this run** off. It is on by default and turns back on every time the dialog opens.
-4. **Interactive mode** is on when you run from the scenario card and off when you run from inside the test-case dialog. Switch it off for a headless run. *Watch the agent run in real time. Send instructions mid-test or take over the browser when needed.*
+4. **Interactive run (headed)** is on when you run from the scenario card and off when you run from inside the test-case dialog. Switch it off for a headless run. *Opens a visible browser you can watch live. Send instructions mid-test or take over the browser. Off: headless run.*
 
 !!! warning "Runs that save steps or skip intent tests"
 
     - The **Run all** link in an analysis e-mail opens a **Run all N tests?** confirmation with no switch. It saves steps for every test that has none, so a test that passes in that run becomes scripted. To keep it intent-driven, delete its steps afterwards (see [Switch a scripted test back to intent](#switch-a-scripted-test-back-to-intent)).
     - A bulk run from the **Scenarios** tab skips tests without steps: the dialog marks them **(no steps)** and says they will be skipped.
+    - Runs started from the **Assistant** or through the [MCP server](../guides/wopee-mcp/index.md) save steps for every test that has none, when the run passes. Through MCP, the agent can keep a test intent-driven by setting `stepsGenerationRequested: false` on it.
 
 !!! tip "Run intent tests repeatedly or on a schedule"
 

@@ -2,7 +2,7 @@
 title: "Agent Skills: good practices"
 description: "Choose the right Wopee.io Agent Skills mode and Run Queue per project stage, write and curate SKILL.md files, review the agent's commits in Git, measure whether skills help, and fix common problems."
 type: How-to
-updated: 27 November 2026
+updated: 8 December 2026
 ---
 
 # Agent Skills: good practices
@@ -57,7 +57,7 @@ When to use **Off**:
 | **Read-only** + **Sequential** | Tests that share accounts or data, or an environment that cannot take many runs at once. | Order gives no learning benefit here. |
 | **Auto-update** + **Parallel** | Rarely useful: only when the tests touch unrelated parts of the app. | Tests in the batch do not learn from each other, and two updates to the same skill overwrite each other completely. The next batch does see the surviving updates. |
 
-Only a **Sequential** batch passes lessons from one test to the next. Separate starts run at the same time and start from the same skills; later starts see what earlier batches committed. A Library **Run (N)** across several analyses makes one queue per analysis. To run a mixed set strictly in order, use a test plan.
+Only a **Sequential** batch passes lessons from one test to the next. Separate starts run at the same time and start from the same skills; later starts see what earlier batches committed. A **Run (N)** in **Scenarios** makes one queue, also across several analyses.
 
 ### Stop queue on failure
 
@@ -261,7 +261,7 @@ Rerun the affected tests with **Off**. If they pass without skills, look at the 
 
 ### Tests ran at the same time although the project is Sequential
 
-The queue applies per start. Separate clicks, two people starting runs, or a Library **Run (N)** with tests from several analyses each start their own queue. Run them as one selection in one analysis, or as a test plan.
+The queue applies per start. Separate clicks or two people starting runs each start their own queue. Run the tests as one selection with **Run (N)**, or as a test plan.
 
 ### The queue stopped although no test failed
 
@@ -314,7 +314,7 @@ No. The project context holds rules for every test and goes into every run. Skil
 No. The agent accepts the field and ignores it. Hard limits belong in the test environment and the test accounts' permissions.
 
 **Do I need a Premium plan?**
-The skills setting is available in every agent project. Starting several tests at once, which is where the Run Queue matters most, needs a Premium or Enterprise plan.
+No. The skills setting is available in every agent project, and every plan can start several tests at once.
 
 **Does Auto-update cost more?**
 Yes. It adds one review call after every run, whether or not anything is saved. See the cost row in [The three modes](../concepts/agent-skills.md#the-three-modes).

@@ -2,7 +2,7 @@
 title: After your first analysis
 description: "Run the tests still under NOT RUN, choose between a re-run and a new analysis, schedule a daily test plan, set notifications, run tests from your coding agent."
 type: How-to
-updated: 30 November 2026
+updated: 8 December 2026
 ---
 
 # After your first analysis
@@ -21,10 +21,7 @@ At the end of the first analysis, the agent starts up to 4 of the tests it wrote
 
 **One test:** open the **Analysis** tab, click ▶ on the test's card, then **Run**. The ▶ shows on tests that have not run yet and works once the analysis has finished. Commander accepts one start per project every 10 seconds, so wait a moment between clicks.
 
-**Several tests at once:** this depends on your plan.
-
-- **Free, Starter and Basic:** put the tests in a [test plan](#daily-test-plan) and click **Run now**. The plan runs all its tests, one after another. Selecting several tests in **Scenarios** and clicking **Run** starts several tests in one go, which needs Premium.
-- **Premium and Enterprise:** open **Scenarios**, tick the tests and click **Run (N)**. Tests that have no steps yet are skipped there; run those with ▶.
+**Several tests at once:** open **Scenarios**, tick the tests and click **Run (N)**. The selection starts as one run, also with tests from several analyses. Tests that have no steps yet are skipped there; run those with ▶. Or put the tests in a [test plan](#daily-test-plan) and click **Run now**. The plan runs all its tests, one after another.
 
 !!! warning "These runs use free-plan steps"
 
@@ -92,7 +89,7 @@ Then ask in plain words, naming Wopee.io so the agent uses its tools:
 Which of my Wopee.io tests have never run? Run them one by one and tell me which ones failed and why.
 ```
 
-The agent lists the tests with `wopee_fetch_test_inventory`, starts each with `wopee_dispatch_agent` and reads the verdicts. Below Premium it starts one test per call, at least 10 seconds apart. Runs started this way count against the plan of the user who signed in (the hosted server) or who created the API key (the local server). More prompts: [Prompt library](../guides/wopee-mcp/index.md#prompt-library).
+The agent lists the tests with `wopee_fetch_test_inventory`, starts each with `wopee_dispatch_agent` and reads the verdicts. Each project accepts one start every 10 seconds. Runs started this way count against the plan of the user who signed in (the hosted server) or who created the API key (the local server). More prompts: [Prompt library](../guides/wopee-mcp/index.md#prompt-library).
 
 ## Related topics
 

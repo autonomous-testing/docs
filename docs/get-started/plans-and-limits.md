@@ -2,7 +2,7 @@
 title: Plans and limits
 description: "The Wopee.io free plan never expires: 50 steps every 5 hours, 2 open projects (demos don't count) and a free first analysis. What a step is and how to spend them."
 type: Reference
-updated: 30 November 2026
+updated: 8 December 2026
 ---
 
 # Plans and limits
@@ -25,7 +25,7 @@ The free plan has no end date. Commander calls it **Free**; accounts from before
 | A run is refused below     | 5 steps left                                                                            |
 | Open projects              | 2, demo projects not counted                                                            |
 | First analysis             | Free, once per account                                                                  |
-| Several tests in one start | No: use a [test plan](../first-green-test/after-your-first-analysis.md#daily-test-plan) |
+| Several tests in one start | Yes, on every plan                                                                       |
 
 ## What a step is { #what-a-step-is }
 
@@ -69,15 +69,15 @@ Projects where you are a member but not an admin do not count towards your 2 and
 
 ## Paid plans { #paid-plans }
 
-| Plan       | Steps every 5 hours | Open projects | Several tests in one start |
-| ---------- | ------------------- | ------------- | -------------------------- |
-| Free       | 50                  | 2             | No                         |
-| Starter    | 150                 | 10            | No                         |
-| Basic      | 500                 | 100           | No                         |
-| Premium    | 1,000               | Unlimited     | Yes                        |
-| Enterprise | By agreement        | Unlimited     | Yes                        |
+| Plan       | Steps every 5 hours | Open projects |
+| ---------- | ------------------- | ------------- |
+| Free       | 50                  | 2             |
+| Starter    | 150                 | 10            |
+| Basic      | 500                 | 100           |
+| Premium    | 1,000               | Unlimited     |
+| Enterprise | By agreement        | Unlimited     |
 
-Without "several tests in one start", you run tests one by one, or put them in a test plan: **Run now** and scheduled plans run every test in the plan on every plan. Prices and what else each plan includes: [wopee.io/pricing](https://wopee.io/pricing/){: target="\_blank"}. To upgrade, click **Upgrade** in Commander.
+Every plan can start several tests in one go, with **Run (N)** in **Scenarios** or with a test plan. Prices and what else each plan includes: [wopee.io/pricing](https://wopee.io/pricing/){: target="\_blank"}. To upgrade, click **Upgrade** in Commander.
 
 ## Get the most out of the free plan { #free-plan-tips }
 

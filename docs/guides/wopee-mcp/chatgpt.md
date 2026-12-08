@@ -2,7 +2,7 @@
 title: Test your web app from ChatGPT with the Wopee.io MCP server
 description: "Add Wopee.io to ChatGPT as a custom MCP server from the Plugins page: plans, Dynamic Client Registration (DCR) sign-in, icon, Read only or Read and write, when ChatGPT asks before a run, first prompts, disconnect."
 type: How-to
-updated: 1 December 2026
+updated: 8 December 2026
 ---
 
 # Test your web app from ChatGPT
@@ -93,7 +93,7 @@ A run takes a few minutes. ChatGPT starts it, then waits for the verdict with **
 | ChatGPT can read results but cannot run tests | The connection is **Read only**, or your plan allows read/fetch actions only (Pro). Reconnect with **Read and write** on a plan with write actions |
 | The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
 | ChatGPT reports a started run but no verdict | Runs take minutes and ChatGPT may stop waiting. Ask "@Wopee.io Check the run again" |
-| Tests start one after another, and the chat asks before each one | Below Premium, a run takes one test case, and each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
+| Tests start one after another, and the chat asks before each one | Each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 
 All error messages: [Troubleshooting](troubleshooting.md#claude-and-chatgpt).
 
