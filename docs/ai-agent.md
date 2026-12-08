@@ -36,7 +36,7 @@ You land on the **Projects** page. Every app you test lives here as one project.
 3. Under **Test instructions**, describe in plain English what matters to you. For example: _Add an item to the cart, complete the purchase, and verify the "Thank you" message._ You can leave it empty and let the agent decide. Do not type passwords here: a test account goes in Environment Variables (see below).
 4. Click **Create project and generate tests**.
 
-![New project dialog](img/getting-started/2026-new-project.webp){ width="1440" height="810" }
+![The New project dialog: App URL with My app and Demo app, optional Test instructions with quick chips, Advanced settings, and the Create project and generate tests button](img/getting-started/2026-new-project.webp){ width="560" height="508" }
 
 !!! tip "Advanced settings"
 

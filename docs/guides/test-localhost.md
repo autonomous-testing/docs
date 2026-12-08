@@ -28,6 +28,8 @@ Open the URL in a private browser window on a device outside your network, for e
 
 When you paste your own app's URL into **NEW PROJECT**, Commander checks it from Wopee.io's cloud as you type. If the check fails, a warning appears under the field and ends with "The project will still be created, but exploration may not find anything."
 
+![The New project dialog with http://localhost:3000 as the App URL and the warning that the address is on a private network](../img/guides/test-localhost/url-check-private-network.webp){ width="560" height="200" loading="lazy" }
+
 | Warning | What it means |
 | --- | --- |
 | "This address is on a private network, so Wopee can't check it from the cloud. Runs from your own runner may still reach it." | The host is `localhost`, ends in `.localhost`, `.local` or `.internal`, or resolves to a private, loopback or link-local address. See [Localhost](#localhost) and [internal DNS](#internal-dns). |
