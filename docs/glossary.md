@@ -15,7 +15,7 @@ The words Wopee.io uses in Commander, in these docs and in the MCP server, each 
 
 The Wopee.io web app at [cmd.wopee.io](https://cmd.wopee.io/login){: target="\_blank"}. You create projects, start analyses and runs, and read the results there.
 
-More: [Getting started](ai-agent.md)
+More: [Quickstart](ai-agent.md)
 
 ### Project { #project }
 
@@ -24,7 +24,7 @@ One web app under test, with its URL, settings, tests and results. There are two
 - **Agent project**: the testing agent explores the app, writes tests and runs them. Each agent project has its own GitHub repository.
 - **Integration project**: receives screenshots from your own Playwright, Cypress, WebdriverIO or Robot Framework tests. It is created with **Explore the app and generate tests** switched off.
 
-More: [Getting started](ai-agent.md) and [Visual testing with your own tests](visual-testing.md#1-create-a-project)
+More: [Quickstart](ai-agent.md) and [Visual testing with your own tests](visual-testing.md#1-create-a-project)
 
 ### Analysis { #analysis }
 
@@ -400,7 +400,7 @@ More: [Test your web app from Claude](guides/wopee-mcp/claude.md) and [Analysis 
 
 ## Related topics
 
-- [Getting started](ai-agent.md)
+- [Quickstart](ai-agent.md)
 - [Analysis Process](concepts/analysis-process.md)
 - [Run tests and test plans](guides/run-tests.md)
 - [Read a run and debug a failure](guides/debug-a-run.md)

@@ -28,20 +28,20 @@ How the agent interacts with your app, how it validates outcomes, and how locato
 Use these to drive the UI.
 _(Tip: prefer semantic/accessible targets first; fall back to visual only when needed.)_
 
-- **Click** – Click an element once. Double-click and right-click variants are available.
-- **Visual click** – Click by visual position (e.g., canvas elements or icons without a stable DOM locator). The point is a percentage of the browser viewport, `{"x":"50%","y":"88%"}`, or CSS pixels, `{"x":640,"y":634}`. See [Click by coordinates: a click map](../guides/test-canvas-apps-and-games.md#click-map).
-- **Fill** – Set the value of an input/textarea in one step. The default for text input.
-- **Type** – Type character by character, for type-ahead and autocomplete fields that only show suggestions on real keystrokes. Replaces the current field content.
-- **Select** – Choose an option in a `<select>` or custom dropdown.
-- **Hover** – Move the pointer over an element (tooltips/menus).
-- **Press** – Send keyboard keys or combos (e.g., `Enter`, `Ctrl+S`), optionally holding a key for a set duration (useful for games and canvas apps; see [Test canvas apps and games](../guides/test-canvas-apps-and-games.md)).
-- **Scroll** – Scroll the page or a specific container: up/down, by pixels, or to top/bottom.
-- **Resize viewport** – Change the browser viewport size mid-test (e.g., `1024x768`).
-- **Navigate to URL** – Open a specific URL or path.
-- **HTTP request** – Call an API directly from a test step (GET/POST/PUT/PATCH/DELETE and more). See the [HTTP Request Tool guide](../guides/http-tools.md).
-- **Add cookie** – Set a cookie (auth/session/bootstrap).
-- **Upload file** – Attach a file to a file input. Files are read from your project's `data/` directory (see [Files in tests](../guides/upload-files.md)).
-- **Wait** – Pause for a bounded time. Prefer a poll assert that waits for a condition instead of a fixed sleep.
+- **Click**: Click an element once. Double-click and right-click variants are available.
+- **Visual click**: Click by visual position (e.g., canvas elements or icons without a stable DOM locator). The point is a percentage of the browser viewport, `{"x":"50%","y":"88%"}`, or CSS pixels, `{"x":640,"y":634}`. See [Click by coordinates: a click map](../guides/test-canvas-apps-and-games.md#click-map).
+- **Fill**: Set the value of an input/textarea in one step. The default for text input.
+- **Type**: Type character by character, for type-ahead and autocomplete fields that only show suggestions on real keystrokes. Replaces the current field content.
+- **Select**: Choose an option in a `<select>` or custom dropdown.
+- **Hover**: Move the pointer over an element (tooltips/menus).
+- **Press**: Send keyboard keys or combos (e.g., `Enter`, `Ctrl+S`), optionally holding a key for a set duration (useful for games and canvas apps; see [Test canvas apps and games](../guides/test-canvas-apps-and-games.md)).
+- **Scroll**: Scroll the page or a specific container: up/down, by pixels, or to top/bottom.
+- **Resize viewport**: Change the browser viewport size mid-test (e.g., `1024x768`).
+- **Navigate to URL**: Open a specific URL or path.
+- **HTTP request**: Call an API directly from a test step (GET/POST/PUT/PATCH/DELETE and more). See the [HTTP Request Tool guide](../guides/http-tools.md).
+- **Add cookie**: Set a cookie (auth/session/bootstrap).
+- **Upload file**: Attach a file to a file input. Files are read from your project's `data/` directory (see [Files in tests](../guides/upload-files.md)).
+- **Wait**: Pause for a bounded time. Prefer a poll assert that waits for a condition instead of a fixed sleep.
 
 **Tool-locator relationship**
 
@@ -56,13 +56,13 @@ The tool you select influences how the agent chooses locators:
 
 Use these to prove the UI is in the expected state.
 
-- **Verify visibility** – Assert that an element is rendered and visible, or that it is not. When you expect an element to be gone, its absence from the page counts as a pass.
-- **Contain text** – Assert an element's text contains a string or regex. Plain strings match case-insensitively, `a|b|c` alternation is supported, and form fields (inputs, dropdowns) are checked by their value.
-- **URL assert** – Assert the current page URL contains a string or matches a regex. Useful for verifying redirects and navigation outcomes.
-- **Visual assert** – LLM-assisted visual check written in natural language, e.g.,
+- **Verify visibility**: Assert that an element is rendered and visible, or that it is not. When you expect an element to be gone, its absence from the page counts as a pass.
+- **Contain text**: Assert an element's text contains a string or regex. Plain strings match case-insensitively, `a|b|c` alternation is supported, and form fields (inputs, dropdowns) are checked by their value.
+- **URL assert**: Assert the current page URL contains a string or matches a regex. Useful for verifying redirects and navigation outcomes.
+- **Visual assert**: LLM-assisted visual check written in natural language, e.g.,
   "**Shopping cart shows a badge with 4 items**." The result carries a confidence score and the value the agent actually observed on screen.
   _Great for UI semantics that are hard to express via raw locators; avoid for pixel-perfect needs, use DOM/text assertions instead when possible._
-- **Poll assert** – Repeat any of the above until it passes or a deadline is reached (up to 4 minutes). Use it to wait for slow transitions, background jobs, or data that takes time to appear.
+- **Poll assert**: Repeat any of the above until it passes or a deadline is reached (up to 4 minutes). Use it to wait for slow transitions, background jobs, or data that takes time to appear.
 
 !!! tip "Never assert values that change between runs"
 
@@ -124,10 +124,10 @@ _Example:_ "Open settings and enable dark mode" → navigate, click toggles, and
 
 When a step keeps failing, the agent does not retry blindly and does not give up silently. It calls the **Troubleshoot** tool, which launches a focused troubleshooting sub-agent against the same live browser session.
 
-- **Fresh eyes** – The sub-agent examines the page with a fresh accessibility snapshot and browser devtools, independent of the main agent's assumptions.
-- **Safe recovery** – It may take small recovery actions itself, such as dismissing a stray dialog, and every action it takes is recorded in the run.
-- **Structured outcome** – It returns **recovered** (the step can proceed), **diagnosed** (root cause, a recommended next step, and a better locator), or **blocked**.
-- **Bounded** – A few minutes and a handful of actions per attempt, and a few attempts per run, so troubleshooting cannot consume the run's budget.
+- **Fresh eyes**: The sub-agent examines the page with a fresh accessibility snapshot and browser devtools, independent of the main agent's assumptions.
+- **Safe recovery**: It may take small recovery actions itself, such as dismissing a stray dialog, and every action it takes is recorded in the run.
+- **Structured outcome**: It returns **recovered** (the step can proceed), **diagnosed** (root cause, a recommended next step, and a better locator), or **blocked**.
+- **Bounded**: A few minutes and a handful of actions per attempt, and a few attempts per run, so troubleshooting cannot consume the run's budget.
 
 Only when troubleshooting cannot resolve a step does the agent escalate to a human handoff or report the step as a finding. See [Self-Healing](self-healing.md) for where this fits in the wider recovery ladder.
 
@@ -137,9 +137,9 @@ Only when troubleshooting cannot resolve a step does the agent escalate to a hum
 
 The agent automatically selects the optimal locator strategy based on the tool you choose and the target element:
 
-1. **ARIA tree (preferred)** – Role/name-based locators from accessible markup (stable and intent-focused).
-2. **HTML attributes** – IDs, data-test IDs, classes, and CSS/XPath (use data-test IDs for stability).
-3. **Visual location** – x, y or image heuristics (last resort for canvas, icons without DOM hooks, etc.).
+1. **ARIA tree (preferred)**: Role/name-based locators from accessible markup (stable and intent-focused).
+2. **HTML attributes**: IDs, data-test IDs, classes, and CSS/XPath (use data-test IDs for stability).
+3. **Visual location**: x, y or image heuristics (last resort for canvas, icons without DOM hooks, etc.).
 
 **How it works**
 
@@ -199,7 +199,7 @@ After a passing agent run, Wopee.io can generate Playwright code that mirrors th
 - [Quickstart](../ai-agent.md)
 - [Self-Healing](self-healing.md)
 - [Analysis Process](analysis-process.md)
-- [Prompting Guidelines](../guides/write-test-instructions.md)
+- [Write test instructions](../guides/write-test-instructions.md)
 - [Project Context](../guides/project-context.md)
 - [Intent-driven and Scripted Tests](intent-and-scripted-tests.md)
 - [HTTP Request Tool](../guides/http-tools.md)

@@ -278,7 +278,7 @@ Every tool with its access and timing: [Tools reference](tools-reference.md). Th
 - **10 seconds between dispatches.** Each project accepts one dispatch every 10 seconds. The server retries automatically after a rate-limit answer.
 - **Runs queue per dispatch.** Test cases sent in one dispatch run one after another when the project's Run Queue is **Sequential** (the default), or all at once when it is **Parallel**. Separate dispatches each make their own queue and run at the same time. See [Order and queue](../run-tests.md#order-and-queue).
 - **Usage counts.** Runs started through MCP count toward the plan of the user who signed in (the [remote server](#remote-server-oauth)) or who created the API key (the local server). When the limit is reached, calls return `[USAGE_LIMIT_EXCEEDED]`.
-- **Your app must be reachable from Wopee.io.** The runners are in the cloud, so `localhost` does not work. Use a public or staging URL, [expose your local app with a tunnel](../test-localhost.md), or see [Enterprise connectivity](../../security/enterprise-connectivity.md).
+- **Your app must be reachable from Wopee.io.** The runners are in the cloud, so `localhost` does not work. Use a public or staging URL, [expose your local app with a tunnel](../expose-local-app.md), or see [Enterprise connectivity](../../security/enterprise-connectivity.md).
 
 ## Team setup
 
@@ -350,7 +350,7 @@ They do different jobs, and many teams use both.
 | --- | --- | --- |
 | What the agent gets | A browser it drives step by step | A testing agent it delegates to |
 | Where the browser runs | On your machine | On Wopee.io's runners |
-| Reaches `localhost` | yes | no, needs a reachable URL ([use a tunnel](../test-localhost.md)) |
+| Reaches `localhost` | yes | no, needs a reachable URL ([use a tunnel](../expose-local-app.md)) |
 | Tests and history | none kept between chats | kept in your Wopee.io project, shared with your team |
 | Results | page snapshots in the agent's context | a verdict with the agent's report, screenshots and a GitHub issue on request |
 | Cost | free, open source | open-source server; runs use your Wopee.io plan |
@@ -359,7 +359,7 @@ Use Playwright MCP to look at a page or debug a change locally. Use the Wopee.io
 
 ### Can it test my app on localhost?
 
-Not directly. The tests run in the cloud, so the app needs a URL that Wopee.io's runners can reach: a staging or preview deployment, or a tunnel that exposes your local app for the time of the test. See [Test an app that runs on localhost](../test-localhost.md). For permanent access to private networks see [Enterprise connectivity](../../security/enterprise-connectivity.md).
+Not directly. The tests run in the cloud, so the app needs a URL that Wopee.io's runners can reach: a staging or preview deployment, or a tunnel that exposes your local app for the time of the test. See [Expose a local app](../expose-local-app.md). For permanent access to private networks see [Enterprise connectivity](../../security/enterprise-connectivity.md).
 
 ### Is the Wopee.io MCP server free?
 

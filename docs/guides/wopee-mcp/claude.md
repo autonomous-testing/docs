@@ -16,7 +16,7 @@ Add Wopee.io to Claude as a custom connector, then ask in plain words: "Is check
 ## What you need
 
 - A Wopee.io account on any plan (the free plan never expires) and a project. [Create a project](../../ai-agent.md) in [Commander](https://cmd.wopee.io/login){: target="\_blank"} if you have none yet.
-- Your app on a public or staging URL. Wopee.io runs in the cloud, so `localhost` does not work ([options](../test-localhost.md)).
+- Your app on a public or staging URL. Wopee.io runs in the cloud, so `localhost` does not work ([options](../expose-local-app.md)).
 - A Claude account on any plan: Free (one custom connector), Pro, Max, Ultra, Team or Enterprise. On Team and Enterprise, an Owner adds the connector for the organization (on Enterprise also a member whose role can manage the organization's libraries), and each member then connects.
 
 ## Add the connector
@@ -101,7 +101,7 @@ A run takes a few minutes. Claude starts it, then waits for the verdict with **W
 | Claude can read results but cannot run tests | The connection is **Read only**. Disconnect and connect again with **Read and write** |
 | You cannot add a second custom connector | Claude's Free plan allows one custom connector |
 | **Add custom connector** is missing (Team or Enterprise) | Only Owners add custom connectors. Ask an Owner to add it under **Organization settings** › **Connectors** |
-| The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
+| The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Expose a local app](../expose-local-app.md) |
 | Claude reports a started run but no verdict | Runs take minutes and Claude may stop waiting. Ask "Check the Wopee.io run again" |
 | Tests start one after another, and the chat asks before each one | Each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 

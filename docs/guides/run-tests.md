@@ -23,7 +23,7 @@ _Also called: run a test, run several tests, run all, bulk run, re-run, play but
 
 A test without steps is an intent-driven test: the agent works out the clicks on every run. Some ways of starting a run save the steps of a passing run, which turns the test into a scripted test. The difference is explained in [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md).
 
-![The Run test case dialog with the Interactive run (headed) switch and the Cancel and Run buttons](../img/guides/run-tests/run-test-case-dialog.webp){ width="500" height="240" loading="lazy" }
+![The Run test case dialog for a test that already has steps, with the Interactive run (headed) switch and the Cancel and Run buttons](../img/guides/run-tests/run-test-case-dialog.webp){ width="500" height="240" loading="lazy" }
 
 | How you start it                                                                                            | Tests                          | A test without steps                                                                                                               |
 | ----------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ _Also called: suite, test suite, regression set, smoke test, group of tests, col
 
 A test plan is a saved list of tests that you run with one click or on a schedule. A plan can hold tests from several analyses.
 
-**Create a plan.** Open the **Test Plans** tab and click **New test plan**. On a phone, **Test Plans** is under **More**. Give it a name, for example _Daily smoke test_, and click **Create**.
+**Create a plan.** Open the **Test Plans** tab and click **New test plan**. In a narrow window, **Test Plans** is under **More**. Give it a name, for example _Daily smoke test_, and click **Create**.
 
 **Add tests.** Open the plan and go to its **Scenarios** tab. Tick the tests and click **Add to test plan**. From the analysis board, you can also add one test: open its **⋮** menu and choose **Add to test plan…**.
 
@@ -55,6 +55,8 @@ A test plan is a saved list of tests that you run with one click or on a schedul
 
 **Schedule it.** On the plan's **Settings** tab, click the pencil next to **Schedule** (it reads **Schedule: Not scheduled** until you set one). Pick **Every hour**, **Every day**, **Every week**, **Every month** or **Custom** (a cron expression), then click **Save schedule**. The dialog says which time zone it uses. **Remove schedule** in the same dialog stops it.
 
+![Creating the test plan Daily smoke test, adding two tests on its Scenarios tab, and setting the schedule to Every day at 02:00](../img/guides/run-tests/create-and-schedule-test-plan.webp){ width="700" height="427" loading="lazy" }
+
 **Check the results.** The **Test Plans** list shows each plan's **Last Run** and **Next Run**. The plan's **Settings** tab shows its **Run history**, with the **Result** and **Pass rate** of each run. Every plan run also appears in **Runs** as one run.
 
 ## Order and queue { #order-and-queue }
@@ -63,11 +65,11 @@ _Also called: order, sequence, run in order, one after another, run order, prior
 
 **A plan runs all its tests, in the order they were added.** There is no control to reorder them or to run only part of a plan. Tests are grouped by analysis: the tests of the analysis you added first run first, in the order you added them, then the tests of the next analysis. Each test runs with the settings of its own analysis: its starting URL, test account and variables.
 
-![Project Settings, Skills tab: Agent Skills set to Off, Run Queue set to Sequential, and the Stop queue on failure checkbox](../img/guides/run-tests/settings-skills.webp){ width="636" height="459" loading="lazy" }
-
 To move a test to the end of the plan, remove it and add it again.
 
 **The Run Queue decides whether the tests run one by one or all at once.** It is a project setting, and it applies to test plans and to every other start of several tests. Open **More** › **Settings** › **Skills**. Only project admins can change it.
+
+![Project Settings, Skills tab: Agent Skills set to Off, Run Queue set to Sequential, and the Stop queue on failure checkbox](../img/guides/run-tests/settings-skills.webp){ width="636" height="459" loading="lazy" }
 
 | Setting                                    | What a plan run does                                                                                                                                                           |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -9,7 +9,7 @@ updated: 8 December 2026
 
 Prompts you can paste into your coding agent or chat once the [Wopee.io MCP server](index.md) is connected. Each one shows the tools the agent calls, so you know what it reads and what it changes. What each tool does: [Tools reference](tools-reference.md).
 
-Name Wopee.io in the prompt, so the agent picks these tools and not a local browser. Each prompt shows the tools the agent calls.
+Name Wopee.io in the prompt, so the agent picks these tools and not a local browser.
 
 ## What do I have?
 

@@ -1,6 +1,6 @@
 ---
 title: Browser local storage
-description: "Start Wopee.io runs already signed in with a Playwright storage state file (auth.json): capture it with playwright codegen, upload it at project, analysis or user story level, the file shape Commander accepts, limits and troubleshooting."
+description: "Start Wopee.io runs already signed in with a Playwright storage state file (auth.json): capture it with playwright codegen, upload it at project or analysis level (user story level in the legacy view), the file shape Commander accepts, limits and troubleshooting."
 type: How-to
 updated: 8 December 2026
 ---
@@ -29,7 +29,7 @@ The file can exist at three levels. The most specific one wins, and it replaces 
 
 | Level | Applies to | Stored as |
 | --- | --- | --- |
-| User story | The tests of one user story | `data/US00x/auth.json` on the analysis branch |
+| User story | The tests of one user story. Upload it in the legacy analysis view | `data/US00x/auth.json` on the analysis branch |
 | Analysis | One analysis | `data/auth.json` on the analysis branch |
 | Project | Every analysis and run | `data/auth.json` on the default branch |
 

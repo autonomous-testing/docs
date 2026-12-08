@@ -19,7 +19,7 @@ Your first AI test, from a URL to a verdict, in a few minutes. Prefer to watch f
 ## Before you start
 
 - **An account.** You sign in with GitHub, GitLab or Google in step 1.
-- **An app URL that opens from the internet.** App on `localhost`? See [Test an app that runs on localhost](guides/test-localhost.md). No app at hand? Pick a demo in step 2.
+- **An app URL that opens from the internet.** App on `localhost`? See [Expose a local app](guides/expose-local-app.md). No app at hand? Pick a demo in step 2.
 - **A test account, if your app needs a login.** See [Test an app behind a login](first-green-test/test-behind-a-login.md).
 
 ## 1. Sign in to [Wopee.io Commander](https://cmd.wopee.io/login)
@@ -32,7 +32,7 @@ You land on the **Projects** page. Every app you test lives here as one project.
 ## 2. Create a project and start the first Analysis
 
 1. Click **NEW PROJECT**.
-2. Paste the URL of your app, or pick a demo (**E-shop demo**, **Website demo** or **Banking demo**). The demos come with test instructions already filled in. The agent runs in the cloud, so the URL must open from the internet. App on `localhost`? [Expose it with a tunnel or use a deployed URL](guides/test-localhost.md).
+2. Paste the URL of your app, or pick a demo (**E-shop demo**, **Website demo** or **Banking demo**). The demos come with test instructions already filled in. The agent runs in the cloud, so the URL must open from the internet. App on `localhost`? [Expose it with a tunnel or use a deployed URL](guides/expose-local-app.md).
 3. Under **Test instructions**, describe in plain English what matters to you. For example: _Add an item to the cart, complete the purchase, and verify the "Thank you" message._ You can leave it empty and let the agent decide. Do not type passwords here: a test account goes in Environment Variables (see below).
 4. Click **Create project and generate tests**.
 

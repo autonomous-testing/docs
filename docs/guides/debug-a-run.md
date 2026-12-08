@@ -70,6 +70,8 @@ Click **Logs**. It is greyed out until the run has a log. While the run is going
 - **Refresh** loads it again. GitHub publishes a log a moment after the run ends, so a log that is not there yet usually is after a refresh.
 - A very long log shows only its last part, and **Copy** reads **Copy (truncated)**. For the whole log, hover **Logs ▾** and click **Open GitHub Actions run**. It opens the run in the project's GitHub repository, where you can read and download the complete log. You need access to that repository: accept the GitHub invitation Wopee.io sent you.
 
+![The Logs menu open on a run: Open GitHub Actions run, Download trace with its size and the date it is kept until, and Open Trace Viewer](../img/guides/debug-a-run/logs-menu.webp){ width="784" height="318" loading="lazy" }
+
 What the messages mean:
 
 | Message                                                         | Meaning                                                                                       |
@@ -83,7 +85,7 @@ _Also called: trace, Playwright trace, trace.zip, Trace Viewer, replay the run, 
 
 The trace is the run's Playwright trace. In the Trace Viewer you step through the browser actions and see the page, the network requests and the browser console at each one. It answers questions the screenshots cannot, such as whether a request failed or the page was still loading.
 
-![The Logs menu open on a run: Open GitHub Actions run, Download trace with its size and the date it is kept until, and Open Trace Viewer](../img/guides/debug-a-run/logs-menu.webp){ width="784" height="318" loading="lazy" }
+![Opening the trace: the run Report, the Logs menu with Download trace and Open Trace Viewer, then the Trace Viewer waiting for the trace file](../img/guides/debug-a-run/open-trace-viewer.webp){ width="700" height="427" loading="lazy" }
 
 1. Open the run and hover **Logs ▾**.
 2. Click **Download trace**. The line under it shows the size and how long the trace is kept.

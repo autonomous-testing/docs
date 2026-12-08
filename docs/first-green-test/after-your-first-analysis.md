@@ -21,6 +21,8 @@ At the end of the first analysis, the agent starts up to 4 of the tests it wrote
 
 **One test:** open the **Analysis** tab, click ▶ on the test's card, then **Run**. The ▶ shows on tests that have not run yet and works once the analysis has finished. Commander accepts one start per project every 10 seconds, so wait a moment between clicks.
 
+![A test under NOT RUN on the analysis board: click ▶, then Run in the Run test case dialog, and the test moves to Running now with the live browser](../img/guides/run-tests/run-waiting-test.webp){ width="700" height="427" loading="lazy" }
+
 **Several tests at once:** open **Scenarios**, tick the tests and click **Run (N)**. The selection starts as one run, also with tests from several analyses. Tests that have no steps yet are skipped there; run those with ▶. Or put the tests in a [test plan](#daily-test-plan) and click **Run now**. The plan runs all its tests, one after another.
 
 !!! warning "These runs use free-plan steps"

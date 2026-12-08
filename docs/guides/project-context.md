@@ -331,7 +331,7 @@ You can ask the **Assistant** to change the project context. It proposes the cha
 ## Related topics
 
 - [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)
-- [Prompting Guidelines](write-test-instructions.md)
+- [Write test instructions](write-test-instructions.md)
 - [Verdict Integrity](../concepts/verdict-integrity.md)
 - [Self-Healing](../concepts/self-healing.md)
 - [Agent Skills and Run Queue](../concepts/agent-skills.md)

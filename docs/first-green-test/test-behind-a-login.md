@@ -24,7 +24,7 @@ On the E-shop demo, a test stops at the login because no test account is set. Af
 
 _Also called: credentials, login details, test user, username and password._
 
-![Project Settings, Environment Variables: TESTING_USERNAME with a visible value and TESTING_PASSWORD shown as dots](../img/first-green-test/environment-variables.webp){ width="636" height="459" loading="lazy" }
+![Project Settings, Environment Variables: TESTING_USERNAME with a visible value and TESTING_PASSWORD shown as dots](../img/first-green-test/environment-variables.webp){ width="470" height="143" loading="lazy" }
 
 1. Open the project and go to **More** › **Settings** › **Environment Variables**. If you pinned **Settings** to the top bar, use that instead.
 2. Click **Add** and type `TESTING_USERNAME` as the key. Enter the user name or e-mail address as the value.
@@ -112,7 +112,7 @@ The agent signs in by typing a user name and password into your app's form. What
 | MFA with an authenticator app (TOTP)        | No                       | Switch MFA off for the test user, or upload a [saved session](#auth-json). The agent cannot generate the codes.                                                                       |
 | One-time code by SMS or e-mail, magic links | No                       | Switch it off for the test user, use a test number with a fixed code ([example](#sms-sign-up)), or upload a [saved session](#auth-json). The agent cannot read your phone or mailbox. |
 | CAPTCHA on the sign-in page                 | No                       | Switch it off on your test environment, or use your CAPTCHA provider's test keys there.                                                                                               |
-| Windows sign-in (Kerberos)                  | Self-hosted runners only | See [Windows sign-in](#windows-sign-in).                                                                                                                                              |
+| Windows sign-in (Kerberos)                  | Self-hosted runners only (Enterprise) | See [Windows sign-in](#windows-sign-in).                                                                                                                                              |
 | Login through your own API                  | Yes, inside a test       | See [Log in through your API](#api-login).                                                                                                                                            |
 
 During a live analysis, the agent can hand the browser over to you for a code or a CAPTCHA: you type and submit it, then click **Resume agent**. This helps only that analysis, as described in [Take control is not saved](#take-control-is-not-saved). Unattended test runs have nobody to hand over to.

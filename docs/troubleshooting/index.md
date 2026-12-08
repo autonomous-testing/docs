@@ -131,9 +131,9 @@ _Also called: localhost, private network, VPN, tunnel, deployment protection, CA
 | JSON, an API description or a 404 instead of the app | [An API host instead of the app](../guides/test-localhost.md#api-host) |
 | An app store, marketplace or download page instead of the app | [A store or download page instead of the app](../guides/test-localhost.md#store-page) |
 | `Blocked request. This host (…) is not allowed.` or `Invalid Host header` | [Allow the tunnel host in your dev server](../guides/expose-local-app.md#allow-the-tunnel-host-in-your-dev-server) |
-| Cloudflare _"502: Bad gateway"_, or host not found right after the tunnel started | [Troubleshooting](../guides/test-localhost.md#troubleshooting) |
-| _"You are about to visit…"_ with a **Visit Site** button, or `ERR_NGROK_3200` | [Troubleshooting](../guides/test-localhost.md#troubleshooting) |
-| The page loads, but lists and data stay empty | [Troubleshooting](../guides/test-localhost.md#troubleshooting) |
+| Cloudflare _"502: Bad gateway"_, or host not found right after the tunnel started | [Expose a local app: Troubleshooting](../guides/expose-local-app.md#troubleshooting) |
+| _"You are about to visit…"_ with a **Visit Site** button, or `ERR_NGROK_3200` | [Expose a local app: Troubleshooting](../guides/expose-local-app.md#troubleshooting) |
+| The page loads, but lists and data stay empty | [Expose a local app: Troubleshooting](../guides/expose-local-app.md#troubleshooting) |
 | The tunnel address changed | [When the URL changes, update the project](../guides/expose-local-app.md#when-the-url-changes-update-the-project) |
 | The app must stay behind a VPN or a firewall | [Enterprise Connectivity](../security/enterprise-connectivity.md) |
 
@@ -210,6 +210,7 @@ Write to [help@wopee.io](mailto:help@wopee.io) with the message you see, the pro
 - [Troubleshooting Commander](commander.md)
 - [Troubleshooting the Wopee.io MCP server](../guides/wopee-mcp/troubleshooting.md)
 - [Read a run and debug a failure](../guides/debug-a-run.md)
-- [Apps on localhost or a private network](../guides/test-localhost.md)
+- [Can the agent reach your app?](../guides/test-localhost.md)
+- [Expose a local app](../guides/expose-local-app.md)
 - [Plans and limits](../get-started/plans-and-limits.md)
 - [Glossary](../glossary.md)

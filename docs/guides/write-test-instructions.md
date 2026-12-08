@@ -46,7 +46,8 @@ The good example names a flow, its end and what to leave out.
 1. In the analysis, click **Overview** and open **Generate scenarios**.
 2. Pick the scope: every user story, or only the ones you select.
 3. Type one focus into **Additional instructions**, for example _add coverage for checkout with an expired card_. To cover a requirement, paste the text of the user story with its acceptance criteria.
-4. Click **Generate scenarios**.
+4. Leave **Keep existing scenarios** on. The generator then evolves the current scenarios, and they keep their steps and run history unless your instructions name them. Turned off, it replaces all scenarios in the scope, after you confirm.
+5. Click **Generate scenarios**.
 
 **Result:** the generator writes or improves scenarios with your focus. A hint under the field says that the instructions are saved for this analysis and sent with every generation. Click the clear icon in the field when the focus no longer applies.
 

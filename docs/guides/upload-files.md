@@ -31,7 +31,7 @@ Limits:
 
 - **Only `data`.** A file name that points outside the `data` folder, such as `../config.json`, is refused.
 - **Exact name.** Write the name exactly as it is in the repository, with its extension.
-- **Type and size.** Wopee.io does not restrict the file type or size. GitHub's own file size limits apply to the repository.
+- **Type and size.** Wopee.io does not restrict the file type or size. GitHub refuses a single file over 100 MB in the repository.
 - **`data/auth.json` is reserved.** That path holds the project's saved browser session. See [Browser local storage](browser-local-storage.md).
 
 ## Upload a file in a test { #upload }

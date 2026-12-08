@@ -1,6 +1,6 @@
 ---
 title: Supported environments and limits
-description: "Wopee.io on one page: where the testing agent runs, browsers and device emulation, viewport 1280x720, headed and headless runs, what your app must be, and every limit: steps per 5 hours, open projects, one start per 10 seconds, trace kept 3 days, skill and file sizes."
+description: "Wopee.io on one page: where the testing agent runs, browsers and device emulation, viewport 1280x720 by default, headed and headless runs, what your app must be, and every limit: steps per 5 hours, open projects, one start per 10 seconds, trace kept 3 days, skill and file sizes."
 type: Reference
 updated: 8 December 2026
 ---
@@ -20,11 +20,11 @@ _Also called: supported browsers, cloud runner, headless, headed, mobile, viewpo
 | What | Value | Source |
 | --- | --- | --- |
 | Where tests run | In a browser on Wopee.io's cloud runners, not on your machine | [`localhost` URLs do not work](../guides/wopee-mcp/troubleshooting.md#localhost-urls-do-not-work) |
-| Own infrastructure | A self-hosted runner inside your network is an option | [Enterprise Connectivity](../security/enterprise-connectivity.md) |
+| Own infrastructure | A self-hosted runner inside your network (Enterprise) | [Enterprise Connectivity](../security/enterprise-connectivity.md) |
 | Browser | Chosen per analysis with the built-in variable `WOPEE_BROWSER`. Commander offers **Chrome**, **Firefox** and **Safari** | [Variables & Knowledge](../concepts/analysis-process.md#workspace-knowledge) |
 | Device emulation | Chosen per analysis with the built-in variable `WOPEE_DEVICE`: a device from a list, such as `iPhone 15`, `Galaxy S24`, `iPad Pro 11` or `Desktop Chrome` | [Variables & Knowledge](../concepts/analysis-process.md#workspace-knowledge) |
 | Device and browser together | **Firefox** is not offered with a phone or a tablet. Where the runners do not have the Safari engine, **Safari** is not offered, and an iPhone or iPad runs in Chrome with the device's screen, touch and user agent emulated | The browser list and the hint under it in Commander |
-| Viewport of agent runs | 1280x720 | [How a point is written](../guides/test-canvas-apps-and-games.md#how-a-point-is-written) |
+| Viewport of agent runs | 1280x720 by default. A device set with `WOPEE_DEVICE` uses that device's screen, and a `VIEWPORT` project variable such as `1440x900` sets another size | [How a point is written](../guides/test-canvas-apps-and-games.md#how-a-point-is-written) |
 | Viewport during a test | The agent can change it mid-test with **Resize viewport**, for example to `1024x768` | [Tools & Assertions](../concepts/tools-and-assertions.md) |
 | Headed run | **Interactive run (headed)** on: a visible browser you can watch live and take over | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
 | Headless run | **Interactive run (headed)** off | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
@@ -61,7 +61,7 @@ Source: [Paid plans](../get-started/plans-and-limits.md#paid-plans).
 | Limit | Value | Source |
 | --- | --- | --- |
 | Window the steps count in | 5 hours, fixed, not rolling | [The 5-hour window](../get-started/plans-and-limits.md#five-hour-window) |
-| A run is refused below | 5 steps left | [The free plan never expires](../get-started/plans-and-limits.md#free-plan) |
+| A run is refused below | Steps left: Free 5, Starter 10, Basic 50, Premium 100 | [The free plan never expires](../get-started/plans-and-limits.md#free-plan) |
 | Steps of a typical test run | 5 to 10 | [What a step is](../get-started/plans-and-limits.md#what-a-step-is) |
 | Free analysis | The first one, once per account | [Only the first analysis is free](../get-started/plans-and-limits.md#first-analysis-is-free) |
 | Demo projects | Not counted towards open projects, never locked | [Two open projects](../get-started/plans-and-limits.md#two-projects) |
@@ -108,7 +108,7 @@ _Also called: token budget, skill size, file size, context size, upload limit._
 | Skill description | At most 1024 characters (warning only) | [Limits and defaults](../concepts/agent-skills.md#limits-and-defaults) |
 | Size of `SKILL.md` | No hard limit. Keep it under about 500 lines | [Limits and defaults](../concepts/agent-skills.md#limits-and-defaults) |
 | Skill reference file | `.md` only, up to 256 KiB each | [Limits and defaults](../concepts/agent-skills.md#limits-and-defaults) |
-| File a test uploads | From the `data` folder of the project repository only. Wopee.io does not restrict the type or size; GitHub's own file size limits apply | [Where test files live](../guides/upload-files.md#where-files-live) |
+| File a test uploads | From the `data` folder of the project repository only. Wopee.io does not restrict the type or size; GitHub refuses a single file over 100 MB | [Where test files live](../guides/upload-files.md#where-files-live) |
 
 ## MCP server and SDKs { #mcp-and-sdks }
 
@@ -151,7 +151,7 @@ _Also called: not supported, limitations, what Wopee.io does not do._
 ## Related topics
 
 - [Plans and limits](../get-started/plans-and-limits.md)
-- [Apps on localhost or a private network](../guides/test-localhost.md)
+- [Can the agent reach your app?](../guides/test-localhost.md)
 - [Enterprise Connectivity](../security/enterprise-connectivity.md)
 - [Security and data handling](../security/data-handling.md)
 - [Agent Skills and Run Queue](../concepts/agent-skills.md)

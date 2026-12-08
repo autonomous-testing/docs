@@ -28,10 +28,10 @@ An HTTP request is a step of a test, next to clicks and checks. It has two field
 
 When the step runs, the test runner sends the request and the agent gets the response: the status, the headers and the body. The agent uses them for the checks the test asks for.
 
-Three rules decide what a request may do:
+By default, three rules decide what a request may do:
 
 - **Only a test with an HTTP request step can send requests.** In a test without such a step, the agent is refused and told to use the app's UI. Writing "call the API" in a description is not enough.
-- **Only two kinds of hosts can be reached.** The app under test, including its subdomains, and the exact host of an HTTP request step in the same test. So your API can live on another domain, as long as a step names its address. A request to any other host is refused.
+- **Only two kinds of hosts can be reached.** Any host on the app's domain (for `app.example.com`, also `api.example.com`), and the exact host of an HTTP request step in the same test. So your API can live on another domain, as long as a step names its address. A request to any other host is refused.
 - **Credentials in the response stay hidden.** The values of headers such as `Set-Cookie`, `Authorization` and `X-Auth-Token` come back to the agent as `[redacted]`. To use such a value later, [capture it](#captures).
 
 `${NAME}` variables are filled in inside **Url** and **Options JSON**, so a request can send `${TESTING_USERNAME}` or an API key without the value being written in the test.
@@ -92,14 +92,15 @@ A later step reads the orders of that user. **Url**: `https://api.example.com/or
 - **Redirects.** Up to 5 redirects are followed. Each one must lead to an allowed host. A redirect to another host is not followed, and the agent gets the redirect response with the reason.
 - **Captured values last for one run.** A test cannot hand them to another test.
 - **Body captures need JSON.** `captureBody` reads only a JSON response, and only a text or a number at the given path.
-- **Reachability.** The runner must be able to reach the API. An API on `localhost` or inside your network is not reachable from the cloud. See [Can the agent reach your app on localhost?](test-localhost.md).
+- **Project variables that widen the rules.** A project variable `WOPEE_ALLOW_HTTP_REQUEST_ACTION` set to `true` lets the agent send requests in every test, even without an HTTP request step. `WOPEE_HTTP_ALLOWED_HOSTS` takes a comma-separated list of extra hosts or domains, for example `api.partner.com,payments.example.net`. Add them under **More** › **Settings** › **Environment Variables**, and only when your tests need it.
+- **Reachability.** The runner must be able to reach the API. An API on `localhost` or inside your network is not reachable from the cloud. See [Can the agent reach your app?](test-localhost.md).
 
 ## Troubleshooting
 
 | Message in the run | Cause and fix |
 | --- | --- |
-| _"httpRequest is not available in this run"_ | The test has no HTTP request step. Add one, see [Add an HTTP request step](#add-a-step). |
-| _"httpRequest refused: ... is not the site under test"_ | The host is neither the app under test nor the host of an HTTP request step in this test. Add a step that names this address. |
+| _"httpRequest is not available in this run"_ | The test has no HTTP request step. Add one, see [Add an HTTP request step](#add-a-step), or set the project variable from [Limits](#limits). |
+| _"httpRequest refused: ... is not the site under test"_ | The host is neither on the app's domain nor the host of an HTTP request step in this test. Add a step that names this address, or add the host to `WOPEE_HTTP_ALLOWED_HOSTS`. |
 | _"is not an absolute URL"_ | **Url** has no `https://`, or a variable in it was not filled in. Check that the variable exists. |
 | _"Invalid options JSON string for HTTP request action"_ | **Options JSON** is not valid JSON. Check quotes and commas, and escape the JSON inside `body`. |
 | _"NOT captured: the response has no ..."_ | The header, cookie or body path is not in the response. Check the name and, for `captureBody`, that the response is JSON. |

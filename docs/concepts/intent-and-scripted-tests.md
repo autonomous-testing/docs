@@ -231,6 +231,6 @@ When you generate scenarios again, keep **Keep existing scenarios** on. With it 
 - [Verdict Integrity](verdict-integrity.md)
 - [Self-Healing](self-healing.md)
 - [Tools & Assertions](tools-and-assertions.md)
-- [Prompting Guidelines](../guides/write-test-instructions.md)
+- [Write test instructions](../guides/write-test-instructions.md)
 - [Quickstart](../ai-agent.md)
 - [Run tests and test plans](../guides/run-tests.md)
