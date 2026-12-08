@@ -341,4 +341,6 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 
 ## Still stuck?
 
+For a test run that failed or stopped, see [Read a run and debug a failure](../guides/debug-a-run.md).
+
 Write to [help@wopee.io](mailto:help@wopee.io) with the message you see, the project name and the time, or ask in the [Community Q&A](https://github.com/orgs/Wopee-io/discussions/categories/q-a).

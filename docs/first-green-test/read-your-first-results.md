@@ -137,6 +137,8 @@ To fix it, [add a test account](test-behind-a-login.md#add-a-test-account) and [
 
 ## Related topics
 
+- [Read a run and debug a failure](../guides/debug-a-run.md)
+- [Run tests and test plans](../guides/run-tests.md)
 - [Test an app behind a login](test-behind-a-login.md)
 - [After your first analysis](after-your-first-analysis.md)
 - [Demo apps](../get-started/demo-apps.md)

@@ -70,7 +70,7 @@ To write your own test, click **+ New test**, give it a name and describe it in 
 
 ## 7. Test Plans and schedules
 
-Group tests into a **Test Plan** (for example _Smoke Test_), run it by hand with **Run**, or put it on a schedule: every hour, day, week, month, or a custom cron expression.
+Group tests into a **Test Plan** (for example _Smoke Test_), run it by hand with **Run**, or put it on a schedule: every hour, day, week, month, or a custom cron expression. The order a plan runs its tests in, and how to run tests that depend on each other: [Run tests and test plans](guides/run-tests.md).
 
 ![Test plan with its run history](img/getting-started/2026-test-plan.webp){ width="1440" height="810" loading="lazy" }
 
@@ -97,6 +97,7 @@ Each Analysis has its own branch in the project's GitHub repository: the user fl
 
 - [After your first analysis](first-green-test/after-your-first-analysis.md): run the tests still waiting, re-run or new analysis, a daily test plan
 - [Demo apps](get-started/demo-apps.md): why some demo tests go red
+- [Read a run and debug a failure](guides/debug-a-run.md): the report, the full log and the trace, bug or test problem
 - [🛠️ Tools & Assertions](concepts/tools-and-assertions.md): how the agent interacts with your app
 - [🩹 Self-Healing](concepts/self-healing.md): how tests keep working when your UI changes
 - Run and generate tests from your coding agent (Claude Code, GitHub Copilot, Cursor, OpenCode and others): [🚀 Wopee.io MCP server](guides/wopee-mcp/index.md)

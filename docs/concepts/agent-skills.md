@@ -380,6 +380,7 @@ When the reviewer decides there is nothing new to save, no update line appears.
 - [Verdict Integrity](verdict-integrity.md)
 - [Intent-driven and Scripted Tests](intent-and-scripted-tests.md)
 - [Read your first results](../first-green-test/read-your-first-results.md)
+- [Run tests and test plans](../guides/run-tests.md)
 
 !!! note "Need help?"
 

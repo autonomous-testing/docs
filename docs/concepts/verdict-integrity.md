@@ -158,6 +158,7 @@ Some problems come from the test browser, not from your app: a dropped click, a 
 ## Related topics
 
 - [Roll out Enforce in 2 weeks](../guides/roll-out-enforce.md)
+- [Read a run and debug a failure](../guides/debug-a-run.md)
 - [Tools & Assertions](tools-and-assertions.md)
 - [Self-Healing](self-healing.md)
 - [Intent-driven and Scripted Tests](intent-and-scripted-tests.md)
