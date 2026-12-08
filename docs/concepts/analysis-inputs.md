@@ -1,5 +1,5 @@
 ---
-description: Feed Jira stories, Figma designs, or app crawl data into Wopee.io to generate higher-quality test cases with richer context.
+description: Give Wopee.io your requirements, designs and app crawl data to generate higher-quality test cases. There is no Jira or Figma connector; paste or upload the content.
 updated: 8 December 2026
 ---
 
