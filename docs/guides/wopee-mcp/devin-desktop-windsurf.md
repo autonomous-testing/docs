@@ -2,7 +2,7 @@
 title: Add Wopee.io MCP to Devin Desktop (Windsurf)
 description: Set up the Wopee.io MCP server in Devin Desktop, formerly Windsurf, with mcp_config.json. API key with ${env:VAR}, verify in Cascade, Devin cloud setup.
 type: How-to
-updated: 27 October 2026
+updated: 8 December 2026
 ---
 
 # Add the Wopee.io MCP server to Devin Desktop (formerly Windsurf)
@@ -62,7 +62,7 @@ Local (stdio) servers can only be checked inside a Devin session.
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-Cascade calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+Cascade calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ## Troubleshooting
 
@@ -83,3 +83,10 @@ Yes. Windsurf is now Devin Desktop; use the configuration on this page. Older Wi
 ### Where is the Devin Desktop MCP config file?
 
 `~/.config/devin/mcp_config.json` on macOS and Linux, `%APPDATA%\devin\mcp_config.json` on Windows.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

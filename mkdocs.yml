@@ -15,10 +15,11 @@ nav:
       - Quickstart: ai-agent.md
       - Agent setup: agent-setup/index.md
       - "Can the agent reach your app?": guides/test-localhost.md
+      - Expose a local app: guides/expose-local-app.md
       - Demo apps: get-started/demo-apps.md
       - Plans and limits: get-started/plans-and-limits.md
       - API key and project UUID: guides/api-keys.md
-      - Writing good prompts: concepts/prompting-guidelines.md
+      - Write test instructions: guides/write-test-instructions.md
       - Pilot projects: pilot-projects.md
   - First green test:
       - Test an app behind a login: first-green-test/test-behind-a-login.md
@@ -28,7 +29,7 @@ nav:
   - Day to day:
       - Run tests and test plans: guides/run-tests.md
       - Read a run and debug a failure: guides/debug-a-run.md
-  - Integrations:
+  - Visual testing:
       - Your own tests: visual-testing.md
       - Playwright: playwright-visual-testing.md
       - Cypress:
@@ -41,9 +42,13 @@ nav:
           - Configuration and listener: robot-framework/02-manual-setup.md
           - Setup with make: robot-framework/03-setup-with-make.md
           - Examples: robot-framework/04-some-more-examples.md
+      - Run in CI: ci/index.md
+      - GraphQL API: graphql-api.md
   - MCP:
       - Overview and quick start: guides/wopee-mcp/index.md
       - Your first test: guides/wopee-mcp/first-test.md
+      - Prompt library: guides/wopee-mcp/prompt-library.md
+      - Tools reference: guides/wopee-mcp/tools-reference.md
       - Claude Code: guides/wopee-mcp/claude-code.md
       - GitHub Copilot: guides/wopee-mcp/github-copilot.md
       - Cursor: guides/wopee-mcp/cursor.md
@@ -57,18 +62,14 @@ nav:
       - ChatGPT: guides/wopee-mcp/chatgpt.md
       - Other MCP clients: guides/wopee-mcp/other-clients.md
       - Troubleshooting: guides/wopee-mcp/troubleshooting.md
-  - CI:
-      - Run in CI: ci/index.md
   - Guides:
       - Project context: guides/project-context.md
       - "Agent Skills: good practices": guides/agent-skills.md
-      - Upload files: guides/upload-files.md
-      - Download files: guides/download-files.md
+      - "Files in tests: upload and download": guides/upload-files.md
       - Browser local storage: guides/browser-local-storage.md
       - Test canvas apps and games: guides/test-canvas-apps-and-games.md
       - HTTP Request Tool: guides/http-tools.md
       - Roll out Enforce in 2 weeks: guides/roll-out-enforce.md
-      - POM example - Login: concepts/pom-login-example.md
   - Concepts:
       - Analysis - Process: concepts/analysis-process.md
       - Analysis - Inputs: concepts/analysis-inputs.md
@@ -78,11 +79,12 @@ nav:
       - Agent Skills & Run Queue: concepts/agent-skills.md
       - Verdict Integrity: concepts/verdict-integrity.md
   - Troubleshooting:
+      - Find your symptom: troubleshooting/index.md
       - Commander: troubleshooting/commander.md
-      - MCP server: guides/wopee-mcp/troubleshooting.md
   - Reference:
-      - GraphQL API: graphql-api.md
+      - Environments and limits: reference/environments-and-limits.md
       - Glossary: glossary.md
+      - Security and data handling: security/data-handling.md
       - Enterprise Connectivity: security/enterprise-connectivity.md
 
 theme:
@@ -174,11 +176,12 @@ plugins:
         "Get started":
           - "ai-agent.md": "create a project, let the AI agent explore your app and generate tests, read the verdicts, schedule a test plan"
           - "guides/test-localhost.md": "can the agent reach your app: check from outside your network, Commander's URL check messages (The app returned an error or is not reachable; This address is on a private network), Create anyway, Starting URL unreachable; localhost, internal DNS, non-standard port or IP allowlist, Vercel and Netlify deployment protection (Protection Bypass for Automation query parameter), Cloudflare and CAPTCHA test keys, basic auth (BASIC_AUTH_USER, BASIC_AUTH_PASSWORD), API host or store page instead of the app, test only apps you own; deployed staging or preview URL, Cloudflare quick tunnel (cloudflared tunnel --url), ngrok and its free-plan warning page, dev-server allowed hosts (Vite, Next.js, webpack), keep the tunnel up for runs, change the project URL (More › Settings › General › Change), test account, security"
+          - "guides/expose-local-app.md": "give the cloud agent an address for a local app: deployed staging or preview URL, Cloudflare quick tunnel (cloudflared), ngrok, allowedHosts in Vite and webpack-dev-server, relative API paths, a test account, keeping the tunnel up, updating the project URL, tunnel error messages (Blocked request, Invalid Host header, 502 Bad gateway, ERR_NGROK_3200)"
           - "agent-setup/index.md": "set up Wopee.io testing for a repository with your coding agent: npx -y @wopee-io/init@latest and its browser pairing, the copy line, what it changes, prerequisites, manual setup, how the API key stays out of the chat"
           - "get-started/demo-apps.md": "the E-shop, Website and Banking demos, why demo tests go red (Website demo planted bugs: Lorem ipsum, password in the URL; Banking demo frozen 2019-2021 data; SauceDemo test problems and problem_user), demos use the free first analysis but not one of the 2 open projects, move on to your own app, set the test account before or after the first exploration"
           - "get-started/plans-and-limits.md": "free plan never expires (older accounts see Free Trial), 50 steps every 5 hours, refused below 5 steps, what a step is, the fixed 5-hour window, usage boosts, only the analysis started from NEW PROJECT is free (a demo uses it), 2 open projects (demos not counted) and locked projects, paid plans Starter 150 / Basic 500 / Premium 1,000 steps, several tests in one start on every plan, free-plan tips"
           - "guides/api-keys.md": "find WOPEE_PROJECT_UUID and generate WOPEE_API_KEY (More › Settings › API Keys), admin only, shown once, rotation"
-          - "glossary.md": "projects, baselines, branches, runs, scenarios, intent-driven and scripted tests, project context, steps, statuses"
+          - "glossary.md": "what Wopee.io terms mean, with synonyms: Commander, agent project and integration project, analysis (suite), crawl, analysis workspace and legacy view, user story (user flow), test = test case = scenario, intent and scripted test, the three meanings of step (billed agent action, saved test step, visual checkpoint), run, test plan, schedule, Run Queue Sequential / Parallel, Interactive run (headed), Take control, Assistant, agent skill, project context, variable, test account, report, trace, verdict Passed / Failed / Incomplete, Stopped, Queued, NOT RUN, verdict gate, amber ring, Report only / Enforce, step limit and 5-hour window, usage boost, locked project, baseline, visual assert, API key, project UUID, MCP server, connector"
         "First green test":
           - "first-green-test/test-behind-a-login.md": "give the agent a test account: TESTING_USERNAME and TESTING_PASSWORD under More › Settings › Environment Variables, re-run before a new analysis (free-plan steps), which account, several roles, Take control is not saved, ${TESTING_USERNAME} typed literally, Google/SSO/MFA/magic links (what is not supported), SMS or phone-code sign-up example (create the account by hand, test phone number with a fixed code, sign-up out of scope), saved session auth.json, API login, Windows sign-in (Kerberos)"
           - "first-green-test/read-your-first-results.md": "tell a real bug from a test problem or a run with no result: three kinds of red, confirm a bug by hand, fix the test or project context and re-run (not a new analysis), by design, Incomplete, Stopped and the amber ring (verdict gate disagreed, gate codes in plain words), why the first board is red (up to 4 tests picked to catch bugs run first), green tests that only checked the login page"
@@ -188,8 +191,10 @@ plugins:
           - "guides/run-tests.md": "start runs and test plans: which way saves steps (play button and Run test case with Save steps from this run, Scenarios Run (N) skips tests without steps, Run all from the analysis e-mail, test plan Run now and schedule save none, Assistant and MCP save them), create a plan, Add to test plan, Remove from test plan, schedule, Run history; a plan runs all its tests in the order they were added, grouped by analysis, no reordering; Run Queue Sequential / Parallel and Stop queue on failure (More › Settings › Skills) apply to plans; create-then-edit dependent tests (same analysis, create test first, Sequential with Stop queue on failure, no data passing between tests yet, or one test that creates and edits); Stop, Stop run, Stop scenario runs, Stop queue, Stop/Dequeue; one start per project every 10 seconds (Dispatch rate limit exceeded), steps; daily scheduled runs and where to read results each morning (Last Run, Run history, Assistant card), no e-mail when a scheduled plan fails"
           - "guides/debug-a-run.md": "read a test run: Test Runs, Report, Steps, Playwright report, Logs menu (Open GitHub Actions run, Download trace, Open Trace Viewer), Create GitHub issue, the legacy test-case dialog icons; why Detailed Steps in the report and the Steps list count differently, step marks ✅ ❌ ⚠️ ⏭️; the full log (Copy, Copy (truncated), Refresh, These logs are not available from GitHub.); the Playwright trace (trace.playwright.dev or npx playwright show-trace, kept 3 days, Trace is still uploading, Trace expired, No trace was stored); bug, test problem or no result and how to dig deeper; mark a tolerated message as not a failure in the project context By design section; get help with the Assistant's Explain failures, a coding agent given the copied log or trace, or help@wopee.io"
         "Wopee.io MCP server (AI coding agents)":
-          - "guides/wopee-mcp/index.md": "quick start, remote server at mcp.wopee.io (OAuth), configuration, environment variables, prompt library, all 18 tools and 3 prompts, visual checks, how runs work, limits, security, FAQ, comparison with Playwright MCP"
+          - "guides/wopee-mcp/index.md": "quick start, remote server at mcp.wopee.io (OAuth), configuration, environment variables, how runs work (prompt library and the 19 tools are on their own pages), limits, security, FAQ, comparison with Playwright MCP"
           - "guides/wopee-mcp/first-test.md": "first test from a coding agent with sample tool outputs: inventory (empty and non-empty), dispatch, polling, PASSED, FAILED and INCOMPLETE, Commander, free plan step limit"
+          - "guides/wopee-mcp/prompt-library.md": "copy-paste prompts with the tools each one calls: test inventory, run a test and report the verdict, explore an app and generate tests, tests from your own spec, add or change tests safely, file a failed run as a GitHub issue, add an assertion, visual screenshot checks, ten prompts for testers and test managers"
+          - "guides/wopee-mcp/tools-reference.md": "all 19 tools (21 with the two Commander Assistant chat tools) with read or write access and timing, which connection offers which (local 19, remote 16, read only 9), wopee_generate_artifact types and destructive modes, visual check statuses (ok, new, unresolved, approved, autoApproved, failed), the 3 MCP prompts"
           - "guides/wopee-mcp/troubleshooting.md": "every error message and its fix; server not visible until restart, GUI apps without shell environment, project servers disabled or untrusted, USAGE_LIMIT_EXCEEDED after the first analysis, localhost URLs and tunnels"
           - "guides/wopee-mcp/claude-code.md": "`claude mcp add`, `.mcp.json`, `${VAR}` expansion, `/mcp` (tested)"
           - "guides/wopee-mcp/github-copilot.md": "VS Code agent mode (`.vscode/mcp.json` with `servers` and `envFile`, Local session type, install link), Copilot CLI (`--additional-mcp-config` in `-p` mode), Copilot cloud agent (VS Code and Copilot CLI tested)"
@@ -206,13 +211,11 @@ plugins:
         "Concepts":
           - "concepts/analysis-process.md": "how an analysis explores a web app and generates tests, in the analysis workspace (default) and the legacy analysis view; switching views, live agent, generating, running and publishing scenarios"
           - "concepts/analysis-inputs.md": "requirements, designs and crawl data as analysis inputs; no Jira or Figma connector, paste or upload the content"
-          - "concepts/prompting-guidelines.md": "writing goals, scope and constraints for test generation"
           - "concepts/tools-and-assertions.md": "what the testing agent does in the browser"
           - "concepts/intent-and-scripted-tests.md": "intent-driven tests (description only, GOAL / PASSES WHEN / MUST NOT / DATA) vs scripted tests (saved steps): how each runs, when to use which, Save steps from this run, Generate steps, Delete all steps, Test Plans"
           - "concepts/self-healing.md": "locators with fallback, self-troubleshooting; agent skills in short (details in concepts/agent-skills.md)"
           - "concepts/agent-skills.md": "Agent Skills (wopee/skills/<name>/SKILL.md in the project repo, references/, front matter rules, preload budget 24,000 tokens, loadSkill and loadSkillResource, routing table in project context), modes Off / Read-only / Auto-update (one skill per run committed to the default branch by Wopee.io, no review), Run Queue Sequential / Parallel, Stop queue on failure (stops on Failed, Incomplete or error), what counts as started together, post-crawl scenarios always one by one, skill log lines"
           - "concepts/verdict-integrity.md": "evidence checks on an AI agent's pass (no proof, no pass): Passed, Failed and Incomplete verdicts, Report only and Enforce modes, test-environment problems"
-          - "concepts/pom-login-example.md": "a reusable login module"
         "Visual testing with your own tests":
           - "visual-testing.md": "projects, API keys, baselines, branches, statuses"
           - "playwright-visual-testing.md": "`@wopee-io/wopee.pw`"
@@ -227,18 +230,22 @@ plugins:
           - "graphql-api.md": "send screenshots from any framework"
           - "ci/index.md": "secrets, branches and suite names for any CI system"
         "Guides":
-          - "guides/upload-files.md": ""
-          - "guides/download-files.md": ""
-          - "guides/browser-local-storage.md": ""
+          - "guides/upload-files.md": "files in tests: test files live in the data folder of the project GitHub repository (subfolders allowed, paths outside data refused), Upload file step (Action, Locator, File name) or the file named in an intent test's Description, ${VARIABLE} file names; downloads: the agent learns the file name and size and can check that a download started, cannot read file contents, a PDF opened in a new tab becomes a download"
+          - "guides/write-test-instructions.md": "what to type into Test instructions (NEW PROJECT), Additional instructions (Overview › Generate scenarios, User flows) and a test's Description (+ New test): GOAL, PASSES WHEN, MUST NOT, DATA format, good and bad examples, no passwords in instructions (use ${TESTING_PASSWORD} variables), be specific, set boundaries, one focus per generation"
+          - "guides/browser-local-storage.md": "saved browser session (auth.json, Playwright storage state): capture with npx playwright codegen --save-storage, upload under More › Settings › Authentication (project) or Variables & Knowledge › Edit (analysis), most specific level wins, accepted shape is an object with cookies and origins arrays (flat localStorage objects rejected), cookies and local storage only, sessions expire, file is committed to the project repository, admins only"
           - "guides/project-context.md": "project-wide context read by the test generator and the testing agent: where to paste it (More › Settings › General), paste-ready core and optional template, filled e-shop example, do and don't rules"
           - "guides/agent-skills.md": "which skills mode and Run Queue to use per stage, combinations, writing skills by hand, what to keep out (secrets, test data, one-off fixes), reviewing and undoing Auto-update commits in git or on GitHub, measuring Off vs Read-only, troubleshooting, FAQ"
-          - "guides/http-tools.md": "API calls inside UI tests"
+          - "guides/http-tools.md": "HTTP request step (Url, Options JSON with method, headers, body) to call an API inside a test: only tests with an HTTP request step can send requests, allowed hosts are the app under test and the host of an authored step, credential response headers redacted, captureHeaders / set-cookie:name / captureBody keep a value as ${NAME} for later steps, up to 5 redirects, request is sent by the runner not the browser, error messages httpRequest refused and httpRequest is not available in this run"
+          - "guides/test-canvas-apps-and-games.md": "How the Wopee.io agent tests canvas and WebGL apps such as HTML5 games: keys and screen-position clicks, the check that the game reacted, games in iframes, and how to write the tests"
           - "guides/roll-out-enforce.md": "two-week plan from Report only to Enforce: read flagged passes, Enforce on one project, resolve each Incomplete, widen to more projects"
         "Troubleshooting":
           - "troubleshooting/commander.md": "every message Commander shows on a new project and a first analysis, quoted exactly, with cause and fix: URL check warnings (not reachable, private network, could not check), project limit and locked projects, Waiting for a live browser session, Agent needs your input, each Crawling failed cause (ran out of time, never started, Starting URL unreachable, Login failed, stopped before it could report), Crawling stopped, Step limit reached, content policy refusal"
+          - "troubleshooting/index.md": "find your symptom: routing tables from the exact message or symptom to the page with its fix, grouped by creating a project and first analysis, runs and test plans, project context and skills, traces, logs and reports, reaching your app (localhost, tunnels, deployment protection, CAPTCHA, basic auth), MCP and coding agents (AUTH_ERROR, Not Authorised!, USAGE_LIMIT_EXCEEDED), visual testing SDKs, limits (Step limit reached, Dispatch rate limit exceeded, Project limit reached)"
         "Optional":
           - "pilot-projects.md": ""
           - "security/enterprise-connectivity.md": "apps behind VPN or firewalls"
+          - "security/data-handling.md": "security review: what the testing agent accesses and records, where tests and results are kept (project GitHub repository, Commander), EU data residency by default, deletion within 30 days, no model training on your data, bring your own LLM account, test account variables and password masking, API keys, project admins, MCP Read only or Read and write, network paths, SOC 2 and ISO 27001 on the roadmap, security questionnaire"
+          - "reference/environments-and-limits.md": "one page of tables: browser choice with WOPEE_BROWSER (Chrome, Firefox, Safari), device emulation with WOPEE_DEVICE, headed (Interactive run) and headless runs, what your app must be (reachable URL), plan steps per 5 hours and open projects, one start per project every 10 seconds, agent waits up to 60 minutes for input, trace kept 3 days, skill preload budget, project context size, tunnel limits, out of scope"
   - redirects:
       redirect_maps:
         "integrations/cypress/01-getting-started.md": "cypress/01-getting-started.md"
@@ -256,7 +263,9 @@ plugins:
         "getting-started.md": "ai-agent.md"
         "bot.md": "ai-agent.md"
         "mcp.md": "guides/wopee-mcp/index.md"
-        "troubleshooting/index.md": "troubleshooting/commander.md"
+        "concepts/prompting-guidelines.md": "guides/write-test-instructions.md"
+        "concepts/pom-login-example.md": "guides/write-test-instructions.md"
+        "guides/download-files.md": "guides/upload-files.md"
         "guides/wopee-mcp/windsurf.md": "guides/wopee-mcp/devin-desktop-windsurf.md"
         "guides/wopee-mcp/vscode.md": "guides/wopee-mcp/github-copilot.md"
 

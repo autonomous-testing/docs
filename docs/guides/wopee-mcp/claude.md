@@ -83,9 +83,9 @@ Is checkout working on staging? Run the Wopee.io checkout tests and tell me what
 What failed last night in Wopee.io, and why? Show the failing step for each test.
 ```
 
-Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
+Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../expose-local-app.md#when-the-url-changes-update-the-project) in Commander.
 
-A run takes a few minutes. Claude starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If Claude stops before the verdict, ask "Check the Wopee.io run again". More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
+A run takes a few minutes. Claude starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If Claude stops before the verdict, ask "Check the Wopee.io run again". More prompts: [Prompts for testers and test managers](prompt-library.md#prompts-for-testers-and-test-managers).
 
 ## Disconnect
 
@@ -120,3 +120,10 @@ The sign-in creates no API key. Claude holds an access token for the project you
 ### Why use Wopee.io instead of letting Claude click through my app?
 
 Wopee.io keeps the tests, their run history, screenshots and verdicts in your project, where your team can open and share them, and the same tests run on a schedule or in CI.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

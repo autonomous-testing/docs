@@ -1,6 +1,8 @@
 ---
 title: Tools & Assertions
 description: How Wopee.io agents use click, type and select tools and validate outcomes with assertions. Passing runs can also be generated as Playwright code.
+type: Concept
+updated: 8 December 2026
 ---
 
 # Tools & Assertions (Wopee.io)
@@ -38,7 +40,7 @@ _(Tip: prefer semantic/accessible targets first; fall back to visual only when n
 - **Navigate to URL** – Open a specific URL or path.
 - **HTTP request** – Call an API directly from a test step (GET/POST/PUT/PATCH/DELETE and more). See the [HTTP Request Tool guide](../guides/http-tools.md).
 - **Add cookie** – Set a cookie (auth/session/bootstrap).
-- **Upload file** – Attach a file to a file input. Files are read from your project's `data/` directory (see [Upload files](../guides/upload-files.md)).
+- **Upload file** – Attach a file to a file input. Files are read from your project's `data/` directory (see [Files in tests](../guides/upload-files.md)).
 - **Wait** – Pause for a bounded time. Prefer a poll assert that waits for a condition instead of a fixed sleep.
 
 **Tool-locator relationship**
@@ -194,10 +196,10 @@ After a passing agent run, Wopee.io can generate Playwright code that mirrors th
 
 ## Related topics
 
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Quickstart](../ai-agent.md)
 - [Self-Healing](self-healing.md)
 - [Analysis Process](analysis-process.md)
-- [Prompting Guidelines](prompting-guidelines.md)
+- [Prompting Guidelines](../guides/write-test-instructions.md)
 - [Project Context](../guides/project-context.md)
 - [Intent-driven and Scripted Tests](intent-and-scripted-tests.md)
 - [HTTP Request Tool](../guides/http-tools.md)

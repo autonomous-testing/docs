@@ -1,5 +1,8 @@
 ---
+title: Visual testing with your own tests
 description: "Add Wopee.io visual checks to existing Playwright, Cypress, WebdriverIO or Robot Framework tests: projects, API keys, baselines, branches and the GraphQL API."
+type: How-to
+updated: 8 December 2026
 ---
 
 # Visual testing with your own tests
@@ -17,6 +20,13 @@ Keep your tests in your framework and add visual checks to them. At the points y
 | Anything else | GraphQL API | [Any other framework](graphql-api.md) |
 
 Every guide uses the same example: log in to [Sauce Demo](https://www.saucedemo.com){: target="\_blank"}, track the **Login page** and the **Products** page, approve both, then run again as `visual_user` to see a real visual difference.
+
+## Watch it done
+
+<div class="yt-facade"><a href="https://youtu.be/jLA-rA1AHd0" data-yt="jLA-rA1AHd0" data-title="It passed, but it looks broken: visual checks"><img src="https://i.ytimg.com/vi/jLA-rA1AHd0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: visual checks, 2:08</span></a></div>
+
+A test passes although the page looks broken. A visual check catches the difference. 2:08.
+{ .wo-video-caption }
 
 ## How it works
 

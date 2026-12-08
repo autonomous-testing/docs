@@ -2,7 +2,7 @@
 title: Add the Wopee.io MCP server to OpenAI Codex
 description: Set up the Wopee.io MCP server in OpenAI Codex (CLI, IDE extension, ChatGPT desktop app). Remote server with codex mcp login, the Wopee.io plugin, or the local server with an API key via env_vars. Verify.
 type: How-to
-updated: 27 October 2026
+updated: 8 December 2026
 ---
 
 # Add the Wopee.io MCP server to OpenAI Codex
@@ -89,7 +89,7 @@ The IDE extension and the desktop app need the variables in the environment they
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-Codex calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+Codex calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ## Watch it done
 
@@ -122,3 +122,10 @@ Run `codex mcp add <name> --url <url>` for a remote server or `codex mcp add <na
 ### Does the Wopee.io MCP server work in ChatGPT?
 
 In the ChatGPT desktop app, yes: it uses the Codex configuration. ChatGPT on the web cannot start local MCP servers; it connects to the [remote server](index.md#remote-server-oauth). Setup steps: [ChatGPT](chatgpt.md).
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

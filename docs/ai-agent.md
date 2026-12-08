@@ -1,14 +1,26 @@
 ---
+title: Quickstart
 description: "Set up Wopee.io step by step: create a project, let the AI agent explore your app and generate tests, read the verdicts and schedule your first test plan."
+type: Tutorial
+updated: 8 December 2026
 ---
 
-# Getting started
+# Quickstart
+
+- **In the browser:** continue on this page.
+- **From your coding agent:** go to [Set up Wopee.io with your coding agent](agent-setup/index.md).
 
 --8<-- "repo-setup-callout.md"
 
 Your first AI test, from a URL to a verdict, in a few minutes. Prefer to watch first? Here is the 6-minute quick start:
 
 <div class="yt-facade"><a href="https://youtu.be/o5ThjRddZfw" data-yt="o5ThjRddZfw" data-title="Wopee.io quick start: your first AI test in 6 minutes"><img src="https://i.ytimg.com/vi/o5ThjRddZfw/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high"><span class="yt-facade__play">Play: Wopee.io quick start, 6 minutes</span></a></div>
+
+## Before you start
+
+- **An account.** You sign in with GitHub, GitLab or Google in step 1.
+- **An app URL that opens from the internet.** App on `localhost`? See [Test an app that runs on localhost](guides/test-localhost.md). No app at hand? Pick a demo in step 2.
+- **A test account, if your app needs a login.** See [Test an app behind a login](first-green-test/test-behind-a-login.md).
 
 ## 1. Sign in to [Wopee.io Commander](https://cmd.wopee.io/login)
 
@@ -70,7 +82,9 @@ To write your own test, click **+ New test**, give it a name and describe it in 
 
 ## 7. Test Plans and schedules
 
-Group tests into a **Test Plan** (for example _Smoke Test_), run it by hand with **Run**, or put it on a schedule: every hour, day, week, month, or a custom cron expression. The order a plan runs its tests in, and how to run tests that depend on each other: [Run tests and test plans](guides/run-tests.md).
+Group tests into a **Test Plan** (for example _Smoke Test_), run it by hand with **Run**, or put it on a schedule: every hour, day, week, month, or a custom cron expression.
+
+How to create, fill and schedule a plan: [Test plans](guides/run-tests.md#test-plans). The order a plan runs its tests in, and tests that depend on each other: [Order and queue](guides/run-tests.md#order-and-queue).
 
 ![Test plan with its run history](img/getting-started/2026-test-plan.webp){ width="1440" height="810" loading="lazy" }
 
@@ -89,6 +103,11 @@ You can **👍 Approve** or **👎 Reject** the current state of the tested appl
 
 Each Analysis has its own branch in the project's GitHub repository: the user flows are a Markdown file, and the scenarios, with every step and Playwright locator, are a JSON file. Every change is a commit. Open the repository from **More** › **Repo**, or the whole project in VS Code or Cursor.
 
+<div class="yt-facade"><a href="https://youtu.be/7yLnLJBpBB4" data-yt="7yLnLJBpBB4" data-title="Your tests, your repo: GitHub, VS Code and CI"><img src="https://i.ytimg.com/vi/7yLnLJBpBB4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: your tests in your repository, 1:35</span></a></div>
+
+Your tests in your own repository: on GitHub, in VS Code and in CI. 1:35.
+{ .wo-video-caption }
+
 !!! note "Free plan and step limits"
 
     The free plan gives the agent 50 steps every 5 hours and 2 projects, and it never expires. Every paid plan starts with the first month on us: see **Upgrade** in the app. Details: [Plans and limits](get-started/plans-and-limits.md).
@@ -102,4 +121,4 @@ Each Analysis has its own branch in the project's GitHub repository: the user fl
 - [🩹 Self-Healing](concepts/self-healing.md): how tests keep working when your UI changes
 - Run and generate tests from your coding agent (Claude Code, GitHub Copilot, Cursor, OpenCode and others): [🚀 Wopee.io MCP server](guides/wopee-mcp/index.md)
 - Integrate your existing tests: [Playwright](playwright-visual-testing.md), [Cypress](cypress/01-getting-started.md), [Robot Framework](robot-framework/01-getting-started.md), [WebdriverIO](webdriverio-visual-testing.md)
-- Short videos: [Wopee.io in 2 minutes](https://youtu.be/X4vKIrlauik), [Visual checks](https://youtu.be/jLA-rA1AHd0), [Your tests, your repo](https://youtu.be/7yLnLJBpBB4)
+- Short videos: [Wopee.io in 2 minutes](https://youtu.be/X4vKIrlauik), [Visual checks](https://youtu.be/jLA-rA1AHd0)

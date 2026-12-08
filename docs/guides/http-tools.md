@@ -1,413 +1,115 @@
 ---
-description: Combine UI and API testing in one flow with the Wopee.io HTTP Request Tool. Trigger API calls directly within your web tests.
+title: HTTP Request Tool
+description: "Call an API from inside a Wopee.io test with an HTTP request step: the Url and Options JSON fields, which hosts a request may reach, keeping a token from the response with captureHeaders and captureBody, limits and troubleshooting."
+type: How-to
+updated: 8 December 2026
 ---
 
 # HTTP Request Tool
 
-Blend UI and API testing in one seamless flow with the HTTP Request Tool. Trigger API calls directly within your web tests without context switching or additional setup.
+An **HTTP request** step calls an API from inside a test. Use it to prepare test data before the UI part of a test, to sign in through your login API, or to read back what the UI saved.
 
-## Overview
+## Before you start
 
-The HTTP Request Tool allows you to perform API calls as part of your web testing workflow. This enables you to:
+- You have a test in [Commander](https://cmd.wopee.io/login) that you can edit.
+- You know the address of the API, the method and the body it expects.
+- Secrets the request needs, such as an API key, are set as variables under **More** › **Settings** › **Environment Variables**.
 
-- **Test API endpoints** within the same test flow as UI interactions
-- **Validate data** fetched from APIs before or after UI actions
-- **Set up test data** via API calls before UI testing begins
-- **Verify backend state** after UI operations complete
+## How it works { #how-it-works }
 
-## What this page covers
+_Also called: API call, API testing, REST request, fetch, backend check._
 
-How to use HTTP requests in your tests, supported HTTP methods, request/response handling, and best practices for combining API and UI testing.
+An HTTP request is a step of a test, next to clicks and checks. It has two fields:
 
----
+| Field | What goes in |
+| --- | --- |
+| **Url** | The full address, starting with `http://` or `https://` |
+| **Options JSON** | The request options as JSON: `method`, `headers`, `body`. They follow the standard [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit){: target="\_blank"} options of `fetch` |
 
-## Supported HTTP methods
+When the step runs, the test runner sends the request and the agent gets the response: the status, the headers and the body. The agent uses them for the checks the test asks for.
 
-The HTTP Request Tool supports all standard HTTP methods:
+Three rules decide what a request may do:
 
-- **GET** – Retrieve data from an endpoint
-- **POST** – Send data to create new resources
-- **PUT** – Update existing resources
-- **PATCH** – Partial updates to resources
-- **DELETE** – Remove resources
-- **HEAD** – Get headers without response body
-- **OPTIONS** – Get allowed methods for a resource
+- **Only a test with an HTTP request step can send requests.** In a test without such a step, the agent is refused and told to use the app's UI. Writing "call the API" in a description is not enough.
+- **Only two kinds of hosts can be reached.** The app under test, including its subdomains, and the exact host of an HTTP request step in the same test. So your API can live on another domain, as long as a step names its address. A request to any other host is refused.
+- **Credentials in the response stay hidden.** The values of headers such as `Set-Cookie`, `Authorization` and `X-Auth-Token` come back to the agent as `[redacted]`. To use such a value later, [capture it](#captures).
 
----
+`${NAME}` variables are filled in inside **Url** and **Options JSON**, so a request can send `${TESTING_USERNAME}` or an API key without the value being written in the test.
 
-## Making HTTP requests
+## Add an HTTP request step { #add-a-step }
 
-### Basic syntax
+1. Open the test and click **Edit**.
+2. Click **Add test step** and choose **HTTP request** under **Action**.
+3. Enter the address in **Url**.
+4. Replace the example in **Options JSON** with your options. `body` is a string, so JSON inside it is escaped.
+5. Click **Save** and run the test.
 
-Use the HTTP Request Tool with natural language instructions:
+**Result:** the run sends the request at that point of the test.
 
-```prompt
-Make GET request to https://petstore.swagger.io/v2/pet/123
-```
+## Keep a value from the response { #captures }
 
-```prompt
-Send POST request to https://petstore.swagger.io/v2/pet with body {"name": "Fluffy", "status": "available"}
-```
+_Also called: token, bearer token, session cookie, pass a value to the next step, chain requests._
 
-### JSON Configuration
+Two extra options in **Options JSON** keep a value from the response under a name:
 
-The HTTP Request Tool uses a JSON object to configure requests, following the [RequestInit interface](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) standard. You can specify:
+| Option | Keeps | Example |
+| --- | --- | --- |
+| `captureHeaders` | A response header | `{"x-auth-token": "AUTH_TOKEN"}` |
+| `captureHeaders` with `set-cookie:<cookie>` | The value of one cookie | `{"set-cookie:session": "SESSION"}` |
+| `captureBody` | A field of a JSON body, by its dotted path | `{"data.token": "ACCESS_TOKEN"}` |
+
+Later steps of the same run use the value as `${AUTH_TOKEN}`: in a header of the next request, in an **Add cookie** step, in a field or in an address. The agent learns only the name and the length of the value, never the value.
+
+A capture name is written in capitals, digits and underscores, starts with a letter and is 2 to 41 characters long. It must differ from the names of your variables.
+
+## Example: sign in through the API { #example }
+
+The first step signs in and keeps the token. **Url**: `https://api.example.com/login`. **Options JSON**:
 
 ```json
 {
   "method": "POST",
-  "headers": {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_TOKEN_HERE"
-  },
-  "body": "{\"name\": \"John Doe\"}"
+  "headers": { "Content-Type": "application/json" },
+  "body": "{\"email\": \"${TESTING_USERNAME}\", \"password\": \"${TESTING_PASSWORD}\"}",
+  "captureBody": { "data.token": "AUTH_TOKEN" }
 }
 ```
 
-### Request configuration options
-
-The tool supports all standard RequestInit properties:
-
-- **Headers**: Content-Type, Authorization, and custom headers
-- **Request body**: JSON, form data, and other content types
-- **Query parameters**: URL parameters and query strings
-- **Authentication**: Bearer tokens, API keys, and basic auth
-- **Cache control**: Cache behavior and policies
-- **Credentials**: Cookie and authentication handling
-- **Redirect handling**: Follow, error, or manual redirect behavior
-
----
-
-## Common use cases
-
-### Data validation
-
-Verify API responses before or after UI interactions:
-
-```prompt
-Test pet information flow:
-- Make GET request to https://petstore.swagger.io/v2/pet/123
-- Verify response status is 200
-- Navigate to pet details page
-- Verify displayed data matches API response
-```
-
-### Test data setup
-
-Create test data via API before UI testing:
-
-```prompt
-Set up test scenario:
-- Send POST request to https://petstore.swagger.io/v2/pet
-- Verify pet created successfully
-- Navigate to application
-- Test pet search with created pet data
-```
-
-### Backend verification
-
-Confirm backend state after UI operations:
-
-```prompt
-Test pet order placement:
-- Navigate to pet store checkout page
-- Fill order form and submit
-- Make GET request to https://petstore.swagger.io/v2/store/order/latest
-- Verify order status is "placed"
-```
-
----
-
-## Request and response handling
-
-### JSON Configuration Examples
-
-The HTTP Request Tool supports comprehensive JSON configuration following the RequestInit standard:
-
-#### Basic POST request
-```json
-{
-  "method": "POST",
-  "headers": {
-    "Content-Type": "application/json"
-  },
-  "body": "{\"name\": \"Fluffy\", \"status\": \"available\"}"
-}
-```
-
-#### Request with authentication
-```json
-{
-  "method": "GET",
-  "headers": {
-    "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-  }
-}
-```
-
-#### Request with custom headers and cache control
-```json
-{
-  "method": "GET",
-  "headers": {
-    "X-Custom-Header": "custom-value",
-    "Accept": "application/json"
-  },
-  "cache": "no-cache",
-  "credentials": "include"
-}
-```
-
-### Request body formats
-
-The HTTP Request Tool supports multiple content types:
-
-**JSON payloads:**
-```prompt
-Send POST request to https://petstore.swagger.io/v2/store/order with JSON body:
-{
-  "petId": 123,
-  "quantity": 2,
-  "shipDate": "2024-01-15T10:30:00Z",
-  "status": "placed"
-}
-```
-
-**Form data:**
-```prompt
-Send POST request to https://petstore.swagger.io/v2/user with form data:
-username=testuser
-firstName=John
-lastName=Doe
-email=john@example.com
-```
-
-### RequestInit Properties
-
-The tool supports all standard RequestInit properties:
-
-- **method**: HTTP method (GET, POST, PUT, DELETE, etc.)
-- **headers**: Request headers object
-- **body**: Request body (string, FormData, Blob, etc.)
-- **cache**: Cache behavior (`default`, `no-store`, `reload`, `no-cache`, `force-cache`)
-- **credentials**: Credential handling (`omit`, `same-origin`, `include`)
-- **mode**: Request mode (`cors`, `no-cors`, `same-origin`, `navigate`)
-- **redirect**: Redirect handling (`follow`, `error`, `manual`)
-- **referrer**: Referrer URL
-- **referrerPolicy**: Referrer policy
-- **integrity**: Subresource integrity hash
-- **keepalive**: Keep request alive after page unload
-- **signal**: AbortSignal for request cancellation
-
-### Response validation
-
-Validate API responses using assertions:
-
-```prompt
-Make GET request to https://petstore.swagger.io/v2/pet/123
-- Verify response status is 200
-- Verify response contains field "name"
-- Verify response field "status" matches "available" or "sold"
-```
-
-### Error handling
-
-Test error scenarios and edge cases:
-
-```prompt
-Test API error handling:
-- Make GET request to https://petstore.swagger.io/v2/pet/999999
-- Verify response status is 404
-- Verify response contains error message
-```
-
----
-
-## Authentication
-
-### API keys
+A later step reads the orders of that user. **Url**: `https://api.example.com/orders`. **Options JSON**:
 
 ```json
 {
   "method": "GET",
-  "headers": {
-    "api_key": "special-key"
-  }
+  "headers": { "Authorization": "Bearer ${AUTH_TOKEN}" }
 }
 ```
 
-### Bearer tokens
+`api.example.com` is not the app's own domain, but both steps name it, so the requests are allowed.
 
-```json
-{
-  "method": "GET",
-  "headers": {
-    "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-  }
-}
-```
+## Limits { #limits }
 
-### Custom headers
-
-```json
-{
-  "method": "GET",
-  "headers": {
-    "Authorization": "Bearer your-token-here",
-    "X-Custom-Header": "custom-value",
-    "Accept": "application/json"
-  }
-}
-```
-
-### Credential handling
-
-```json
-{
-  "method": "GET",
-  "credentials": "include",
-  "headers": {
-    "Content-Type": "application/json"
-  }
-}
-```
-
----
-
-## Best practices
-
-!!! tip "HTTP Request Tool best practices"
-
-    - **Test realistic scenarios**: Use API calls that mirror real user workflows
-    - **Validate responses**: Always verify API response status and content
-    - **Handle authentication**: Include proper authentication for protected endpoints
-    - **Test error cases**: Verify API behavior for invalid requests and edge cases
-    - **Combine with UI testing**: Use API calls to set up data or verify backend state
-    - **Use meaningful assertions**: Verify specific response fields and values
-    - **Test different HTTP methods**: Cover GET, POST, PUT, DELETE operations as needed
-
-### Advanced RequestInit Options
-
-#### Cache control
-```json
-{
-  "method": "GET",
-  "cache": "no-cache",
-  "headers": {
-    "Cache-Control": "no-cache"
-  }
-}
-```
-
-#### Request timeout and abort
-```json
-{
-  "method": "POST",
-  "body": "{\"data\": \"example\"}",
-  "headers": {
-    "Content-Type": "application/json"
-  },
-  "keepalive": true
-}
-```
-
-#### Cross-origin requests
-```json
-{
-  "method": "GET",
-  "mode": "cors",
-  "credentials": "include",
-  "headers": {
-    "Accept": "application/json"
-  }
-}
-```
-
-### When to use HTTP requests
-
-**Good use cases:**
-- Setting up test data before UI testing
-- Verifying backend state after UI operations
-- Testing API endpoints as part of end-to-end flows
-- Validating data consistency between UI and API
-
-**Avoid when:**
-- Pure UI testing is sufficient
-- API testing can be done separately
-- You need complex API testing scenarios (use dedicated API testing tools)
-
----
-
-## Example workflows
-
-### E-commerce order flow
-
-```prompt
-Test complete pet order workflow:
-1. Make POST request to https://petstore.swagger.io/v2/user
-2. Navigate to pet store page
-3. Add pet to cart
-4. Make GET request to verify cart contents
-5. Proceed to checkout
-6. Complete purchase
-7. Make GET request to verify order status
-```
-
-### User authentication flow
-
-```prompt
-Test user login with API verification:
-1. Send POST request to https://petstore.swagger.io/v2/user/login with credentials
-2. Verify response contains valid session
-3. Navigate to user profile page
-4. Verify user is logged in
-5. Make GET request to verify user session
-```
-
-### Data synchronization test
-
-```prompt
-Test UI-API data sync:
-1. Navigate to pet store settings page
-2. Update pet information
-3. Make GET request to verify changes saved
-4. Navigate to pet details page
-5. Verify displayed data matches API response
-```
-
----
+- **The request does not come from the browser.** The test runner sends it, so it carries no cookies of the browser session, and a cookie in the response does not sign the browser in. Capture the cookie and set it with an **Add cookie** step.
+- **Redirects.** Up to 5 redirects are followed. Each one must lead to an allowed host. A redirect to another host is not followed, and the agent gets the redirect response with the reason.
+- **Captured values last for one run.** A test cannot hand them to another test.
+- **Body captures need JSON.** `captureBody` reads only a JSON response, and only a text or a number at the given path.
+- **Reachability.** The runner must be able to reach the API. An API on `localhost` or inside your network is not reachable from the cloud. See [Can the agent reach your app on localhost?](test-localhost.md).
 
 ## Troubleshooting
 
-### Common issues
-
-**Request fails:**
-- Verify URL is correct and accessible
-- Check authentication credentials
-- Ensure proper headers are set
-- Verify network connectivity
-
-**Response validation fails:**
-- Check response format and structure
-- Verify field names and data types
-- Ensure response contains expected data
-- Review API documentation for correct response format
-
-**Authentication errors:**
-- Verify API key or token is valid
-- Check token expiration
-- Ensure proper authentication header format
-- Verify user has required permissions
-
-!!! note "Need help?"
-
-    If you encounter issues with HTTP requests, contact our support team at [📨 help@wopee.io](mailto:help@wopee.io) or visit our [community discussions](https://github.com/orgs/Wopee-io/discussions).
-
----
+| Message in the run | Cause and fix |
+| --- | --- |
+| _"httpRequest is not available in this run"_ | The test has no HTTP request step. Add one, see [Add an HTTP request step](#add-a-step). |
+| _"httpRequest refused: ... is not the site under test"_ | The host is neither the app under test nor the host of an HTTP request step in this test. Add a step that names this address. |
+| _"is not an absolute URL"_ | **Url** has no `https://`, or a variable in it was not filled in. Check that the variable exists. |
+| _"Invalid options JSON string for HTTP request action"_ | **Options JSON** is not valid JSON. Check quotes and commas, and escape the JSON inside `body`. |
+| _"NOT captured: the response has no ..."_ | The header, cookie or body path is not in the response. Check the name and, for `captureBody`, that the response is JSON. |
+| _"is a configured variable"_ | The capture name is already the name of a variable. Choose another name. |
+| The API rejects a request that sends `${API_KEY}` | The variable does not exist, so the text `${API_KEY}` was sent as written. Add it under **More** › **Settings** › **Environment Variables**. |
 
 ## Related topics
 
 - [Tools & Assertions](../concepts/tools-and-assertions.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
-- [Project Context](project-context.md)
-- [Analysis Process](../concepts/analysis-process.md)
+- [Log in through your API](../first-green-test/test-behind-a-login.md#api-login)
+- [Variables](../concepts/intent-and-scripted-tests.md#variables)
+- [Browser local storage](browser-local-storage.md)
+- [Read a run and debug a failure](debug-a-run.md)

@@ -2,7 +2,7 @@
 title: Add Wopee.io MCP to JetBrains AI and Junie
 description: Set up the Wopee.io MCP server in JetBrains IDEs (IntelliJ IDEA, WebStorm, PyCharm) for AI Assistant and Junie. Settings path, .junie/mcp/mcp.json, API key.
 type: How-to
-updated: 27 October 2026
+updated: 8 December 2026
 ---
 
 # Add the Wopee.io MCP server to JetBrains AI Assistant and Junie
@@ -67,7 +67,7 @@ The configuration contains the key. Keep it in the IDE settings or in the user f
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
 
 ## Troubleshooting
 
@@ -87,3 +87,10 @@ In AI Assistant: **Settings** › **Tools** › **AI Assistant** › **Model Con
 ### Where is the Junie MCP config file?
 
 `.junie/mcp/mcp.json` in the project and `~/.junie/mcp/mcp.json` in your home folder.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

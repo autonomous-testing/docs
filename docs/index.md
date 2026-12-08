@@ -43,11 +43,25 @@ Pick a path. Every card leads to the page that finishes the job.
     CI
     { .wo-meta }
 
-- :material-lightbulb-on:{ .lg } **[Understand how it works](concepts/tools-and-assertions.md)**
+- :material-lightbulb-on:{ .lg } **[Understand how it works](concepts/analysis-process.md)**
 
-    Tools and assertions, self-healing, analysis inputs.
+    The analysis process, tools and assertions, self-healing.
 
     Concepts
+    { .wo-meta }
+
+- :material-play-circle:{ .lg } **[Run my tests day to day](guides/run-tests.md)**
+
+    Start runs, test plans, the order and the queue, daily schedules.
+
+    Day to day
+    { .wo-meta }
+
+- :material-lifebuoy:{ .lg } **[Fix a problem](troubleshooting/index.md)**
+
+    Find the cause of an error or a failed run, and its fix.
+
+    Troubleshooting
     { .wo-meta }
 
 - :material-book-open-page-variant:{ .lg } **[Look something up](graphql-api.md)**
@@ -104,6 +118,9 @@ Visual checks inside the tests you already have.
 [Any stack: GraphQL API](graphql-api.md)
 
 </div>
+
+What's new: see the [changelog](https://wopee.io/changelog/){: target="\_blank"}.
+{ .wo-small }
 
 Limited support also exists for mobile apps, PDFs, desktop apps and images your application generates. [Contact us](mailto:help@wopee.io) for details.
 { .wo-small }

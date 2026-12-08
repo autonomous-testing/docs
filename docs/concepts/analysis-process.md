@@ -1,6 +1,8 @@
 ---
+title: "Analysis Process"
 description: "How a Wopee.io analysis explores your web app and turns it into tests: start an analysis, steer the live agent, edit user flows and publish scenarios."
 updated: 8 December 2026
+type: Concept
 ---
 
 # Analysis Process

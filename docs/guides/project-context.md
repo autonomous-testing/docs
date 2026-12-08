@@ -329,12 +329,12 @@ You can ask the **Assistant** to change the project context. It proposes the cha
 ## Related topics
 
 - [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)
-- [Prompting Guidelines](../concepts/prompting-guidelines.md)
+- [Prompting Guidelines](write-test-instructions.md)
 - [Verdict Integrity](../concepts/verdict-integrity.md)
 - [Self-Healing](../concepts/self-healing.md)
 - [Agent Skills and Run Queue](../concepts/agent-skills.md)
 - [Tools & Assertions](../concepts/tools-and-assertions.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Quickstart](../ai-agent.md)
 
 !!! note "Need help?"
 

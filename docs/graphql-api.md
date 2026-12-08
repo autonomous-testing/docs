@@ -1,6 +1,8 @@
 ---
 title: "Any other framework: the GraphQL API"
 description: "Send screenshots to Wopee.io from Selenium, TestCafe, Appium, Puppeteer or any harness with the GraphQL API: endpoint, API key headers, mutations, examples."
+type: Reference
+updated: 8 December 2026
 ---
 
 # Any other framework: the GraphQL API

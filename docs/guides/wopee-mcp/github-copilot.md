@@ -47,7 +47,7 @@ The top-level key in `.vscode/mcp.json` is `servers`, not `mcpServers`. The file
 
 1. Open `.vscode/mcp.json`. Above the `wopee` entry, click **Start**. The CodeLens changes to **Running | 19 tools | 3 prompts**.
 
-    ![.vscode/mcp.json in VS Code with the Running, 15 tools, 3 prompts CodeLens above the wopee entry](../../img/guides/wopee-mcp/vscode-mcp-json-running.webp){ width="895" height="385" }
+    ![.vscode/mcp.json in VS Code with the Running CodeLens and its tool and prompt counts above the wopee entry](../../img/guides/wopee-mcp/vscode-mcp-json-running.webp){ width="895" height="385" }
 
 2. Open Copilot Chat in **Agent** mode. If the server shows **Error** and does not start before your first message, switch the chat session type to **Local** in the picker under the chat input, then click **Start** again.
 
@@ -197,7 +197,14 @@ In Copilot Chat (agent mode) or Copilot CLI:
 How many tests do I have in Wopee.io, and which ones have never run?
 ```
 
-Copilot calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](index.md#prompt-library).
+Copilot calls `wopee_fetch_test_inventory` and lists the analyses and test cases in your project with their latest status. More prompts: [Prompt library](prompt-library.md).
+
+## Watch it done
+
+<div class="yt-facade"><a href="https://youtu.be/MfiBBTm3Hj4" data-yt="MfiBBTm3Hj4" data-title="GitHub Copilot MCP for Testing (VS Code Agent Mode)"><img src="https://i.ytimg.com/vi/MfiBBTm3Hj4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="yt-facade__play">Play: GitHub Copilot with the Wopee.io MCP server, 5:03</span></a></div>
+
+GitHub Copilot in VS Code agent mode gets the Wopee.io MCP server as its testing agent, from the setup to a test run. 5:03.
+{ .wo-video-caption }
 
 ## Troubleshooting
 
@@ -227,3 +234,10 @@ In VS Code: `.vscode/mcp.json` in the workspace or `mcp.json` in your user profi
 ### Can GitHub Copilot run end-to-end tests with MCP?
 
 Yes. With the Wopee.io MCP server, Copilot starts Wopee.io's testing agent on your test cases, waits for the verdicts and reads the agent's report. The browsers run in the cloud.
+
+## Next
+
+- [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
+- [Tools reference](tools-reference.md): every tool and what it does
+- [Troubleshooting](troubleshooting.md): every error message and its fix
+- [Your first test from your coding agent](first-test.md): from the first question to a verdict

@@ -73,12 +73,12 @@ _Also called: Incomplete, Stopped, the run never started, app not reachable, log
 
 The run did not reach a verdict about your app. It says nothing about whether your app works, so there is nothing to confirm or report. Common causes and where to fix them:
 
-- **The app did not load for the agent.** The message reads _"Starting URL unreachable."_ The tests run in the cloud, so the app must be reachable from the internet. See [Can the agent reach your app?](https://docs.wopee.io/guides/test-localhost/).
+- **The app did not load for the agent.** The message reads _"Starting URL unreachable."_ The tests run in the cloud, so the app must be reachable from the internet. See [Can the agent reach your app?](../guides/test-localhost.md).
 - **The sign-in was rejected or never happened.** The message reads _"Login failed."_, or every test stops at the sign-in page. See [Test an app behind a login](test-behind-a-login.md).
 - **The run stopped.** It was cancelled, it ran out of time or the test browser was lost. The report lists browser and runner problems in a separate **Test environment (not the application)** section. Re-run the test.
 - **The run could not prove its result.** The verdict is **Incomplete**. See [Incomplete and the amber ring](#incomplete-and-amber).
 
-For the exact messages Commander shows and what each one means, see [Commander troubleshooting](https://docs.wopee.io/troubleshooting/commander/).
+For the exact messages Commander shows and what each one means, see [Commander troubleshooting](../troubleshooting/commander.md).
 
 ## Incomplete and the amber ring { #incomplete-and-amber }
 

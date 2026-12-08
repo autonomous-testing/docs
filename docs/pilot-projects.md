@@ -1,6 +1,8 @@
 ---
 title: Pilot Projects
 description: "Wopee.io pilot project: 8 weeks, up to 10 critical flows, fixed price. What we deliver, what we need from your team, how we measure, and what happens after."
+type: Reference
+updated: 8 December 2026
 ---
 
 # Pilot Projects (Wopee.io)
@@ -134,7 +136,7 @@ If it fits, we send you the pilot charter pre-filled from that conversation.
 
 ## Related topics
 
-- [Getting Started with Wopee.io Agent testing](ai-agent.md)
+- [Quickstart](ai-agent.md)
 - [Tools & Assertions](concepts/tools-and-assertions.md)
 - [Self-Healing](concepts/self-healing.md)
 - [Project Context](guides/project-context.md)

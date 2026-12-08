@@ -1,5 +1,8 @@
 ---
+title: "Enterprise Connectivity"
 description: Connect Wopee.io to apps behind VPN or firewalls. Options include IP allowlisting, VPN tunnels, and on-premise agent deployment.
+type: Reference
+updated: 8 December 2026
 ---
 
 # Enterprise Connectivity
@@ -60,6 +63,6 @@ Run Wopee.io agents within your internal network.
 
 ## Related Pages
 
-- [Getting Started Guide](../ai-agent.md) - Initial setup
+- [Quickstart](../ai-agent.md) - Initial setup
 - [Pilot Projects](../pilot-projects.md) - More about pilot projects
 - [Start now!](https://wopee.io/book-demo/) - Get started with your pilot project

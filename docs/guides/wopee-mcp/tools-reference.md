@@ -1,0 +1,78 @@
+---
+title: Wopee.io MCP server tools reference
+description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, whether it reads or writes, how long it takes, which connection offers it, the visual check statuses and the three built-in MCP prompts."
+type: Reference
+updated: 8 December 2026
+---
+
+# Tools reference
+
+The tools the [Wopee.io MCP server](index.md) gives your agent, the statuses a visual check returns, and the three built-in MCP prompts. For prompts that use these tools, see the [Prompt library](prompt-library.md).
+
+A coding agent with a project key (the local server) gets 19 tools: every tool below except the two chat tools. The [remote server](index.md#remote-server-oauth) with **Read and write** gets 16: not the three visual tools either, because they read screenshots from your disk. A **Read only** connection gets the 9 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
+
+| Tool | What it does | Access | Timing |
+| --- | --- | --- | --- |
+| `wopee_fetch_test_inventory` | Counts tests per analysis with the latest status of each, including never-run ones (`NOT_RUN`) | read | seconds |
+| `wopee_fetch_analysis_suites` | Lists analysis suites with their UUIDs, identifiers (`A001`) and status | read | seconds |
+| `wopee_create_blank_suite` | Creates an empty analysis suite for tests you write or generate yourself | write | seconds |
+| `wopee_dispatch_analysis` | Creates a suite and starts the crawl that explores the app and generates tests. Optional instructions, variables, rerun of an existing analysis | write | **async**, minutes |
+| `wopee_dispatch_agent` | Starts the testing agent on chosen test cases of an analysis. Returns run handles, not results | write | **async**, minutes |
+| `wopee_wait_for_execution` | Waits for runs started by `wopee_dispatch_agent` and returns their verdicts. Returns "still running" after its timeout (50 s by default, 200 s at most), and the agent calls it again | read | up to 200 s per call |
+| `wopee_fetch_recent_executions` | The 20 newest runs in the project with verdict or status and a short report | read | seconds |
+| `wopee_fetch_executed_test_cases` | Full results of the runs of one analysis, with the agent's report | read | seconds |
+| `wopee_fetch_artifact` | Reads `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES`, `PLAYWRIGHT_CODE` or `PROJECT_CONTEXT` | read | seconds |
+| `wopee_update_artifact` | Replaces one of those artifacts with content from the agent (whole file, not a patch) | write | seconds |
+| `wopee_generate_artifact` | Generates app context, user stories, test cases or steps with Wopee.io's AI | write | up to 5 min; `async: true` for large `TEST_CASES` |
+| `wopee_fetch_variables` | Reads run-time variables at project or analysis level | read | seconds |
+| `wopee_update_variables` | Adds or overwrites run-time variables (merge, no delete) | write | seconds |
+| `wopee_create_github_issue` | Files a GitHub issue in the project's connected repository, with run evidence when given a run UUID | write | seconds |
+| `wopee_send_chat_message` | Posts to the project chat. Only inside Commander's Assistant; not offered with a project key or the remote server | write | seconds |
+| `wopee_read_chat_history` | Reads the project chat. Only inside Commander's Assistant; not offered with a project key or the remote server | read | seconds |
+| `wopee_setup_check` | Checks the connection: the project, its app URL, the plan and steps left, and a Commander link. With a key, names the problem when the key belongs to another project or is rejected | read | seconds |
+| `wopee_search_docs` | Searches docs.wopee.io and returns the matching sections with their page URL | read | seconds |
+| `wopee_start_visual_run` | Opens a new visual run on a branch (default `master`) and returns its `runId`, or joins an existing run by `runId`. Local server only | write | seconds |
+| `wopee_check_visual` | Uploads a PNG from your workspace and compares it with its baseline. Returns the status, the diff percentage, the checkpoint ID and a Commander link. Local server only | write | seconds, up to 3 min |
+| `wopee_finish_visual_run` | Closes the run and returns its steps and scenarios counted by status, with a Commander link to the run. Local server only | write | seconds |
+
+`wopee_generate_artifact` types: `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES_WITH_TEST_CASES`, `TEST_CASES`, `TEST_CASE_STEPS`, `REUSABLE_TEST_CASES`, `REUSABLE_TEST_CASE_STEPS`. Generate in order: app context, then user stories, then test cases, then steps.
+
+!!! warning "Generations that replace your tests"
+
+    `USER_STORIES_WITH_TEST_CASES` rebuilds every user story and test case of the suite, `TEST_CASE_STEPS` regenerates steps, and `TEST_CASES` with `mode: CREATE` replaces test cases and their run history. Use them on an existing suite only when you mean it. `TEST_CASES` defaults to `UPDATE` from version 1.32.0; older versions defaulted to `CREATE`.
+
+## Visual check statuses
+
+`wopee_check_visual` returns one of these statuses, with its meaning, so the agent reports it correctly:
+
+| Status | Meaning |
+| --- | --- |
+| `ok` | Matches the baseline: a pass |
+| `new` | No baseline yet, so nothing was compared: neither a pass nor a fail. Approve it in Commander to make it the baseline; until then, every check of this step stays `new` |
+| `unresolved` | Differs from the baseline and waits for someone to approve or reject it in Commander: neither a pass nor a fail yet |
+| `approved`, `autoApproved` | Approved in Commander, by a person or automatically for a difference approved before: a pass |
+| `failed` | Rejected in Commander: a fail |
+
+- **One run per start.** Each `wopee_start_visual_run` opens a new run: the date, time and 4 random characters are added to its name. To add screenshots to a run an SDK opened in CI, pass its suite UUID as `runId`.
+- **Baselines per environment.** A baseline belongs to a `trackName` (default `<scenario>-<step>`) and to the `os`, `browser`, `device` and `viewport` labels. Screenshots taken on your machine rarely match baselines taken on CI runners, so keep local baselines on their own branch, or pass `baselineBranch` on purpose. See [Baselines and branches](../../visual-testing.md#baselines-and-branches).
+- **Only workspace files.** The server reads a PNG only inside the folders your client opened (or its working directory), up to 25 MB.
+- **Repeats replay.** The same check with the same inputs within 10 minutes returns the first answer. To compare a screenshot again, check it in a new run.
+- **Finish again after a review.** `wopee_finish_visual_run` counts the statuses at the time of the call. After someone approves or rejects screenshots in Commander, ask the agent to finish the run again: it changes nothing and counts the new decisions.
+
+## Prompts
+
+The server also ships three MCP prompts. In Claude Code they appear as slash commands, for example `/mcp__wopee__run-test`; other clients list them in their prompt or command picker.
+
+| Prompt | What the agent does |
+| --- | --- |
+| `fetch-project-summary` | Lists your suites, user stories and test cases as two tables |
+| `fetch-test-results` | Lists the latest results per suite, with a section for failed reports |
+| `run-test` | Finds the test case that matches your request, asks "Run this test? (yes/no)", starts it and fetches the result. If nothing matches, offers a full analysis or a quick single test |
+
+## Related topics
+
+- [Prompt library](prompt-library.md)
+- [Wopee.io MCP server](index.md)
+- [How test runs work](index.md#how-test-runs-work)
+- [Troubleshooting](troubleshooting.md)
+- [Your first test from your coding agent](first-test.md)

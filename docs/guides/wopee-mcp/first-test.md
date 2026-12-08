@@ -90,7 +90,7 @@ What to read in it:
 
 An analysis explores your app at the URL set on the project, writes user stories and generates test cases. It takes several minutes.
 
-- **Recommended: start it in Commander.** Sign up with your app's URL (`https://cmd.wopee.io/signup?url=<your-app-url>`) or click **NEW PROJECT** in Commander, see [Getting started](../../ai-agent.md). On the free plan, your first analysis started there does not count toward the step limit.
+- **Recommended: start it in Commander.** Sign up with your app's URL (`https://cmd.wopee.io/signup?url=<your-app-url>`) or click **NEW PROJECT** in Commander, see the [Quickstart](../../ai-agent.md). On the free plan, your first analysis started there does not count toward the step limit.
 - **Through your agent:** "Use Wopee.io to analyze my app and generate tests". The agent calls `wopee_dispatch_analysis`. It cannot pass a URL, a login or cookie settings: the analysis uses what is set on the project in Commander. This analysis counts toward your plan.
 
 When the analysis is finished, ask the question from step 1 again.
@@ -213,6 +213,6 @@ Open [Commander](https://cmd.wopee.io/login){: target="\_blank"} and your projec
 
 ## Next
 
-- [Prompt library](index.md#prompt-library): explore a new app, build tests from your own spec, file failures as GitHub issues
+- [Prompt library](prompt-library.md): explore a new app, build tests from your own spec, file failures as GitHub issues
 - [Team setup](index.md#team-setup): commit the config, not the key, and tell the agent when to test
 - [Troubleshooting](troubleshooting.md): every error message and its fix

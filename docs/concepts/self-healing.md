@@ -1,6 +1,8 @@
 ---
 title: Self-Healing
 description: "How Wopee.io self-healing works: accessibility-first locators with automatic fallback, a self-troubleshooting sub-agent, and per-project agent skills."
+type: Concept
+updated: 8 December 2026
 ---
 
 # Self-Healing (Wopee.io)
@@ -89,4 +91,4 @@ Verdicts are guarded in the other direction too: a pass must rest on evidence th
 - [Analysis Process](analysis-process.md)
 - [Project Context](../guides/project-context.md)
 - [Intent-driven and Scripted Tests](intent-and-scripted-tests.md)
-- [Getting Started with Wopee.io Agent testing](../ai-agent.md)
+- [Quickstart](../ai-agent.md)

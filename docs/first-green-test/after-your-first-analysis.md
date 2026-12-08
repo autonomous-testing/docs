@@ -49,13 +49,9 @@ _Also called: schedule, daily smoke test, nightly run, regression suite, cron, r
 
 A test plan is a saved set of tests that you run with one click or on a schedule.
 
-1. Open the **Test Plans** tab and click **New test plan**. On a phone, **Test Plans** is under **More**.
-2. Give it a name, for example _Daily smoke test_, and click **Create**.
-3. Add the tests. Open the plan, go to its **Scenarios** tab, tick the tests and click **Add to test plan**. You can also add one test from the analysis board: open its **⋮** menu and choose **Add to test plan…**.
-4. On the plan's **Settings** tab, click the pencil next to **Schedule: Not scheduled**. Pick **Every day** and the hour, then click **Save schedule**. The dialog shows the time zone it uses. **Every hour**, **Every week**, **Every month** and **Custom** (a cron expression) work the same way.
-5. Close the plan and click **Run now** on its row in the **Test Plans** list once, to check that the plan works before the first scheduled run.
+Open the **Test Plans** tab, click **New test plan** and name it, for example _Daily smoke test_. Add the tests on the plan's **Scenarios** tab. On its **Settings** tab, set **Schedule** to **Every day**. Then click **Run now** once, to check that the plan works before the first scheduled run.
 
-The **Test Plans** list shows each plan's **Last Run** and **Next Run**. The plan's **Settings** tab shows its **Run history** with the result and pass rate of each run. Every run also lands in **Runs**. To stop a schedule, open the plan, click the pencil next to **Schedule** on its **Settings** tab and click **Remove schedule**.
+Every step, the other schedules, the results and how to stop a schedule: [Test plans](../guides/run-tests.md#test-plans) and [Daily runs](../guides/run-tests.md#daily-runs).
 
 !!! tip "Keep a free-plan schedule small"
 
@@ -89,7 +85,7 @@ Then ask in plain words, naming Wopee.io so the agent uses its tools:
 Which of my Wopee.io tests have never run? Run them one by one and tell me which ones failed and why.
 ```
 
-The agent lists the tests with `wopee_fetch_test_inventory`, starts each with `wopee_dispatch_agent` and reads the verdicts. Each project accepts one start every 10 seconds. Runs started this way count against the plan of the user who signed in (the hosted server) or who created the API key (the local server). More prompts: [Prompt library](../guides/wopee-mcp/index.md#prompt-library).
+The agent lists the tests with `wopee_fetch_test_inventory`, starts each with `wopee_dispatch_agent` and reads the verdicts. Each project accepts one start every 10 seconds. Runs started this way count against the plan of the user who signed in (the hosted server) or who created the API key (the local server). More prompts: [Prompt library](../guides/wopee-mcp/prompt-library.md).
 
 ## Related topics
 
@@ -98,5 +94,5 @@ The agent lists the tests with `wopee_fetch_test_inventory`, starts each with `w
 - [Plans and limits](../get-started/plans-and-limits.md)
 - [Test a live app safely](test-a-live-app-safely.md)
 - [Run in CI](../ci/index.md)
-- [Run Queue](../concepts/agent-skills.md#run-queue)
+- [Order and queue](../guides/run-tests.md#order-and-queue)
 - [Run tests and test plans](../guides/run-tests.md)

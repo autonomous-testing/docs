@@ -147,7 +147,7 @@ Use it when the test user cannot sign in with a password alone, for example with
 - **It skips the sign-in page.** Tests that check the sign-in itself need the [variables](#add-a-test-account).
 - **Only project admins can upload it.**
 
-How to capture the file with Playwright and upload it at project, analysis or user story level: [Browser local storage](../guides/browser-local-storage.md).
+How to capture the file with Playwright and upload it at project or analysis level: [Browser local storage](../guides/browser-local-storage.md).
 
 ## Log in through your API { #api-login }
 
@@ -173,4 +173,4 @@ The cloud runners at [cmd.wopee.io](https://cmd.wopee.io/login) cannot reach you
 - [Variables](../concepts/intent-and-scripted-tests.md#variables)
 - [Project context](../guides/project-context.md)
 - [Browser local storage](../guides/browser-local-storage.md)
-- [POM example - Login](../concepts/pom-login-example.md)
+- [Write test instructions](../guides/write-test-instructions.md)
