@@ -2,7 +2,7 @@
 title: Your first test from your coding agent
 description: "Run your first Wopee.io test from Claude Code, Cursor, Copilot or Codex via the MCP server: what the agent asks, PASSED, FAILED, INCOMPLETE and the step limit."
 type: Tutorial
-updated: 9 November 2026
+updated: 8 December 2026
 steps: true
 ---
 
@@ -124,7 +124,7 @@ You will receive a follow-up notification in chat when tests complete with full 
 
 - The run has **started**, it has not passed. `executedTestCaseUuid` is the handle of this run.
 - The last line is meant for the assistant inside Commander. Your coding agent gets **no** notification; it has to ask for the result (step 4).
-- On plans below Premium, one dispatch takes one test case. Each project accepts one dispatch every 10 seconds.
+- Each project accepts one dispatch every 10 seconds.
 
 If the dispatch is refused, the output starts with `DISPATCH FAILED — tests were NOT started.` and gives the reason. For `Usage limit reached`, see [the usage limit](troubleshooting.md#usage-limit-right-after-the-first-analysis).
 

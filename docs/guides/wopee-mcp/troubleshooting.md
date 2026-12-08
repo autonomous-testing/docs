@@ -2,7 +2,7 @@
 title: Troubleshooting the Wopee.io MCP server
 description: "Fix Wopee.io MCP server problems: AUTH_ERROR, Not Authorised!, NETWORK_ERROR, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
 type: How-to
-updated: 30 November 2026
+updated: 8 December 2026
 ---
 
 # Troubleshooting the Wopee.io MCP server
@@ -60,7 +60,6 @@ Several clients do not start a server from a project file until you allow it:
 | VS Code shows **Error** next to the server before the first message | The chat session type is **Copilot** | Switch the session type to **Local** under the chat input, then click **Start** |
 | The agent reports a started run but no verdict | Runs take minutes; some agents stop polling early (Copilot after about 45 seconds) | Ask "Check the result now" |
 | `[RATE_LIMITED]` or "rate limit" | More than one dispatch in 10 seconds | Wait; dispatch tools retry automatically |
-| `Multiple test cases are not allowed for non-premium users` | Several test cases in one dispatch on a plan below Premium | Dispatch one test case per call |
 | `[USAGE_LIMIT_EXCEEDED]` or `Usage limit reached` | The plan's usage limit is reached | See [Usage limit right after the first analysis](#usage-limit-right-after-the-first-analysis) |
 | `Failed to create GitHub issue. Make sure the project has a GitHub repository linked.` | No connected repository, or the GitHub App lacks permissions | Connect a repository; the Wopee.io GitHub App needs Issues (read and write) and, for screenshots, Contents (read and write) |
 | No **API Keys** in **More** › **Settings** | You are not a project admin | Ask a project admin to generate the key |
@@ -94,7 +93,7 @@ Problems with the [remote server](index.md#remote-server-oauth) in claude.ai and
 | You cannot add a second custom connector in Claude | Claude's Free plan allows one custom connector | Remove the other custom connector, or use a paid Claude plan |
 | **Add custom connector** is missing in Claude (Team or Enterprise) | Only Owners add custom connectors | Ask an Owner to add it under **Organization settings** › **Connectors** |
 | A run is started, but no verdict comes back | Starting a run returns a run handle, not the verdict, and the chat does not wait | After a few minutes, ask "Check the Wopee.io run again" (in ChatGPT, "@Wopee.io Check the run again") |
-| Tests start one after another, and the chat asks before each one | Below Premium, a run takes one test case, and each project accepts one run every 10 seconds | Expected. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
+| Tests start one after another, and the chat asks before each one | Each project accepts one run every 10 seconds | Expected. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 | The run fails to load the app | The app URL is `localhost` or a private address | See [`localhost` URLs do not work](#localhost-urls-do-not-work) |
 
 ## `localhost` URLs do not work

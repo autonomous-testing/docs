@@ -1,6 +1,7 @@
 ---
 title: Agent Skills and Run Queue
 description: "How Wopee.io Agent Skills work: SKILL.md files in the project repository, how the agent loads them, the Off, Read-only and Auto-update modes, and how the Sequential and Parallel Run Queue and Stop queue on failure interact with them."
+updated: 8 December 2026
 ---
 
 # Agent Skills and Run Queue
@@ -114,12 +115,10 @@ Each start makes its own queue. A second start in the same project within 10 sec
 | Select several tests in an analysis and run them | One queue. |
 | **Run all N tests** in the analysis workspace | One queue. |
 | Run a test plan | One queue across all analyses in the plan. |
-| **Run (N)** in the Library with tests from several analyses | One queue **per analysis**, all starting at once. With tests from three analyses, three tests run at the same time. If one analysis is refused with "Dispatch rate limit exceeded", run its tests again after 10 seconds. |
+| **Run (N)** in **Scenarios** with tests from several analyses | One queue across all the selected tests. |
 | Scenarios the agent runs automatically after a crawl (up to 4 by default) | Their own queue, always run one by one, even on a **Parallel** project. |
 
 To run a mixed selection strictly one at a time, put the tests into a test plan and run the plan.
-
-Starting several tests at once needs a Premium or Enterprise plan. On other plans, tests start one per click, so the Run Queue mainly affects test plans and the scenarios run after a crawl.
 
 ### Stopping a queue
 

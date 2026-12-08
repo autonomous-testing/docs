@@ -2,7 +2,7 @@
 title: Test your web app from Claude with the Wopee.io connector
 description: "Add Wopee.io to Claude (claude.ai on the web, Claude Desktop, Claude mobile) as a custom connector: sign in, Read only or Read and write, first prompts, tool permissions, disconnect."
 type: How-to
-updated: 30 November 2026
+updated: 8 December 2026
 ---
 
 # Test your web app from Claude
@@ -103,7 +103,7 @@ A run takes a few minutes. Claude starts it, then waits for the verdict with **W
 | **Add custom connector** is missing (Team or Enterprise) | Only Owners add custom connectors. Ask an Owner to add it under **Organization settings** › **Connectors** |
 | The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
 | Claude reports a started run but no verdict | Runs take minutes and Claude may stop waiting. Ask "Check the Wopee.io run again" |
-| Tests start one after another, and the chat asks before each one | Below Premium, a run takes one test case, and each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
+| Tests start one after another, and the chat asks before each one | Each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 
 All error messages: [Troubleshooting](troubleshooting.md#claude-and-chatgpt).
 
