@@ -30,7 +30,7 @@ In the analysis workspace, click a test. Its panel shows **Steps** (the test's o
 | **Report**               | The agent's report: the verdict, **Detailed Steps** with what was expected and what was verified, **Issues Encountered** and a final analysis. |
 | **Steps**                | What the run recorded, step by step, each with its screenshot.                                                                             |
 | **Playwright report**    | Playwright's own list of actions, each with its result and duration. Offered when the run produced Playwright steps.                        |
-| **Logs ▾**               | The run's full log. Hover the arrow for **Open GitHub Actions run**, **Download trace** and **Open Trace Viewer**.                          |
+| **Logs ▾**               | The run's full log. Hover the arrow for **Open GitHub Actions run** (runs in GitHub Actions only), **Download trace** and **Open Trace Viewer**.                          |
 | **Create GitHub issue**  | Files the failure as an issue in the project's linked repository. Shown on a failed run when the project has a linked repository.          |
 
 **Create GitHub issue** asks for a **Title**, optional **Notes** and **Labels**. Wopee.io adds the failing step, expected versus actual, the failing step's screenshot and a link to the run.
@@ -68,7 +68,7 @@ Click **Logs**. It is greyed out until the run has a log. While the run is going
 
 - **Copy** copies the log, for example to give it to your coding agent.
 - **Refresh** loads it again. GitHub publishes a log a moment after the run ends, so a log that is not there yet usually is after a refresh.
-- A very long log shows only its last part, and **Copy** reads **Copy (truncated)**. For the whole log, hover **Logs ▾** and click **Open GitHub Actions run**. It opens the run in the project's GitHub repository, where you can read and download the complete log. You need access to that repository: accept the GitHub invitation Wopee.io sent you.
+- A very long log shows only its last part, and **Copy** reads **Copy (truncated)**. For the whole log, hover **Logs ▾** and click **Open GitHub Actions run**. It opens the run in the project's GitHub repository, where you can read and download the complete log. You need access to that repository: accept the GitHub invitation Wopee.io sent you. A headed run usually runs on Wopee.io's own runners instead of GitHub Actions. It has no **Open GitHub Actions run**, and only the last part of its log is kept.
 
 ![The Logs menu open on a run: Open GitHub Actions run, Download trace with its size and the date it is kept until, and Open Trace Viewer](../img/guides/debug-a-run/logs-menu.webp){ width="784" height="318" loading="lazy" }
 
@@ -142,7 +142,7 @@ _Also called: explain this failure, ask AI, Assistant, help me debug, coding age
 
 **Your coding agent.** Give your coding agent the evidence and ask it to find the cause:
 
-1. In the run, click **Logs** and then **Copy**. For the whole log, download it from **Open GitHub Actions run**.
+1. In the run, click **Logs** and then **Copy**. For the whole log of a run in GitHub Actions, download it from **Open GitHub Actions run**.
 2. If it helps, download the trace too and save it in your project folder.
 3. Paste the log into your coding agent, with the name of the test and what you expected:
 

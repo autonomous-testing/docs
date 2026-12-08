@@ -40,7 +40,7 @@ _Also called: data flow, data inventory, what is stored where._
 | User flows, scenarios with their steps and Playwright locators            | The project's GitHub repository. Each analysis has its own branch, and every change is a commit.   |
 | Project context, agent skills, test files in the `data` directory         | The same repository, on its default branch.                                                        |
 | Run results, screenshots, traces and reports                              | Commander, in the Wopee.io cloud (the trace for 3 days).                                           |
-| Complete run logs                                                         | The GitHub Actions run in the project's repository.                                                |
+| Complete run logs                                                         | The GitHub Actions run in the project's repository. A headed run usually runs on Wopee.io's runners, and its log is kept in Commander.                                                |
 | API key for your own LLM account, if you set one                          | Wopee.io, stored encrypted.                                                                        |
 | Project variables, such as the test account                               | Wopee.io. A password variable is masked in Commander and in run logs.                              |
 | Saved browser session (`auth.json`)                                       | The `data` directory of the project's repository. Anyone with access to the repository can read it. |

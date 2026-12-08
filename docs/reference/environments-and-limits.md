@@ -26,7 +26,7 @@ _Also called: supported browsers, cloud runner, headless, headed, mobile, viewpo
 | Device and browser together | **Firefox** is not offered with a phone or a tablet. Where the runners do not have the Safari engine, **Safari** is not offered, and an iPhone or iPad runs in Chrome with the device's screen, touch and user agent emulated | The browser list and the hint under it in Commander |
 | Viewport of agent runs | 1280x720 by default. A device set with `WOPEE_DEVICE` uses that device's screen, and a `VIEWPORT` project variable such as `1440x900` sets another size | [How a point is written](../guides/test-canvas-apps-and-games.md#how-a-point-is-written) |
 | Viewport during a test | The agent can change it mid-test with **Resize viewport**, for example to `1024x768` | [Tools & Assertions](../concepts/tools-and-assertions.md) |
-| Headed run | **Interactive run (headed)** on: a visible browser you can watch live and take over | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
+| Headed run | **Interactive run (headed)** on: a visible browser you can watch live and take over. It usually runs on Wopee.io's own runners, not in GitHub Actions, and always in Chrome, whatever `WOPEE_BROWSER` says. A device's screen, touch and user agent still apply | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
 | Headless run | **Interactive run (headed)** off | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
 | Each run's browser | Every run starts in a fresh browser. What you do in a live browser helps only that run | [Watch and steer the live agent](../concepts/analysis-process.md#workspace-live) |
 
@@ -92,7 +92,7 @@ _Also called: retention, how long are traces kept, log size._
 | --- | --- | --- |
 | Playwright trace | Kept for 3 days | [The trace](../guides/debug-a-run.md#trace) |
 | Data after an engagement ends | Deleted from Wopee.io systems within 30 days, unless otherwise agreed in writing | [Data residency, isolation and deletion](../security/data-handling.md#residency-and-deletion) |
-| Full log in Commander | A very long log shows only its last part. The whole log is in the GitHub Actions run | [The full log](../guides/debug-a-run.md#full-log) |
+| Full log in Commander | A very long log shows only its last part. For a run in GitHub Actions, the whole log is there. A headed run on Wopee.io's runners keeps only the last part | [The full log](../guides/debug-a-run.md#full-log) |
 
 ## Project context, skills and files { #context-skills-files }
 
