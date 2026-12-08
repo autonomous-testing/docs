@@ -85,7 +85,7 @@ What failed last night in Wopee.io, and why? Show the failing step for each test
 
 Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
 
-A run takes a few minutes. Claude starts it and gets a run handle back, not the verdict. After a few minutes, ask "Check the Wopee.io run again". More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
+A run takes a few minutes. Claude starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If Claude stops before the verdict, ask "Check the Wopee.io run again". More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
 
 ## Disconnect
 
@@ -102,7 +102,7 @@ A run takes a few minutes. Claude starts it and gets a run handle back, not the 
 | You cannot add a second custom connector | Claude's Free plan allows one custom connector |
 | **Add custom connector** is missing (Team or Enterprise) | Only Owners add custom connectors. Ask an Owner to add it under **Organization settings** › **Connectors** |
 | The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
-| Claude reports a started run but no verdict | Runs take minutes. Ask "Check the Wopee.io run again" |
+| Claude reports a started run but no verdict | Runs take minutes and Claude may stop waiting. Ask "Check the Wopee.io run again" |
 | Tests start one after another, and the chat asks before each one | Below Premium, a run takes one test case, and each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 
 All error messages: [Troubleshooting](troubleshooting.md#claude-and-chatgpt).

@@ -1,6 +1,6 @@
 ---
 title: Wopee.io MCP server for AI coding agents
-description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 18 tools, limits.
+description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 19 tools, limits.
 ---
 
 # Wopee.io MCP server
@@ -100,7 +100,7 @@ On Windows PowerShell use `$env:WOPEE_API_KEY = "your-api-key"`. To keep them ac
     }
     ```
 
-    Click **Start** above the entry; it shows **Running | 18 tools | 3 prompts**. If the server shows **Error**, switch the chat session type to **Local**. Details, install link and Copilot CLI: [GitHub Copilot](github-copilot.md).
+    Click **Start** above the entry; it shows **Running | 19 tools | 3 prompts**. If the server shows **Error**, switch the chat session type to **Local**. Details, install link and Copilot CLI: [GitHub Copilot](github-copilot.md).
 
 === "Cursor"
 
@@ -229,7 +229,7 @@ One server entry works with one project. To use several projects, add one entry 
 ## Verify the connection
 
 1. Check that your agent lists the server as connected: `/mcp` in Claude Code, Copilot CLI, Codex and Gemini CLI; the **Start** CodeLens in `.vscode/mcp.json` or **MCP: List Servers** in VS Code; **Customize** › **MCPs** in Cursor; `opencode mcp list` in OpenCode. Each agent's guide has the exact place.
-2. Check that it shows **18 tools** starting with `wopee_` (15 with the [remote server](#remote-server-oauth)).
+2. Check that it shows **19 tools** starting with `wopee_` (16 with the [remote server](#remote-server-oauth)).
 3. Ask a read-only question: "List my Wopee.io analysis suites". You get the suites of your project with their identifiers (`A001`, `A002`, ...) and status.
 
 If the tools load but every answer contains an error such as `[AUTH_ERROR]`, see [Troubleshooting](troubleshooting.md). The server returns errors as normal text, so the client may show the call as successful.
@@ -266,7 +266,7 @@ Tools: `wopee_fetch_test_inventory`. Read-only. The built-in prompt `fetch-proje
 Run the Wopee.io login test and tell me if it passes.
 ```
 
-Tools: `wopee_fetch_analysis_suites` → `wopee_fetch_artifact` (`USER_STORIES`, to find the matching test case) → `wopee_dispatch_agent` → `wopee_fetch_recent_executions` until the verdict is in. The agent should confirm the test case before it starts the run. Runs take minutes; if the agent stops before the verdict, ask "Check the Wopee.io run again".
+Tools: `wopee_fetch_analysis_suites` → `wopee_fetch_artifact` (`USER_STORIES`, to find the matching test case) → `wopee_dispatch_agent` → `wopee_wait_for_execution`, called again until the verdict is in. The agent should confirm the test case before it starts the run. Runs take minutes; if the agent stops before the verdict, ask "Check the Wopee.io run again".
 
 ### Explore a new app and generate tests
 
@@ -391,7 +391,7 @@ Summarise where testing stands for my test manager: how many tests we have, how 
 
 ## Tools reference
 
-A coding agent with a project key (the local server) gets 18 tools: every tool below except the two chat tools. The [remote server](#remote-server-oauth) with **Read and write** gets 15: not the three visual tools either, because they read screenshots from your disk. A **Read only** connection gets the 8 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
+A coding agent with a project key (the local server) gets 19 tools: every tool below except the two chat tools. The [remote server](#remote-server-oauth) with **Read and write** gets 16: not the three visual tools either, because they read screenshots from your disk. A **Read only** connection gets the 9 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
 
 | Tool | What it does | Access | Timing |
 | --- | --- | --- | --- |
@@ -400,6 +400,7 @@ A coding agent with a project key (the local server) gets 18 tools: every tool b
 | `wopee_create_blank_suite` | Creates an empty analysis suite for tests you write or generate yourself | write | seconds |
 | `wopee_dispatch_analysis` | Creates a suite and starts the crawl that explores the app and generates tests. Optional instructions, variables, rerun of an existing analysis | write | **async**, minutes |
 | `wopee_dispatch_agent` | Starts the testing agent on chosen test cases of an analysis. Returns run handles, not results | write | **async**, minutes |
+| `wopee_wait_for_execution` | Waits for runs started by `wopee_dispatch_agent` and returns their verdicts. Returns "still running" after its timeout (50 s by default, 200 s at most), and the agent calls it again | read | up to 200 s per call |
 | `wopee_fetch_recent_executions` | The 20 newest runs in the project with verdict or status and a short report | read | seconds |
 | `wopee_fetch_executed_test_cases` | Full results of the runs of one analysis, with the agent's report | read | seconds |
 | `wopee_fetch_artifact` | Reads `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES`, `PLAYWRIGHT_CODE` or `PROJECT_CONTEXT` | read | seconds |
@@ -453,7 +454,8 @@ The server also ships three MCP prompts. In Claude Code they appear as slash com
 ## How test runs work
 
 - **Dispatch returns at once.** `wopee_dispatch_agent` and `wopee_dispatch_analysis` start the work on Wopee.io's runners and return within seconds. They do not return the verdict.
-- **The agent polls.** Nothing is pushed back to your editor. The agent calls `wopee_fetch_recent_executions` or `wopee_fetch_executed_test_cases` until the run is `PASSED`, `FAILED` or `INCOMPLETE`. A test run usually takes a few minutes, an analysis longer. If the agent stops waiting, ask it to check again.
+- **The agent waits for the verdict.** Nothing is pushed back to your editor or chat. After a dispatch the agent calls `wopee_wait_for_execution`: each call waits up to 50 seconds (200 at most, below Claude's 240-second limit per tool call) and returns the verdicts, or "still running", and the agent calls it again until every run is `PASSED`, `FAILED` or `INCOMPLETE`. So one prompt starts a run and ends with its verdict. A test run usually takes a few minutes, an analysis longer.
+- **When a client stops waiting.** Some clients end the turn early. Ask "Check the Wopee.io run again": the agent reads the result with `wopee_fetch_recent_executions` or `wopee_fetch_executed_test_cases`. Servers older than 1.44.0 have no wait tool and always work this way.
 - **Fetch results by analysis suite.** `wopee_dispatch_agent` and `wopee_fetch_recent_executions` print each run's analysis suite UUID (`analysisSuiteUuid`). `wopee_fetch_executed_test_cases` takes it, with the run's `executedTestCaseUuid` to return just that run and its full report.
 - **10 seconds between dispatches.** Each project accepts one dispatch every 10 seconds. The server retries automatically after a rate-limit answer.
 - **One test case per dispatch below Premium.** On plans below Premium, `wopee_dispatch_agent` takes one test case per call; the agent dispatches them one by one. Several test cases in one call need a Premium or Enterprise plan.
@@ -505,7 +507,7 @@ Every error message and its fix, and the setup problems (the server not visible 
 
 ### What is the Wopee.io MCP server?
 
-An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the official MCP Registry as `io.github.Wopee-io/wopee-mcp`. It gives AI coding agents 18 tools to explore a web app, generate tests, run them with Wopee.io's testing agent in the cloud, read verdicts, file GitHub issues and check screenshots against their visual baselines. Source: [github.com/Wopee-io/wopee-mcp](https://github.com/Wopee-io/wopee-mcp){: target="\_blank"}.
+An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the official MCP Registry as `io.github.Wopee-io/wopee-mcp`. It gives AI coding agents 19 tools to explore a web app, generate tests, run them with Wopee.io's testing agent in the cloud, read verdicts, file GitHub issues and check screenshots against their visual baselines. Source: [github.com/Wopee-io/wopee-mcp](https://github.com/Wopee-io/wopee-mcp){: target="\_blank"}.
 
 ### Which coding agents does the Wopee.io MCP server work with?
 

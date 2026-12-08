@@ -122,7 +122,7 @@ The Cursor CLI reads the same files.
 
     ![The wopee server listed as Disabled in Cursor Customize › MCPs](../../img/guides/wopee-mcp/cursor-mcps-disabled.webp){ width="1100" height="515" }
 
-2. Open the `wopee` server and switch on the `.cursor/mcp.json` source. The server lists 18 tools.
+2. Open the `wopee` server and switch on the `.cursor/mcp.json` source. The server lists 19 tools.
 
     ![Configure wopee dialog in Cursor with the .cursor/mcp.json source switched on and the wopee tools listed](../../img/guides/wopee-mcp/cursor-enable-source.webp){ width="420" height="577" loading="lazy" }
 

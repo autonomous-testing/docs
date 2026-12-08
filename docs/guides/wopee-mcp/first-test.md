@@ -16,7 +16,7 @@ From the first question to a verdict, in your coding agent's chat. Each step sho
 
 ## Before you start
 
-- The Wopee.io MCP server is connected: your agent lists the `wopee` server with 18 tools (15 with the remote server). Not yet? [Let your agent set it up](../../agent-setup/index.md) or follow the [quick start](index.md#quick-start).
+- The Wopee.io MCP server is connected: your agent lists the `wopee` server with 19 tools (16 with the remote server). Not yet? [Let your agent set it up](../../agent-setup/index.md) or follow the [quick start](index.md#quick-start).
 - Your project's app URL is reachable from the internet. The tests run on Wopee.io's cloud runners, so `localhost` does not work. Running it locally? [Expose it with a tunnel or use a deployed URL](../test-localhost.md).
 
 !!! warning "Free plan: 50 steps every 5 hours"
@@ -130,7 +130,16 @@ If the dispatch is refused, the output starts with `DISPATCH FAILED — tests we
 
 ## 4. Wait for the verdict
 
-A test run usually takes a few minutes. The agent calls `wopee_fetch_recent_executions` until the run has a verdict. While it runs:
+A test run usually takes a few minutes. The agent calls `wopee_wait_for_execution` with the run's `analysisSuiteUuid`. Each call waits up to 50 seconds and returns either the verdicts or a "still running" answer, and the agent calls it again until the run is done:
+
+```text
+Still running after 50 s: 0 of 1 runs finished. Call wopee_wait_for_execution again with the same input to keep waiting, then report the verdicts.
+- TC001 (<executed-test-case-uuid>): IN_PROGRESS
+```
+
+When the run is done, the answer starts with `All 1 runs finished after …` and lists each run with its verdict in `agentReportStatus`.
+
+To check a run later, or with a server older than 1.44.0 (no wait tool), the agent calls `wopee_fetch_recent_executions`. While the run is in progress:
 
 ```text
 Recent test executions (1 most recent):

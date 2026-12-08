@@ -75,7 +75,7 @@ Type `@`, pick **Wopee.io**, then paste the rest of the prompt. ChatGPT uses an 
 
 Tests run against the app URL set in your Wopee.io project. Naming "staging" in the prompt does not change it; to test another environment, [change the project URL](../test-localhost.md#when-the-url-changes-update-the-project) in Commander.
 
-A run takes a few minutes. ChatGPT starts it and gets a run handle back, not the verdict. After a few minutes, ask "@Wopee.io Check the run again" (type `@` and pick **Wopee.io**). More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
+A run takes a few minutes. ChatGPT starts it, then waits for the verdict with **Wait for run results** (`wopee_wait_for_execution`), so the same conversation ends with the result. If ChatGPT stops before the verdict, ask "@Wopee.io Check the run again" (type `@` and pick **Wopee.io**). More prompts: [Prompts for testers and test managers](index.md#prompts-for-testers-and-test-managers).
 
 ## Disconnect
 
@@ -92,7 +92,7 @@ A run takes a few minutes. ChatGPT starts it and gets a run handle back, not the
 | **Add custom MCP server** is missing | Your plan or workspace does not allow custom MCP servers, an admin has not turned on **Create plugins with MCPs**, you are a Business member (only admins and owners add servers), or you are in the mobile app (web only) |
 | ChatGPT can read results but cannot run tests | The connection is **Read only**, or your plan allows read/fetch actions only (Pro). Reconnect with **Read and write** on a plan with write actions |
 | The run fails to load the app | The app URL is `localhost` or a private address. Use a staging or public URL, see [Test an app that runs on localhost](../test-localhost.md) |
-| ChatGPT reports a started run but no verdict | Runs take minutes. Ask "@Wopee.io Check the run again" |
+| ChatGPT reports a started run but no verdict | Runs take minutes and ChatGPT may stop waiting. Ask "@Wopee.io Check the run again" |
 | Tests start one after another, and the chat asks before each one | Below Premium, a run takes one test case, and each project accepts one run every 10 seconds. Approve each run, or let the chat remember your approval for `wopee_dispatch_agent` in this conversation |
 
 All error messages: [Troubleshooting](troubleshooting.md#claude-and-chatgpt).
