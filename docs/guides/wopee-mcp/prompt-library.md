@@ -81,7 +81,7 @@ Tools: `wopee_start_visual_run` → `wopee_check_visual` for each PNG → `wopee
 
 ## Prompts for testers and test managers
 
-These work from a chat window, in [Claude](claude.md) or [ChatGPT](chatgpt.md), as well as from a coding agent. Add "in Wopee.io" when the chat has other tools too (in ChatGPT, start with `@Wopee.io`). Prompts that start or change something need a **Read and write** connection, and the chat can ask before it starts a run.
+These work from a chat window, in [Claude](claude.md) or [ChatGPT](chatgpt.md), as well as from a coding agent. Add "in Wopee.io" when the chat has other tools too. Prompts that start or change something need a **Read and write** connection, and the chat can ask before it starts a run.
 
 **1. Health check of staging**
 
