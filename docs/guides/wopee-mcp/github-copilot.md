@@ -217,6 +217,7 @@ GitHub Copilot in VS Code agent mode gets the Wopee.io MCP server as its testing
 | Copilot CLI `-p` does not use the Wopee.io tools | Pass the config explicitly: `--additional-mcp-config @.mcp.json --allow-tool='wopee'` |
 | Copilot does not use the tools | Use **Agent** mode, check that the `wopee` tools are enabled in the tools picker, and name Wopee.io in the prompt |
 | Copilot CLI ignores `.vscode/mcp.json` | Expected. Use `~/.copilot/mcp-config.json`, `.mcp.json` or `.github/mcp.json` |
+| `unable to get local issuer certificate` behind a corporate proxy | Add `"NODE_OPTIONS": "--use-system-ca"` to the `env` of the `wopee` entry (Node.js 22.15 or newer), then restart the server. Details and other Node.js versions: [Corporate proxy with TLS inspection](troubleshooting.md#corporate-proxy-with-tls-inspection) |
 | Cloud agent: authentication errors | Check the secret names start with `COPILOT_MCP_` and match the names in the configuration |
 
 All error messages and their fixes: [Troubleshooting](troubleshooting.md).

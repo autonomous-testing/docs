@@ -2,7 +2,7 @@
 title: "Troubleshooting: find your symptom"
 description: "Find the Wopee.io message or symptom you see and jump to its fix: new project and first analysis, runs and test plans, traces and logs, reaching your app, MCP and coding agents, visual testing SDKs, limits."
 type: Reference
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 # Troubleshooting: find your symptom
@@ -149,7 +149,8 @@ _Also called: MCP server, Claude Code, Cursor, Copilot, Codex, ChatGPT, AUTH_ERR
 | `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `WOPEE_PROJECT_UUID is not set` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `[GRAPHQL_ERROR] Not Authorised!` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
-| `[NETWORK_ERROR]`, timeouts, `unable to get local issuer certificate` or `self-signed certificate` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
+| `[NETWORK_ERROR]` or timeouts | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
+| `unable to get local issuer certificate` or `self-signed certificate` | [Corporate proxy with TLS inspection](../guides/wopee-mcp/troubleshooting.md#corporate-proxy-with-tls-inspection) |
 | `npx: command not found` or `spawn npx ENOENT` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `[HTTP_ERROR] HTTP 503` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `[RATE_LIMITED]` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
