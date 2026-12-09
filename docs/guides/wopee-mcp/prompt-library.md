@@ -67,6 +67,14 @@ File the failed Wopee.io checkout test as a GitHub issue with the label bug.
 
 Tools: `wopee_fetch_recent_executions` (finds the failed run) → `wopee_create_github_issue` with its `executedTestCaseUuid`. The issue carries the failing step, expected versus actual, the screenshot and a link to the run. The project needs a connected GitHub repository.
 
+## Whole flows for a coding agent
+
+```text
+I fixed the cart discount bug and it is deployed to staging. Find the Wopee.io tests that cover it, list them and wait for my OK, then run them and report every verdict.
+```
+
+Tools: `wopee_fetch_test_inventory` → `wopee_dispatch_agent` (after your OK) → `wopee_wait_for_execution`, called again until every verdict is in. This and two more end-to-end flows (spec to tests, failed tests to issues), with the checkpoints where you decide: [Let a coding agent drive Wopee.io](agent-workflows.md).
+
 ## Point the tests at another environment
 
 Runs open the project URL set in Commander, and the MCP tools cannot change it. A `BASE_URL` variable does not move the run either. To test another environment, a project admin [changes the project URL](../expose-local-app.md#when-the-url-changes-update-the-project) in Commander.

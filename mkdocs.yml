@@ -48,6 +48,7 @@ nav:
       - Overview and quick start: guides/wopee-mcp/index.md
       - Your first test: guides/wopee-mcp/first-test.md
       - Prompt library: guides/wopee-mcp/prompt-library.md
+      - Agent workflows: guides/wopee-mcp/agent-workflows.md
       - Tools reference: guides/wopee-mcp/tools-reference.md
       - Claude Code: guides/wopee-mcp/claude-code.md
       - GitHub Copilot: guides/wopee-mcp/github-copilot.md
@@ -194,6 +195,7 @@ plugins:
           - "guides/wopee-mcp/index.md": "quick start, remote server at mcp.wopee.io (OAuth), configuration, environment variables, how runs work (prompt library and the 19 tools are on their own pages), limits, security, FAQ, comparison with Playwright MCP"
           - "guides/wopee-mcp/first-test.md": "first test from a coding agent with sample tool outputs: inventory (empty and non-empty), dispatch, polling, PASSED, FAILED and INCOMPLETE, Commander, free plan step limit"
           - "guides/wopee-mcp/prompt-library.md": "copy-paste prompts with the tools each one calls: test inventory, run a test and report the verdict, explore an app and generate tests, tests from your own spec, add or change tests safely, file a failed run as a GitHub issue, add an assertion, visual screenshot checks, ten prompts for testers and test managers"
+          - "guides/wopee-mcp/agent-workflows.md": "a coding agent (GitHub Copilot agent mode, Claude Code, Cursor) runs a Wopee.io flow end to end: new spec or user story to tests, bug fix to retest, failed tests to GitHub issues; the prompt, the tools in order (wopee_dispatch_agent then wopee_wait_for_execution until every verdict), human checkpoints, steps used, start runs and file issues only when asked, read tools first, standing rules in .github/copilot-instructions.md, AGENTS.md or CLAUDE.md, VS Code prompt files"
           - "guides/wopee-mcp/tools-reference.md": "all 19 tools (21 with the two Commander Assistant chat tools) with read or write access and timing, which connection offers which (local 19, remote 16, read only 9), wopee_generate_artifact types and destructive modes, visual check statuses (ok, new, unresolved, approved, autoApproved, failed), the 3 MCP prompts"
           - "guides/wopee-mcp/troubleshooting.md": "every error message and its fix; server not visible until restart, GUI apps without shell environment, project servers disabled or untrusted, USAGE_LIMIT_EXCEEDED after the first analysis, localhost URLs and tunnels"
           - "guides/wopee-mcp/claude-code.md": "`claude mcp add`, `.mcp.json`, `${VAR}` expansion, `/mcp` (tested)"
