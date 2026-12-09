@@ -104,8 +104,8 @@ Put the setting in the `env` of the `wopee` entry, not in `args`: `args` go to `
       "command": "npx",
       "args": ["-y", "wopee-mcp"],
       "env": {
-        "WOPEE_API_KEY": "${WOPEE_API_KEY}",
-        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}",
+        "WOPEE_API_KEY": "${WOPEE_API_KEY:-}",
+        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID:-}",
         "NODE_OPTIONS": "--use-system-ca"
       },
       "tools": ["*"]

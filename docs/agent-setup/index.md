@@ -143,8 +143,8 @@ Then switch the server on in **Customize** › **MCPs**; project servers start d
       "command": "npx",
       "args": ["-y", "wopee-mcp"],
       "env": {
-        "WOPEE_API_KEY": "${WOPEE_API_KEY}",
-        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}"
+        "WOPEE_API_KEY": "${WOPEE_API_KEY:-}",
+        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID:-}"
       },
       "tools": ["*"]
     }

@@ -87,7 +87,7 @@ On Windows PowerShell use `$env:WOPEE_API_KEY = "your-api-key"`. To keep them ac
 
 === "VS Code (GitHub Copilot)"
 
-    Create `.mcp.json` in the workspace root. Copilot fills in the `${VAR}` references from the environment VS Code starts with:
+    Create `.mcp.json` in the workspace root. Copilot fills in the `${VAR:-}` references from the environment VS Code starts with:
 
     ```json title=".mcp.json"
     {
@@ -97,8 +97,8 @@ On Windows PowerShell use `$env:WOPEE_API_KEY = "your-api-key"`. To keep them ac
           "command": "npx",
           "args": ["-y", "wopee-mcp"],
           "env": {
-            "WOPEE_API_KEY": "${WOPEE_API_KEY}",
-            "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}"
+            "WOPEE_API_KEY": "${WOPEE_API_KEY:-}",
+            "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID:-}"
           },
           "tools": ["*"]
         }

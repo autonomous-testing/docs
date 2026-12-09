@@ -31,8 +31,7 @@ Create `.mcp.json` in the workspace root:
   "mcpServers": {
     "wopee": {
       "type": "http",
-      "url": "https://mcp.wopee.io/mcp",
-      "tools": ["*"]
+      "url": "https://mcp.wopee.io/mcp"
     }
   }
 }
@@ -74,8 +73,8 @@ One sign-in connects one project. More about the remote server: [Remote server (
           "command": "npx",
           "args": ["-y", "wopee-mcp"],
           "env": {
-            "WOPEE_API_KEY": "${WOPEE_API_KEY}",
-            "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}"
+            "WOPEE_API_KEY": "${WOPEE_API_KEY:-}",
+            "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID:-}"
           },
           "tools": ["*"]
         }
@@ -83,7 +82,7 @@ One sign-in connects one project. More about the remote server: [Remote server (
     }
     ```
 
-Copilot replaces `${WOPEE_API_KEY}` and `${WOPEE_PROJECT_UUID}` with the values from the environment VS Code started with. The file holds the references, not the key, so you can commit it; each teammate sets their own variables. Claude Code reads the same `.mcp.json`, so one entry serves both.
+Copilot replaces `${WOPEE_API_KEY:-}` and `${WOPEE_PROJECT_UUID:-}` with the values from the environment VS Code started with. Keep the `:-`: when a variable isn't set, Copilot passes a plain `${WOPEE_API_KEY}` to the server as literal text, which the server then sends as the key. With `:-` the value is empty, and the server falls back to a `.env` file in the folder it runs in and to `~/.config/wopee/credentials.json`. The file holds the references, not the key, so you can commit it; each teammate sets their own variables. Claude Code reads the same `.mcp.json`, so one entry serves both.
 
 - Use `${NAME}`, not `${env:NAME}`. The `${env:...}` form belongs to the older `.vscode/mcp.json`.
 - Do not add `envFile` or `inputs`. Copilot chats do not support them, and VS Code does not offer a prompt or a secret store for this file.
@@ -99,7 +98,7 @@ To use the server in every workspace, add it to your Copilot user configuration 
 2. For the remote server, choose **HTTP (HTTP or Server-Sent Events)** and enter `https://mcp.wopee.io/mcp`. For the local server, choose **Command (stdio)** and enter `npx -y wopee-mcp`.
 3. Enter `wopee` as the server ID.
 4. Select **Global**, then **Copilot Global**.
-5. Local server only: select `wopee` in **MCP Servers** and add two environment variables, `WOPEE_API_KEY` with the value `${WOPEE_API_KEY}` and `WOPEE_PROJECT_UUID` with the value `${WOPEE_PROJECT_UUID}`. Enter the references, not the values. Select **Save**.
+5. Local server only: select `wopee` in **MCP Servers** and add two environment variables, `WOPEE_API_KEY` with the value `${WOPEE_API_KEY:-}` and `WOPEE_PROJECT_UUID` with the value `${WOPEE_PROJECT_UUID:-}`. Enter the references, not the values. Select **Save**.
 
 Copilot CLI reads the same user file.
 
@@ -179,7 +178,7 @@ To move a workspace to the current format:
 ### Add with the Copilot CLI
 
 ```shell
-copilot mcp add wopee --env 'WOPEE_API_KEY=${WOPEE_API_KEY}' --env 'WOPEE_PROJECT_UUID=${WOPEE_PROJECT_UUID}' -- npx -y wopee-mcp
+copilot mcp add wopee --env 'WOPEE_API_KEY=${WOPEE_API_KEY:-}' --env 'WOPEE_PROJECT_UUID=${WOPEE_PROJECT_UUID:-}' -- npx -y wopee-mcp
 ```
 
 Or run `/mcp add` in a session and fill in the form (Ctrl+S saves).
@@ -201,8 +200,8 @@ Copilot CLI does not read `.vscode/mcp.json`. The user file looks like this:
       "command": "npx",
       "args": ["-y", "wopee-mcp"],
       "env": {
-        "WOPEE_API_KEY": "${WOPEE_API_KEY}",
-        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}"
+        "WOPEE_API_KEY": "${WOPEE_API_KEY:-}",
+        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID:-}"
       },
       "tools": ["*"]
     }
