@@ -219,7 +219,7 @@ plugins:
           - "concepts/intent-and-scripted-tests.md": "intent-driven tests (description only, GOAL / PASSES WHEN / MUST NOT / DATA) vs scripted tests (saved steps): how each runs, when to use which, Save steps from this run, Generate steps, Delete all steps, Test Plans"
           - "concepts/self-healing.md": "locators with fallback, self-troubleshooting; agent skills in short (details in concepts/agent-skills.md)"
           - "concepts/agent-skills.md": "Agent Skills (wopee/skills/<name>/SKILL.md in the project repo, references/, front matter rules, preload budget 24,000 tokens, loadSkill and loadSkillResource, routing table in project context), modes Off / Read-only / Auto-update (one skill per run committed to the default branch by Wopee.io, no review), Run Queue Sequential / Parallel, Stop queue on failure (stops on Failed, Incomplete or error), what counts as started together, post-crawl scenarios always one by one, skill log lines"
-          - "concepts/verdict-integrity.md": "evidence checks on an AI agent's pass (no proof, no pass): Passed, Failed and Incomplete verdicts, Report only and Enforce modes, test-environment problems"
+          - "concepts/verdict-integrity.md": "evidence checks on an AI agent's pass (no proof, no pass): Passed, Failed and Incomplete verdicts, Report only and Enforce modes, a reference of every gate (what it means, the evidence, causes and fixes), explaining or fixing a flagged run with the Assistant, test-environment problems"
         "Visual testing with your own tests":
           - "visual-testing.md": "projects, API keys, baselines, branches, statuses"
           - "playwright-visual-testing.md": "`@wopee-io/wopee.pw`"
