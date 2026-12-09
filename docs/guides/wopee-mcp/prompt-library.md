@@ -11,6 +11,14 @@ Prompts you can paste into your coding agent or chat once the [Wopee.io MCP serv
 
 Name Wopee.io in the prompt, so the agent picks these tools and not a local browser.
 
+## Which Wopee.io tools can you use?
+
+```text
+List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
+```
+
+Tools: none. The agent answers from the tools its client gives it, so use this prompt when you cannot find the tools in your client's UI. With the local server it lists 19 tools whose names start with `wopee_`. If it lists none, the server is not connected in this chat; for GitHub Copilot in VS Code see [See and enable the Wopee.io tools](github-copilot.md#see-and-enable-the-wopeeio-tools).
+
 ## What do I have?
 
 ```text

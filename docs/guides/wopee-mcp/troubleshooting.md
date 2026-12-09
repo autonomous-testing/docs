@@ -42,6 +42,14 @@ Several clients do not start a server from a project file until you allow it:
 | Copilot CLI | The project `.mcp.json` or `.github/mcp.json` is not loaded | Project config loads only in trusted folders; trust the folder |
 | Visual Studio | The `wopee` tools are not offered | The tools of a new server are disabled by default; enable them in the Copilot Chat tools picker |
 
+### Copilot does not use the Wopee.io tools
+
+The server runs, but GitHub Copilot answers without calling a `wopee_` tool, or uses its own browser tools instead.
+
+- Name Wopee.io in the prompt, and pick **Agent** as the agent.
+- In VS Code, check that the `wopee` server and its tools are on: [See and enable the Wopee.io tools](github-copilot.md#see-and-enable-the-wopeeio-tools).
+- If you cannot find the tools in the UI, [ask Copilot to list the Wopee.io tools](github-copilot.md#ask-copilot-to-list-the-wopeeio-tools). If it lists none, the tools are not available in this chat.
+
 ## Error messages
 
 | Symptom or message | Cause | Fix |
