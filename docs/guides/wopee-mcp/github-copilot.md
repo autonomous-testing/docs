@@ -190,6 +190,8 @@ Or run `/mcp add` in a session and fill in the form (Ctrl+S saves).
 | User | `~/.copilot/mcp-config.json` |
 | Project | `.mcp.json` (from the current folder up to the repository root) or `.github/mcp.json`; loaded only in trusted folders |
 
+Copilot CLI asks whether you trust a folder the first time you start `copilot` in it. To trust a folder without that prompt, for example before using `-p`, add its path to `trustedFolders` in `~/.copilot/config.json`. In a folder that is not trusted, Copilot CLI skips the project file and prints one warning line, `Skipped workspace MCP servers (.mcp.json) because the folder ... is not trusted`.
+
 Copilot CLI does not read `.vscode/mcp.json`. The user file looks like this:
 
 ```json title="~/.copilot/mcp-config.json"
@@ -217,11 +219,13 @@ Run `/mcp` or `/mcp show wopee` in a session, or `copilot mcp list` in the termi
 
 ### Non-interactive mode (copilot -p)
 
-In `-p` mode, Copilot CLI loaded the tools from a workspace `.mcp.json` only when the file was passed explicitly. Add `--allow-tool='wopee'` to skip the approval prompts for the server's tools:
+In `-p` mode, Copilot CLI loads a workspace `.mcp.json` only when the folder is trusted: there is no trust prompt in `-p` mode, so trust the folder first (see above). Add `--allow-tool='wopee'` to skip the approval prompts for the server's tools:
 
 ```shell
-copilot -p "How many tests do I have in Wopee.io?" --additional-mcp-config @.mcp.json --allow-tool='wopee'
+copilot -p "How many tests do I have in Wopee.io?" --allow-tool='wopee'
 ```
+
+Without trusting the folder, pass the file explicitly with `--additional-mcp-config @.mcp.json`. Tested on 9 December 2026 with Copilot CLI 1.0.124.
 
 ## Copilot cloud agent
 
@@ -277,7 +281,7 @@ GitHub Copilot in VS Code agent mode gets the Wopee.io MCP server as its testing
 | `Wopee.io is not connected: no WOPEE_API_KEY ...` | VS Code was started without the variables. Check that a new terminal has them, then quit VS Code and start it again, or quit it and start it from that terminal with `code .`. With Copilot CLI, export the variables before `copilot` |
 | A server with `envFile` or `${input:...}` is missing in a Copilot chat, or has no key | Expected: Copilot chats do not support them. Use `.mcp.json` with `${VAR}` references: [Older setups](#older-setups) |
 | Copilot reports the run as started but no verdict | Runs take minutes and Copilot may stop polling after about 45 seconds. Ask "Check the result now" |
-| Copilot CLI `-p` does not use the Wopee.io tools | Pass the config explicitly: `--additional-mcp-config @.mcp.json --allow-tool='wopee'` |
+| Copilot CLI does not use the Wopee.io tools from `.mcp.json`, or `-p` finds no `wopee` tools | The folder is not trusted: look for `Skipped workspace MCP servers (.mcp.json) because the folder ... is not trusted`. Trust the folder when `copilot` asks, or add it to `trustedFolders` in `~/.copilot/config.json`. In `-p` mode you can also pass the file: `--additional-mcp-config @.mcp.json --allow-tool='wopee'` |
 | Copilot does not use the tools | Use **Agent**, name Wopee.io in the prompt, and check that the `wopee` tools are on: [See and enable the Wopee.io tools](#see-and-enable-the-wopeeio-tools). To check what Copilot sees, [ask it to list the Wopee.io tools](#ask-copilot-to-list-the-wopeeio-tools) |
 | Copilot CLI ignores `.vscode/mcp.json` | Expected. Use `~/.copilot/mcp-config.json`, `.mcp.json` or `.github/mcp.json` |
 | `unable to get local issuer certificate` behind a corporate proxy | Add `"NODE_OPTIONS": "--use-system-ca"` to the `env` of the `wopee` entry (Node.js 22.15 or newer), then restart the server. Details and other Node.js versions: [Corporate proxy with TLS inspection](troubleshooting.md#corporate-proxy-with-tls-inspection) |
