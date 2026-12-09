@@ -43,7 +43,7 @@ Visual Studio looks for MCP configuration in this order:
 4. `.vscode\mcp.json`
 5. `.cursor\mcp.json`
 
-So a `.vscode/mcp.json` set up for [VS Code](github-copilot.md#add-to-vscodemcpjson) is picked up too.
+So a `.vscode/mcp.json` from an [older VS Code setup](github-copilot.md#older-setups) is picked up too.
 
 ## Pass your Wopee.io API key securely
 

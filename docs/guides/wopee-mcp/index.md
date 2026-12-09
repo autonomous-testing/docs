@@ -22,7 +22,7 @@ Playwright MCP gives your agent a browser to drive step by step. The Wopee.io MC
 | Agent | Config file | One-click install | Guide |
 | --- | --- | --- | --- |
 | Claude Code | `.mcp.json` (project), `~/.claude.json` | no, one CLI command | [Claude Code](claude-code.md) |
-| GitHub Copilot (VS Code, Copilot CLI, cloud agent) | `.vscode/mcp.json`, `~/.copilot/mcp-config.json` | VS Code install link | [GitHub Copilot](github-copilot.md) |
+| GitHub Copilot (VS Code, Copilot CLI, cloud agent) | `.mcp.json`, `~/.copilot/mcp-config.json` | no | [GitHub Copilot](github-copilot.md) |
 | Cursor | `.cursor/mcp.json`, `~/.cursor/mcp.json` | Cursor install link | [Cursor](cursor.md) |
 | OpenCode | `opencode.json`, `~/.config/opencode/opencode.json` | no | [OpenCode](opencode.md) |
 | OpenAI Codex (CLI, IDE extension, ChatGPT desktop app) | `~/.codex/config.toml` | no, one CLI command | [OpenAI Codex](codex.md) |
@@ -87,22 +87,26 @@ On Windows PowerShell use `$env:WOPEE_API_KEY = "your-api-key"`. To keep them ac
 
 === "VS Code (GitHub Copilot)"
 
-    Create `.vscode/mcp.json`, and put `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` into `.env` in the workspace root (add `.env` to `.gitignore`):
+    Create `.mcp.json` in the workspace root. Copilot fills in the `${VAR}` references from the environment VS Code starts with:
 
-    ```json title=".vscode/mcp.json"
+    ```json title=".mcp.json"
     {
-      "servers": {
+      "mcpServers": {
         "wopee": {
           "type": "stdio",
           "command": "npx",
           "args": ["-y", "wopee-mcp"],
-          "envFile": "${workspaceFolder}/.env"
+          "env": {
+            "WOPEE_API_KEY": "${WOPEE_API_KEY}",
+            "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}"
+          },
+          "tools": ["*"]
         }
       }
     }
     ```
 
-    Click **Start** above the entry; it shows **Running | 19 tools | 3 prompts**. If the server shows **Error**, switch the chat session type to **Local**. Details, install link and Copilot CLI: [GitHub Copilot](github-copilot.md).
+    Quit VS Code, then start it from the terminal with the variables (`code .`), or add the variables to your shell profile and start VS Code again. In a chat with **Copilot** selected in **Session Target**, check `wopee` in **Chat: Open Customizations** › **MCP Servers**. Details, the remote server and Copilot CLI: [GitHub Copilot](github-copilot.md).
 
 === "Cursor"
 
@@ -215,7 +219,7 @@ Most MCP clients accept this JSON. Use `command` and `args` as separate fields: 
 }
 ```
 
-Replace the values with references to environment variables in the syntax your client supports (for example `${WOPEE_API_KEY}` in Claude Code, `${env:WOPEE_API_KEY}` in Cursor). Each agent's guide shows the right form. VS Code uses `servers` instead of `mcpServers`, and OpenCode uses `mcp`.
+Replace the values with references to environment variables in the syntax your client supports (for example `${WOPEE_API_KEY}` in Claude Code and GitHub Copilot, `${env:WOPEE_API_KEY}` in Cursor). Each agent's guide shows the right form. OpenCode uses `mcp` instead of `mcpServers`, and VS Code's older `.vscode/mcp.json` uses `servers`.
 
 ### Environment variables
 
@@ -238,7 +242,7 @@ One server entry works with one project. To use several projects, add one entry 
 
 ## Verify the connection
 
-1. Check that your agent lists the server as connected: `/mcp` in Claude Code, Copilot CLI, Codex and Gemini CLI; the **Start** CodeLens in `.vscode/mcp.json` or **MCP: List Servers** in VS Code; **Customize** › **MCPs** in Cursor; `opencode mcp list` in OpenCode. Each agent's guide has the exact place.
+1. Check that your agent lists the server as connected: `/mcp` in Claude Code, Copilot CLI, Codex and Gemini CLI; **Chat: Open Customizations** › **MCP Servers** or **MCP: List Servers** in VS Code; **Customize** › **MCPs** in Cursor; `opencode mcp list` in OpenCode. Each agent's guide has the exact place.
 2. Check that it shows **19 tools** starting with `wopee_` (16 with the [remote server](#remote-server-oauth)).
 3. Ask a read-only question: "List my Wopee.io analysis suites". You get the suites of your project with their identifiers (`A001`, `A002`, ...) and status.
 
@@ -283,8 +287,8 @@ Every tool with its access and timing: [Tools reference](tools-reference.md). Th
 
 ## Team setup
 
-1. **Commit the config, never the key.** Commit the project config file (`.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json` or `opencode.json`) with environment-variable references or an input prompt, as shown in each agent's guide. Each teammate generates their own key.
-2. **Ignore local secrets.** If you keep the values in a `.env` file, add it to `.gitignore`. Not every agent reads `.env` files: VS Code and Cursor do with `envFile`, while Claude Code and OpenCode read only the environment they were started from.
+1. **Commit the config, never the key.** Commit the project config file (`.mcp.json`, `.cursor/mcp.json` or `opencode.json`) with environment-variable references, as shown in each agent's guide. Claude Code and GitHub Copilot in VS Code share `.mcp.json`. Each teammate generates their own key.
+2. **Ignore local secrets.** If you keep the values in a `.env` file, add it to `.gitignore`. Not every agent reads `.env` files: Cursor does with `envFile`, while Claude Code, GitHub Copilot and OpenCode read only the environment they were started from.
 3. **Tell the agent when to test.** Add a rule to `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md` or your Cursor rules, for example:
 
     ```markdown

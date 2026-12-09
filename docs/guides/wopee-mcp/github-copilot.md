@@ -1,55 +1,125 @@
 ---
 title: Add the Wopee.io MCP server to GitHub Copilot
-description: "Set up the Wopee.io MCP server in GitHub Copilot: VS Code agent mode (.vscode/mcp.json), Copilot CLI (copilot mcp add) and the cloud agent. API key, verify."
+description: "Set up the Wopee.io MCP server in GitHub Copilot: VS Code (.mcp.json or the Copilot user config, remote server or an API key from an environment variable), Copilot CLI (copilot mcp add) and the cloud agent. Verify, enable the tools."
 type: How-to
-verified: 27 October 2026
+updated: 9 December 2026
 ---
 
 # Add the Wopee.io MCP server to GitHub Copilot
 
 Connect GitHub Copilot to your Wopee.io project, so it can generate tests, run them with Wopee.io's testing agent and read the verdicts. This page covers Copilot in **VS Code** (agent mode), **Copilot CLI** and the **Copilot cloud agent**. For Copilot in Visual Studio see [Visual Studio](visual-studio.md); for JetBrains IDEs see [JetBrains](jetbrains.md). What the server does: [Wopee.io MCP server](index.md).
 
-Before you start: Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
-
-Tested on 27 October 2026 with `wopee-mcp` 1.32.0, VS Code 1.143 and Copilot CLI 1.0.40, with the `.vscode/mcp.json` and Copilot CLI setups on this page. The install link, the `inputs` form and the cloud agent follow GitHub's and VS Code's documentation.
+The VS Code steps follow the VS Code documentation for VS Code 1.150 (December 2026), checked on 9 December 2026. The remote server was tested with VS Code on 24 November 2026. The Copilot CLI setup was tested on 27 October 2026 with `wopee-mcp` 1.32.0 and Copilot CLI 1.0.40; on 9 December 2026, Copilot CLI 1.0.104 loaded a workspace `.mcp.json` in the format below and filled in its `${VAR}` references. The cloud agent follows GitHub's documentation.
 
 --8<-- "agent-setup-callout.md"
 
 ## VS Code (agent mode)
 
-### Add to .vscode/mcp.json
+There are two ways to connect:
 
-Create `.vscode/mcp.json` in your workspace:
+- **Remote server** (recommended): Copilot connects to `https://mcp.wopee.io/mcp` and you sign in once in the browser. No API key and no Node.js. Wopee.io cloud only.
+- **Local server**: Copilot starts `wopee-mcp` with `npx`, with the API key from an environment variable. Use it for a dedicated or self-hosted Wopee.io instance, or for the visual check tools, which read screenshots from your disk. It needs Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
 
-```json title=".vscode/mcp.json"
+Copilot chats in VS Code read the server from `.mcp.json` in the workspace root, or from your Copilot user configuration. Both use a top-level `mcpServers` object. Still on `.vscode/mcp.json` with `servers`? See [Older setups](#older-setups).
+
+### Connect the remote server
+
+Create `.mcp.json` in the workspace root:
+
+```json title=".mcp.json"
 {
-  "servers": {
+  "mcpServers": {
     "wopee": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "wopee-mcp"],
-      "envFile": "${workspaceFolder}/.env"
+      "type": "http",
+      "url": "https://mcp.wopee.io/mcp",
+      "tools": ["*"]
     }
   }
 }
 ```
 
-Put the two values into `.env` in the workspace root and add `.env` to `.gitignore`:
+Then sign in:
 
-```text title=".env"
-WOPEE_API_KEY=your-api-key
-WOPEE_PROJECT_UUID=your-project-uuid
-```
+1. In the Chat view, select **Copilot** in the **Session Target** dropdown.
+2. Run **Chat: Open Customizations** from the Command Palette and select **MCP Servers**.
+3. Open the ellipsis (**...**) menu next to `wopee` and select **Authenticate**.
+4. Commander opens in the browser. Sign in, pick the project, choose **Read only**, or **Read and write** if you administer the project, and click **Allow**. Running tests needs **Read and write**: a read-only connection lists only the tools that read.
 
-The top-level key in `.vscode/mcp.json` is `servers`, not `mcpServers`. The file contains no secrets, so you can commit it; each teammate keeps their own `.env`.
+One sign-in connects one project. More about the remote server: [Remote server (OAuth)](index.md#remote-server-oauth).
 
-### Start the server
+### Run the server locally with an API key
 
-1. Open `.vscode/mcp.json`. Above the `wopee` entry, click **Start**. The CodeLens changes to **Running | 19 tools | 3 prompts**.
+1. Put the two values into the environment VS Code starts with. On macOS and Linux, add them to your shell profile, for example `~/.zshrc` or `~/.bashrc`:
 
-    ![.vscode/mcp.json in VS Code with the Running CodeLens and its tool and prompt counts above the wopee entry](../../img/guides/wopee-mcp/vscode-mcp-json-running.webp){ width="895" height="385" }
+    ```shell
+    export WOPEE_API_KEY="your-api-key"
+    export WOPEE_PROJECT_UUID="your-project-uuid"
+    ```
 
-2. Open Copilot Chat in **Agent** mode. If the server shows **Error** and does not start before your first message, switch to **Local** in the **Session Target** dropdown in the chat input, then click **Start** again.
+    On Windows, set them as user environment variables in PowerShell:
+
+    ```powershell
+    setx WOPEE_API_KEY "your-api-key"
+    setx WOPEE_PROJECT_UUID "your-project-uuid"
+    ```
+
+2. Quit VS Code and start it again. Closing the window is not enough. VS Code reads the variables when it starts. On macOS and Linux it reads your shell profile also when you start it from the Dock or the app menu. On Windows, start it from the Start menu, not from a terminal that was open before `setx`.
+3. Create `.mcp.json` in the workspace root:
+
+    ```json title=".mcp.json"
+    {
+      "mcpServers": {
+        "wopee": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "wopee-mcp"],
+          "env": {
+            "WOPEE_API_KEY": "${WOPEE_API_KEY}",
+            "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID}"
+          },
+          "tools": ["*"]
+        }
+      }
+    }
+    ```
+
+Copilot replaces `${WOPEE_API_KEY}` and `${WOPEE_PROJECT_UUID}` with the values from the environment VS Code started with. The file holds the references, not the key, so you can commit it; each teammate sets their own variables. Claude Code reads the same `.mcp.json`, so one entry serves both.
+
+- Use `${NAME}`, not `${env:NAME}`. The `${env:...}` form belongs to the older `.vscode/mcp.json`.
+- Do not add `envFile` or `inputs`. Copilot chats do not support them, and VS Code does not offer a prompt or a secret store for this file.
+- Never write the key itself into `.mcp.json`.
+
+Servers from `.mcp.json` start only in a trusted workspace. In Restricted Mode they do not start.
+
+### Add the server for all your workspaces
+
+To use the server in every workspace, add it to your Copilot user configuration instead. For the local server, first set the two variables and restart VS Code, as in steps 1 and 2 of [Run the server locally with an API key](#run-the-server-locally-with-an-api-key).
+
+1. With **Copilot** selected in the **Session Target** dropdown, run **Chat: Open Customizations**, select **MCP Servers** and select **Add Server** (**+**) in the **User** group. Or run **MCP: Add Server**.
+2. For the remote server, choose **HTTP (HTTP or Server-Sent Events)** and enter `https://mcp.wopee.io/mcp`. For the local server, choose **Command (stdio)** and enter `npx -y wopee-mcp`.
+3. Enter `wopee` as the server ID.
+4. Select **Global**, then **Copilot Global**.
+5. Local server only: select `wopee` in **MCP Servers** and add two environment variables, `WOPEE_API_KEY` with the value `${WOPEE_API_KEY}` and `WOPEE_PROJECT_UUID` with the value `${WOPEE_PROJECT_UUID}`. Enter the references, not the values. Select **Save**.
+
+Copilot CLI reads the same user file.
+
+### VS Code MCP config file location
+
+| Scope | File | Use it for |
+| --- | --- | --- |
+| Workspace | `.mcp.json` in the workspace root | Sharing the server with your team through git |
+| User | `~/.copilot/mcp-config.json`, or `$COPILOT_HOME/mcp-config.json` when `COPILOT_HOME` is set | All your workspaces on this machine, and Copilot CLI |
+
+Both files use `mcpServers`. To open the JSON of a server, select it in **Chat: Open Customizations** › **MCP Servers** and select **Other Properties**.
+
+### Verify the Wopee.io MCP server is connected
+
+1. In the Chat view, select **Copilot** in the **Session Target** dropdown, and **Agent** as the agent.
+2. Run **Chat: Open Customizations** and select **MCP Servers**. Check that `wopee` is listed and its toggle is on.
+3. If the server does not run, open the ellipsis (**...**) menu next to `wopee` and choose **Start Server**. With the remote server, choose **Authenticate** when VS Code offers it.
+4. If the server does not start, choose **Show Output**. The Output view opens with the server's log, which shows why it stopped.
+
+The same actions are in **MCP: List Servers** in the Command Palette: select `wopee`. After you change `.mcp.json`, choose **Stop Server** and then **Start Server**. After you change the environment variables, quit VS Code and start it again.
 
 ### Allow the tools
 
@@ -60,62 +130,6 @@ The first time Copilot calls a Wopee.io tool, it asks for approval. To stop the 
 Test runs are asynchronous. Copilot may stop polling after about 45 seconds, before the verdict is in. Ask "Check the result now" to continue.
 
 ![After "Check the sort test result now", Copilot reports that the sort test passed](../../img/guides/wopee-mcp/vscode-test-passed.webp){ width="1100" height="299" loading="lazy" }
-
-### Other ways to add the server
-
-[Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22wopee%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22wopee-mcp%22%5D%2C%22env%22%3A%7B%22WOPEE_API_KEY%22%3A%22%24%7Benv%3AWOPEE_API_KEY%7D%22%2C%22WOPEE_PROJECT_UUID%22%3A%22%24%7Benv%3AWOPEE_PROJECT_UUID%7D%22%7D%7D){ .md-button }
-
-The link adds the server to your VS Code user profile. It reads `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from the environment VS Code was started with, so set them first and start VS Code from that terminal (`code .`). VS Code shows the configuration and asks you to confirm. The same from a terminal:
-
-```shell
-code --add-mcp '{"name":"wopee","type":"stdio","command":"npx","args":["-y","wopee-mcp"],"env":{"WOPEE_API_KEY":"${env:WOPEE_API_KEY}","WOPEE_PROJECT_UUID":"${env:WOPEE_PROJECT_UUID}"}}'
-```
-
-Without a `.env` file, VS Code can also ask for the key the first time the server starts and keep it in its secret storage:
-
-```json title=".vscode/mcp.json"
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "wopee-api-key",
-      "description": "Wopee.io API key",
-      "password": true
-    }
-  ],
-  "servers": {
-    "wopee": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "wopee-mcp"],
-      "env": {
-        "WOPEE_API_KEY": "${input:wopee-api-key}",
-        "WOPEE_PROJECT_UUID": "your-project-uuid"
-      }
-    }
-  }
-}
-```
-
-VS Code does not pass servers that use `${input:...}` on to Copilot agent sessions that run in a separate harness. If the server is missing there, use `envFile` or `${env:...}`.
-
-### VS Code MCP config file location
-
-| Scope | File | How to open |
-| --- | --- | --- |
-| Workspace | `.vscode/mcp.json` | **MCP: Open Workspace Folder MCP Configuration** |
-| User profile | `mcp.json` in your VS Code user profile | Command Palette, search for "MCP" |
-
-### Verify the Wopee.io MCP server is connected
-
-1. Run **MCP: List Servers** from the Command Palette and select `wopee`. The list shows whether the server runs.
-2. If it does not run, choose **Start Server**. After you change the configuration or `.env`, choose **Stop Server** and then **Start Server** (or **Restart Server** when VS Code offers it).
-3. If the server does not start, choose **Show Output**. The Output view opens with the server's log, which shows why it stopped.
-
-The same actions are in **Chat: Open Customizations** › **MCP Servers**, in the ellipsis (**...**) menu next to `wopee`.
-
-The CodeLens in `.vscode/mcp.json` (**Running | 19 tools | 3 prompts**) shows the editor's own connection to the server. A Copilot chat session can run its own copy, so check the `wopee` entry in that session's **MCP Servers** list too.
-
 ### See and enable the Wopee.io tools
 
 Checked on 9 December 2026 against the VS Code documentation for VS Code 1.150 (December 2026). VS Code moved the tools list in recent releases, so if your screen differs, search the Command Palette for the command names below.
@@ -147,6 +161,18 @@ A list is not a call. To check that the tools reach your project, ask:
 ```text
 Run wopee_setup_check and tell me which Wopee.io project you are connected to.
 ```
+
+### Older setups: .vscode/mcp.json and Local { #older-setups }
+
+Earlier versions of this page used `.vscode/mcp.json` with `servers` and `envFile`. VS Code 1.150 calls that file the format of the **Local** harness, which is deprecated and will be removed in February 2027. A **Copilot** chat does not read `.vscode/mcp.json` itself. VS Code forwards its servers to the chat, but without `envFile`, and not at all when a server uses `${input:...}`. The Wopee.io tools are then missing, or the server has no key.
+
+To move a workspace to the current format:
+
+1. Set the two variables and create `.mcp.json` as in [Run the server locally with an API key](#run-the-server-locally-with-an-api-key), or use the [remote server](#connect-the-remote-server).
+2. Delete the `wopee` entry from `.vscode/mcp.json`, or the whole file if `wopee` was its only server. Keep `.env` if your test SDKs or CI read it.
+3. Start a new Copilot chat and [verify the server](#verify-the-wopeeio-mcp-server-is-connected).
+
+**Chat: Open Customizations** › **Migrations** lists the old entry under **Needs manual review**, because `envFile` does not migrate automatically. The **Install in VS Code** link and `code --add-mcp` write the same older format to your VS Code user profile, so this page no longer uses them. Until February 2027 you can still select **Local** in the **Session Target** dropdown, where `.vscode/mcp.json` works as before, with the **Start** CodeLens above the entry.
 
 ## Copilot CLI
 
@@ -247,9 +273,10 @@ GitHub Copilot in VS Code agent mode gets the Wopee.io MCP server as its testing
 
 | Problem | Fix |
 | --- | --- |
-| The server does not appear in VS Code | Check that the file uses `servers` (not `mcpServers`) and is valid JSON. Run **MCP: List Servers** and **Show Output** |
-| VS Code shows **Error** next to the server and it does not start | Switch the chat session type from **Copilot** to **Local** (the picker under the chat input), then click **Start** |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | With `envFile`, check that `.env` is in the workspace root and holds both values. With `${env:...}`, VS Code was started without the variables; start it from a terminal (`code .`). With Copilot CLI, export the variables before `copilot` |
+| The server does not appear in a Copilot chat in VS Code | Check that `.mcp.json` is in the workspace root, uses `mcpServers` (not `servers`) and is valid JSON, and that the workspace is trusted. Check **Chat: Open Customizations** › **MCP Servers** |
+| VS Code shows **Error** next to the server and it does not start | Choose **Show Output** in the server's ellipsis (**...**) menu: the log shows the cause. `spawn npx ENOENT` means VS Code does not find Node.js, see [Troubleshooting](troubleshooting.md#error-messages). Still on `.vscode/mcp.json`? Move to `.mcp.json`: [Older setups](#older-setups) |
+| `[AUTH_ERROR]`, or `Wopee.io is not connected: no WOPEE_API_KEY ...` | VS Code was started without the variables. Check that a new terminal has them, then quit VS Code and start it again, or quit it and start it from that terminal with `code .`. With Copilot CLI, export the variables before `copilot` |
+| A server with `envFile` or `${input:...}` is missing in a Copilot chat, or has no key | Expected: Copilot chats do not support them. Use `.mcp.json` with `${VAR}` references: [Older setups](#older-setups) |
 | Copilot reports the run as started but no verdict | Runs take minutes and Copilot may stop polling after about 45 seconds. Ask "Check the result now" |
 | Copilot CLI `-p` does not use the Wopee.io tools | Pass the config explicitly: `--additional-mcp-config @.mcp.json --allow-tool='wopee'` |
 | Copilot does not use the tools | Use **Agent**, name Wopee.io in the prompt, and check that the `wopee` tools are on: [See and enable the Wopee.io tools](#see-and-enable-the-wopeeio-tools). To check what Copilot sees, [ask it to list the Wopee.io tools](#ask-copilot-to-list-the-wopeeio-tools) |
@@ -263,11 +290,11 @@ All error messages and their fixes: [Troubleshooting](troubleshooting.md).
 
 ### How do I add an MCP server to GitHub Copilot in VS Code?
 
-Add it to `.vscode/mcp.json` under `servers`, use an install link, or run `code --add-mcp`. Then start the server from the CodeLens and use Copilot Chat in agent mode.
+Add it to `.mcp.json` in the workspace root under `mcpServers`, or to your Copilot user configuration with **MCP: Add Server** and **Global** › **Copilot Global**. Then check it in **Chat: Open Customizations** › **MCP Servers** and use a Copilot chat with **Agent**.
 
 ### Where is the GitHub Copilot MCP config file?
 
-In VS Code: `.vscode/mcp.json` in the workspace or `mcp.json` in your user profile. In Copilot CLI: `~/.copilot/mcp-config.json`, or `.mcp.json` / `.github/mcp.json` in the repository. For the cloud agent: the repository's **Settings** › **Copilot** › **MCP servers**.
+In VS Code and Copilot CLI: `.mcp.json` in the workspace or repository, and `~/.copilot/mcp-config.json` for your user. Copilot CLI also reads `.github/mcp.json`. VS Code's `.vscode/mcp.json` is the older format of the deprecated Local harness. For the cloud agent: the repository's **Settings** › **Copilot** › **MCP servers**.
 
 ### Can GitHub Copilot run end-to-end tests with MCP?
 
