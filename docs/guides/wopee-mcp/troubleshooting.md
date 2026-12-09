@@ -1,8 +1,8 @@
 ---
 title: Troubleshooting the Wopee.io MCP server
-description: "Fix Wopee.io MCP server problems: AUTH_ERROR, Not Authorised!, NETWORK_ERROR, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
+description: "Fix Wopee.io MCP server problems: AUTH_ERROR, Not Authorised!, NETWORK_ERROR, certificate errors behind a corporate proxy, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
 type: How-to
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 # Troubleshooting the Wopee.io MCP server
@@ -60,7 +60,7 @@ The server runs, but GitHub Copilot answers without calling a `wopee_` tool, or 
 | `Not Authorised!` behind a company gateway with a valid key | The gateway drops headers with underscores; the server sends the key as `api_key` | Ask your network team to allow the `api_key` header |
 | `[NETWORK_ERROR] ...` on every call, and your config has `WOPEE_API_URL` | The variable is set to an empty string, which is not replaced by the default | Remove `WOPEE_API_URL`, or set it to the value from the **API Keys** screen |
 | `[NETWORK_ERROR]` or timeouts in a corporate network | Proxy | Set `HTTPS_PROXY` in the server's `env` |
-| `unable to get local issuer certificate`, `self-signed certificate` | TLS inspection | Set `NODE_EXTRA_CA_CERTS` to your company's root certificate (PEM). Do not turn off TLS verification |
+| `unable to get local issuer certificate`, `self-signed certificate` | A proxy that inspects TLS | Let Node.js trust the system certificate store (`NODE_OPTIONS=--use-system-ca`), or set `NODE_EXTRA_CA_CERTS` to your company's root certificate (PEM). See [Corporate proxy with TLS inspection](#corporate-proxy-with-tls-inspection). Do not turn off TLS verification |
 | Server fails to start, errors about `undici`, `fetch` or engine versions | Node.js too old | Install Node.js 20.18 or newer (22 recommended) |
 | `npx: command not found` or `spawn npx ENOENT` | The client does not see your Node.js installation (common with version managers and GUI apps) | Use the full path to `npx` in `command` (`which npx`, on Windows `where npx`), or start the editor from a terminal |
 | Server not listed, no error | Invalid JSON (for example a trailing comma), wrong top-level key, or no restart | Validate the file, check `mcpServers` / `servers` / `mcp` for your client, restart the agent |
@@ -71,6 +71,46 @@ The server runs, but GitHub Copilot answers without calling a `wopee_` tool, or 
 | `[USAGE_LIMIT_EXCEEDED]` or `Usage limit reached` | The plan's usage limit is reached | See [Usage limit right after the first analysis](#usage-limit-right-after-the-first-analysis) |
 | `Failed to create GitHub issue. Make sure the project has a GitHub repository linked.` | No connected repository, or the GitHub App lacks permissions | Connect a repository; the Wopee.io GitHub App needs Issues (read and write) and, for screenshots, Contents (read and write) |
 | No **API Keys** in **More** › **Settings** | You are not a project admin | Ask a project admin to generate the key |
+
+## Corporate proxy with TLS inspection
+
+A proxy that inspects TLS shows Node.js a certificate signed by your company's root certificate instead of the one from `api.wopee.io`. Node.js does not trust that root by default, so every call fails with `unable to get local issuer certificate` or `self-signed certificate`. Do not turn off TLS verification. Give Node.js the root certificate instead.
+
+This applies to the local server (`npx -y wopee-mcp`), which runs in Node.js on your machine. With the [remote server](index.md#remote-server-oauth), your MCP client connects to `mcp.wopee.io` itself, so the client's own proxy and certificate settings apply and the variables below have no effect.
+
+| Setting in the server's `env` | Node.js | Use it when |
+| --- | --- | --- |
+| `NODE_OPTIONS`: `--use-system-ca` | 22.15 or newer on 22, any 24 or newer | Your company's root certificate is already in the operating system's certificate store. Nothing to export |
+| `NODE_USE_SYSTEM_CA`: `1` | 22.19 or newer on 22, 24.6 or newer | The same, as a plain variable |
+| `NODE_EXTRA_CA_CERTS`: path to a PEM file | every version | Node.js 20, or the root certificate is not in the system store. Export it as a PEM file first |
+
+Company-managed machines usually have the root certificate in the system store already, so the first option needs no file. Where Node.js looks:
+
+- **Windows:** **Trusted Root Certification Authorities** of the local machine or the current user.
+- **macOS:** the System keychain and your default keychain (usually login), for certificates set to **Always Trust**.
+- **Linux:** OpenSSL's default certificate file and directory, typically `/etc/ssl/cert.pem` and `/etc/ssl/certs`.
+
+Check your version with `node -v`. Older versions (Node.js 20, and 22 before 22.15) do not know the flag: with it in `NODE_OPTIONS`, Node.js does not start and reports `--use-system-ca is not allowed in NODE_OPTIONS`. A version that does not know `NODE_USE_SYSTEM_CA` ignores it. On those versions, use `NODE_EXTRA_CA_CERTS`, or update Node.js to 22.15 or newer.
+
+Put the setting in the `env` of the `wopee` entry, not in `args`: `args` go to `npx` and to the server, not to Node.js itself. In VS Code, keep `envFile` for the key; the `env` values are added to it:
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "wopee": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "wopee-mcp"],
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "NODE_OPTIONS": "--use-system-ca"
+      }
+    }
+  }
+}
+```
+
+With a PEM file, use `"NODE_EXTRA_CA_CERTS": "/path/to/company-root.pem"` in `env` instead. If the proxy also needs to be set, add `HTTPS_PROXY` to the same `env`. Other clients take the same variables in the `env` of the server entry; the format is on each [client's page](index.md#add-it-to-your-agent). Click **Restart** above the entry, or restart your client, after the change.
 
 ## Usage limit right after the first analysis
 
