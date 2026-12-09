@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting the Wopee.io MCP server
-description: "Fix Wopee.io MCP server problems: AUTH_ERROR, Not Authorised!, NETWORK_ERROR, certificate errors behind a corporate proxy, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
+description: "Fix Wopee.io MCP server problems: Wopee.io is not connected, AUTH_ERROR, Not Authorised!, NETWORK_ERROR, certificate errors behind a corporate proxy, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
 type: How-to
 updated: 9 December 2026
 ---
@@ -22,7 +22,7 @@ Most clients load MCP servers when they start. A server added in a running sessi
 
 ### GUI apps do not see your shell environment
 
-Apps started from the Dock, the Start menu or a launcher do not get the variables you exported in a terminal. A reference such as `${env:WOPEE_API_KEY}` then resolves to nothing, and every call returns `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set`.
+Apps started from the Dock, the Start menu or a launcher do not get the variables you exported in a terminal. A reference such as `${env:WOPEE_API_KEY}` then resolves to nothing, and every call returns `Wopee.io is not connected: no WOPEE_API_KEY ...`. Older versions print `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set`.
 
 - **Cursor:** use `envFile` with a git-ignored `.env` in the project root, or start Cursor from the terminal that has the values.
 - **VS Code:** add the variables to your shell profile (`~/.zshrc`, `~/.bashrc`), which VS Code reads when it starts, also from the Dock. Or quit VS Code and start it from the terminal with `code .`. On Windows, set user environment variables with `setx`, then start VS Code again. Copilot chats do not support `envFile`, see [GitHub Copilot](github-copilot.md#run-the-server-locally-with-an-api-key).
@@ -56,9 +56,9 @@ The server runs, but GitHub Copilot answers without calling a `wopee_` tool, or 
 
 | Symptom or message | Cause | Fix |
 | --- | --- | --- |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | The server started without the key | Set `WOPEE_API_KEY` in the environment the agent starts from, or check the variable reference syntax for your client. Restart the agent |
-| `WOPEE_PROJECT_UUID is not set` or `Failed to parse input: WOPEE_PROJECT_UUID is not set` | The project UUID is missing | Add `WOPEE_PROJECT_UUID` to the server's `env` and restart |
-| `[GRAPHQL_ERROR] Not Authorised!` | Wrong or deleted key, a key from another project, or a chat tool | Copy the UUID and a new key from the same project's **API Keys** screen, see [Find your API key and project UUID](../api-keys.md) |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` (older versions print `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set`) | The server started without the key | Set `WOPEE_API_KEY` in the environment the agent starts from, or check the variable reference syntax for your client. Restart the agent |
+| `Wopee.io is not connected: no WOPEE_PROJECT_UUID ...`, or `SETUP INCOMPLETE: WOPEE_PROJECT_UUID is not set` from `wopee_setup_check` (older versions print `WOPEE_PROJECT_UUID is not set` or `Failed to parse input: WOPEE_PROJECT_UUID is not set`) | The project UUID is missing | Add `WOPEE_PROJECT_UUID` to the server's `env` and restart |
+| `[AUTH_ERROR] Not Authorised!` (older versions print `[GRAPHQL_ERROR] Not Authorised!`) | Wrong or deleted key, a key from another project, or a chat tool | Copy the UUID and a new key from the same project's **API Keys** screen, see [Find your API key and project UUID](../api-keys.md) |
 | `Not Authorised!` behind a company gateway with a valid key | The gateway drops headers with underscores; the server sends the key as `api_key` | Ask your network team to allow the `api_key` header |
 | `[NETWORK_ERROR] ...` on every call, and your config has `WOPEE_API_URL` | The variable is set to an empty string, which is not replaced by the default | Remove `WOPEE_API_URL`, or set it to the value from the **API Keys** screen |
 | `[NETWORK_ERROR]` or timeouts in a corporate network | Proxy | Set `HTTPS_PROXY` in the server's `env` |
@@ -66,7 +66,7 @@ The server runs, but GitHub Copilot answers without calling a `wopee_` tool, or 
 | Server fails to start, errors about `undici`, `fetch` or engine versions | Node.js too old | Install Node.js 20.18 or newer (22 recommended) |
 | `npx: command not found` or `spawn npx ENOENT` | The client does not see your Node.js installation (common with version managers and GUI apps) | Use the full path to `npx` in `command` (`which npx`, on Windows `where npx`), or start the editor from a terminal |
 | Server not listed, no error | Invalid JSON (for example a trailing comma), wrong top-level key, or no restart | Validate the file, check `mcpServers` / `servers` / `mcp` for your client, restart the agent |
-| `[HTTP_ERROR] HTTP 503` | Wopee.io API update in progress | Retry in a few minutes |
+| `[HTTP_ERROR] HTTP 503: ...` | Wopee.io API update in progress | Retry in a few minutes |
 | VS Code shows **Error** next to the server | The server did not start. With `.vscode/mcp.json`, a Copilot chat gets the entry without `envFile` | Choose **Show Output** for the server to see the cause. Move the setup to `.mcp.json`, see [Older setups](github-copilot.md#older-setups) |
 | The agent reports a started run but no verdict | Runs take minutes; some agents stop polling early (Copilot after about 45 seconds) | Ask "Check the result now" |
 | `[RATE_LIMITED]` or "rate limit" | More than one dispatch in 10 seconds | Wait; dispatch tools retry automatically |
@@ -121,12 +121,12 @@ With a PEM file, use `"NODE_EXTRA_CA_CERTS": "/path/to/company-root.pem"` in `en
 The free plan gives the testing agent 50 steps every 5 hours, counted across your projects. A dispatch is refused when fewer than 5 steps are left. An analysis explores your app and runs the tests it generates, so it can use most of that budget at once. The next dispatch then fails, for example:
 
 ```text
-DISPATCH FAILED — tests were NOT started.
-Reason: Usage limit reached. 47/50 steps consumed in current session. Session resets at 2026-11-09T15:00:00.000Z.
-This is a dispatch/infrastructure error, not a test failure. Suggest the user try again.
+DISPATCH FAILED (usage limit reached) — tests were NOT started.
+Reason: [USAGE_LIMIT_EXCEEDED] Usage limit reached. 47/50 steps consumed in current session. Session resets at 2026-11-09T15:00:00.000Z.
+This is the plan's usage limit, not a test failure or an outage. Do not retry before the reset time above; tell the user, who can check usage or upgrade at https://cmd.wopee.io.
 ```
 
-The text is an abbreviated example; the numbers and the time are your own. Despite the last line, trying again does not help before the time in `Session resets at`.
+The numbers and the time are your own. Trying again does not help before the time in `Session resets at`. Older versions end with `Suggest the user try again`, which does not help either.
 
 - **Start the first analysis in Commander, not through MCP.** On the free plan, your first analysis started in Commander, for example through `https://cmd.wopee.io/signup?url=<your-app-url>`, does not count toward the limit. An analysis started with `wopee_dispatch_analysis` always counts.
 - **Run one test at a time** and ask your agent not to start analyses or regenerate tests unless you ask.

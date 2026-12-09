@@ -67,7 +67,7 @@ Copilot calls `wopee_fetch_test_inventory` and lists the analyses and test cases
 | --- | --- |
 | Copilot does not call the Wopee.io tools | Enable them in the tools picker; they are off by default |
 | The server is not found | Check the file location and that the top-level key is `servers` |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | The `env` block is missing or empty |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | The `env` block is missing or empty |
 
 All error messages and their fixes: [Troubleshooting](troubleshooting.md).
 

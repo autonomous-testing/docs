@@ -139,20 +139,20 @@ _Also called: localhost, private network, VPN, tunnel, deployment protection, CA
 
 ## MCP and coding agents { #mcp-and-coding-agents }
 
-_Also called: MCP server, Claude Code, Cursor, Copilot, Codex, ChatGPT, AUTH_ERROR, Not Authorised._
+_Also called: MCP server, Claude Code, Cursor, Copilot, Codex, ChatGPT, not connected, AUTH_ERROR, Not Authorised._
 
 | What you see | Where it is explained |
 | --- | --- |
 | The server does not show up after you added it | [Not visible until restart](../guides/wopee-mcp/troubleshooting.md#not-visible-until-restart) |
 | The server works from the terminal but not from a GUI app | [GUI apps do not see your shell environment](../guides/wopee-mcp/troubleshooting.md#gui-apps-do-not-see-your-shell-environment) |
 | The server is listed as **Disabled**, or the project config is ignored | [Project servers start disabled or need trust](../guides/wopee-mcp/troubleshooting.md#project-servers-start-disabled-or-need-trust) |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
-| `WOPEE_PROJECT_UUID is not set` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
-| `[GRAPHQL_ERROR] Not Authorised!` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...`, or in older versions `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
+| `Wopee.io is not connected: no WOPEE_PROJECT_UUID ...` or `WOPEE_PROJECT_UUID is not set` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
+| `[AUTH_ERROR] Not Authorised!`, or in older versions `[GRAPHQL_ERROR] Not Authorised!` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `[NETWORK_ERROR]` or timeouts | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `unable to get local issuer certificate` or `self-signed certificate` | [Corporate proxy with TLS inspection](../guides/wopee-mcp/troubleshooting.md#corporate-proxy-with-tls-inspection) |
 | `npx: command not found` or `spawn npx ENOENT` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
-| `[HTTP_ERROR] HTTP 503` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
+| `[HTTP_ERROR] HTTP 503: ...` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `[RATE_LIMITED]` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | `Failed to create GitHub issue. Make sure the project has a GitHub repository linked.` | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) |
 | No **API Keys** in **More** › **Settings** | [Error messages](../guides/wopee-mcp/troubleshooting.md#error-messages) and [Find your API key and project UUID](../guides/api-keys.md) |

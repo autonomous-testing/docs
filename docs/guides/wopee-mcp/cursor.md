@@ -159,7 +159,7 @@ Cursor gets the Wopee.io MCP server as its testing agent, from the setup to a te
 | Problem | Fix |
 | --- | --- |
 | The remote server stays signed out, or lists only a few tools | Start the sign-in again from **Customize** › **MCPs**. A **Read only** connection lists only the tools that read; to run tests, remove the connection in Commander and allow **Read and write** |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | With `envFile`, check that `.env` is in the project root and holds both values. With `${env:...}`, Cursor does not see the variables; start it from a shell where they are exported (`cursor .`), or keep the values in your user-level `~/.cursor/mcp.json` |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | With `envFile`, check that `.env` is in the project root and holds both values. With `${env:...}`, Cursor does not see the variables; start it from a shell where they are exported (`cursor .`), or keep the values in your user-level `~/.cursor/mcp.json` |
 | The server is listed as **Disabled** | Project servers start disabled. Open the server in **Customize** › **MCPs** and switch on the `.cursor/mcp.json` source |
 | No server is listed at all | Check that the file is valid JSON under `mcpServers`, then switch the server on in **Customize** › **MCPs** |
 | The server shows an error in MCP settings | Check **Output** › **MCP Logs**. Usually Node.js is older than 20.18 or `npx` is not on the `PATH`; use the full path to `npx` in `command` |

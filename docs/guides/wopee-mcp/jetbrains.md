@@ -74,7 +74,7 @@ The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cas
 | Problem | Fix |
 | --- | --- |
 | The status shows an error | Open **Help** › **Show Log** and the `mcp` folder. Usually Node.js is older than 20.18, or the IDE does not find `npx`; use its full path in `command` |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | The `env` block is missing or empty |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | The `env` block is missing or empty |
 
 All error messages and their fixes: [Troubleshooting](troubleshooting.md).
 
