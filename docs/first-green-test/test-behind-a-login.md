@@ -11,7 +11,7 @@ When your app asks for a sign-in, the testing agent needs a test account. Withou
 
 !!! info "For product owners and CTOs"
 
-    Create one account for testing, the way you would for a new tester. The agent receives only the variable names. The values are filled in when the run types them, so they stay out of the agent's prompt and out of the generated tests.
+    Create one account for testing, the way you would for a new tester. The agent receives only the variable names. The values are filled in when the run types them, so the generated sign-in steps keep the names, not the values. Use a test account all the same: what the app shows on screen can still appear in screenshots and reports.
 
 ## Watch it done
 
@@ -33,7 +33,7 @@ _Also called: credentials, login details, test user, username and password._
 
 Type the keys exactly as shown, in capital letters. The agent signs in only when both are set.
 
-The password field is masked: Commander shows dots, and the eye icon next to the value shows it. The user name is shown in plain text. The agent never sees either value: it writes `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`, and the value is filled in when the run types it. A typed password is also removed from the run's logs.
+The password field is masked: Commander shows dots, and the eye icon next to the value shows it. The user name is shown in plain text. The agent writes `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`, and the stored value is filled in when the run types it, so the values are not part of the agent's instructions or of the generated sign-in steps. What the app shows on screen, such as the signed-in user name, can still reach the agent and appear in screenshots, video and reports. When the run types a password, the log shows a mask instead. Details: [Credentials and test accounts](../security/data-handling.md#credentials).
 
 These project variables are defaults for every analysis. To use another account for one analysis only, open **Variables & Knowledge** in that analysis, click **Edit** next to the variables and fill in `TESTING_USERNAME` and `TESTING_PASSWORD` there. A value set in the analysis overrides the project value.
 
@@ -69,7 +69,7 @@ Use an account made for testing:
 
 _Also called: admin and customer, two users, multiple accounts, user roles._
 
-`TESTING_USERNAME` and `TESTING_PASSWORD` are the default account. For a second role, add another pair of variables under **More** › **Settings** › **Environment Variables**, for example `ADMIN_USERNAME` and `ADMIN_PASSWORD`. A key that contains `PASSWORD` is masked like the default one.
+`TESTING_USERNAME` and `TESTING_PASSWORD` are the default account. For a second role, add another pair of variables under **More** › **Settings** › **Environment Variables**, for example `ADMIN_USERNAME` and `ADMIN_PASSWORD`. A key Commander treats as secret, such as `ADMIN_PASSWORD`, is masked like the default one: check that the value shows dots.
 
 Then name the pair where it is needed:
 
@@ -155,7 +155,7 @@ How to capture the file with Playwright and upload it at project or analysis lev
 
 _Also called: token login, bearer token, API authentication, session cookie from the API._
 
-A test can sign in by calling your login API instead of filling the form. An HTTP request step can keep a value from the response: a response header, one cookie, or a field of the JSON body. It keeps the value under a name such as `AUTH_TOKEN`, and later steps use it as `${AUTH_TOKEN}` to set a cookie, fill a field, open a page or send the next request. The agent learns only that a value was captured and how long it is, never the value itself.
+A test can sign in by calling your login API instead of filling the form. An HTTP request step can keep a value from the response: a response header, one cookie, or a field of the JSON body. It keeps the value under a name such as `AUTH_TOKEN`, and later steps use it as `${AUTH_TOKEN}` to set a cookie, fill a field, open a page or send the next request. The agent learns that a value was captured and how long it is, not the value itself (a value shorter than four characters is not masked in the response text).
 
 The request can go to an API on a different domain than the app, as long as the step names that address. Send the account from variables, for example `${TESTING_USERNAME}` and `${TESTING_PASSWORD}` in the request body. How HTTP request steps work: [HTTP Request Tool](../guides/http-tools.md).
 

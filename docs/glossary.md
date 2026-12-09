@@ -82,7 +82,7 @@ More: [Project context](guides/project-context.md)
 
 _Also called: environment variable, project variable._
 
-A named value that a test refers to as `${NAME}`. The agent receives the names of your variables, never their values. Project variables are set under **More** › **Settings** › **Environment Variables**. A variable with the same name in an analysis overrides the project value.
+A named value that a test refers to as `${NAME}`. The agent receives the names of your variables, not their stored values: the value is filled in when the run uses it. Project variables are set under **More** › **Settings** › **Environment Variables**. A variable with the same name in an analysis overrides the project value.
 
 More: [Variables](concepts/intent-and-scripted-tests.md#variables)
 
@@ -349,8 +349,8 @@ _Also called: test step status._
 The state of one tracked screenshot:
 
 - **New** (`new`): there is no baseline yet.
-- **OK** (`ok`): the screenshot matches the baseline.
-- **Unresolved** (`unresolved`): the screenshot differs from the baseline. Approve it as the new baseline or reject it as a bug.
+- **OK** (`ok`): the screenshot matches the baseline within the configured tolerance.
+- **Unresolved** (`unresolved`): the screenshot differs from the baseline by more than the configured tolerance. Approve it as the new baseline or reject it as a bug.
 - **Auto Approved** (`autoApproved`): approved automatically, for example when a matching baseline exists on another branch and auto-approve is on.
 - **Approved** or **Failed**: what Commander shows after your review. Failed means you rejected the screenshot.
 

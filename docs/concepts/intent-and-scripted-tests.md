@@ -138,7 +138,7 @@ DATA: Sign in with ${TESTING_USERNAME} and ${TESTING_PASSWORD}. Pay with the tes
 
 ### Variables
 
-Write secrets and changing values as `${NAME}`. The agent receives the names of your variables, never their values. Credentials arrive as `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`.
+Write secrets and changing values as `${NAME}`. The agent receives the names of your variables, not their stored values: the value is filled in when the run uses it. What the app shows on screen can still reach the agent ([Credentials and test accounts](../security/data-handling.md#credentials)). Credentials arrive as `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`.
 
 The agent fills in `${NAME}` when it types, selects, opens a URL or checks text with a text assertion. It does not fill it in inside a visual check or in its own reasoning. If the agent must judge a value by eye, write the value out in the description or the project context.
 

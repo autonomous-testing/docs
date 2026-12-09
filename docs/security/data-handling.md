@@ -79,8 +79,9 @@ _Also called: secrets, passwords, variables, masking, test user._
 
 Give the agent a dedicated test account as project variables, under **More** › **Settings** › **Environment Variables**.
 
-- **The agent receives names, not values.** It writes `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`, and the value is filled in when the run types it. The values stay out of the agent's prompt and out of the generated tests.
-- **Passwords are masked.** Commander shows dots for a password variable, and a typed password is removed from the run's logs. A key that contains `PASSWORD` is masked the same way.
+- **The agent receives names, not stored values.** It writes `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`, and the stored value is filled in when the run types it, so the generated sign-in steps keep the variable names. This does not hide what the app itself shows: a user name on the page, a value the app echoes back or an error message can still reach the agent in its next step.
+- **Run results record what the app showed.** Reports, assertions in generated tests, step screenshots, video and traces capture the app as it was during the run. If the app displays a value, they can contain it.
+- **Passwords are masked.** Commander shows dots for a password variable. When the run types a password, the log shows a mask instead of the value, and the values of password variables are replaced in the run's text logs. Some error messages are not covered, and values shorter than four characters are not replaced. Keys Commander treats as secret, such as `TESTING_PASSWORD` or `ADMIN_PASSWORD`, are masked the same way.
 - **Do not type a password into instructions.** If you write it into **Test instructions**, the test generator can copy it into the generated tests, and the tests are stored in the project's repository.
 - **Take control is not stored.** What you type in the live browser during **Take control** is not kept for later runs.
 - **Saved sessions hold cookies.** A saved browser session (`auth.json`) contains the cookies and local storage of a signed-in browser. Only project admins can upload it, and it is committed to the project's repository, where anyone with access to the repository can read it.
