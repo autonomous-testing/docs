@@ -49,7 +49,7 @@ The top-level key in `.vscode/mcp.json` is `servers`, not `mcpServers`. The file
 
     ![.vscode/mcp.json in VS Code with the Running CodeLens and its tool and prompt counts above the wopee entry](../../img/guides/wopee-mcp/vscode-mcp-json-running.webp){ width="895" height="385" }
 
-2. Open Copilot Chat in **Agent** mode. If the server shows **Error** and does not start before your first message, switch the chat session type to **Local** in the picker under the chat input, then click **Start** again.
+2. Open Copilot Chat in **Agent** mode. If the server shows **Error** and does not start before your first message, switch to **Local** in the **Session Target** dropdown in the chat input, then click **Start** again.
 
 ### Allow the tools
 
@@ -108,8 +108,45 @@ VS Code does not pass servers that use `${input:...}` on to Copilot agent sessio
 
 ### Verify the Wopee.io MCP server is connected
 
-1. The CodeLens in `.vscode/mcp.json` shows **Running | 19 tools | 3 prompts**.
-2. Or run **MCP: List Servers** from the Command Palette and select `wopee`. It shows the state; **Show Output** shows the server log.
+1. Run **MCP: List Servers** from the Command Palette and select `wopee`. The list shows whether the server runs.
+2. If it does not run, choose **Start Server**. After you change the configuration or `.env`, choose **Stop Server** and then **Start Server** (or **Restart Server** when VS Code offers it).
+3. If the server does not start, choose **Show Output**. The Output view opens with the server's log, which shows why it stopped.
+
+The same actions are in **Chat: Open Customizations** › **MCP Servers**, in the ellipsis (**...**) menu next to `wopee`.
+
+The CodeLens in `.vscode/mcp.json` (**Running | 19 tools | 3 prompts**) shows the editor's own connection to the server. A Copilot chat session can run its own copy, so check the `wopee` entry in that session's **MCP Servers** list too.
+
+### See and enable the Wopee.io tools
+
+Checked on 9 December 2026 against the VS Code documentation for VS Code 1.150 (December 2026). VS Code moved the tools list in recent releases, so if your screen differs, search the Command Palette for the command names below.
+
+Chats in VS Code run in a harness, which you pick in the **Session Target** dropdown in the chat input. New chats use **Copilot**. **Local** is deprecated and will be removed in February 2027. Pick **Agent** as the agent, so Copilot can start runs and change tests.
+
+In a **Copilot** session:
+
+1. Select **Open Customizations** in the title bar of the Chat view, or run **Chat: Open Customizations** from the Command Palette.
+2. Select **MCP Servers**. Check that `wopee` is listed and its toggle is on. If it is off, turn it on.
+3. Select **Tools** to see the tool groups the agent can choose from. Select a group to turn it on, or expand it to turn single tools on or off.
+
+In a **Local** session, select **Configure Tools** in the chat input and select the `wopee` server or its tools. If the chat reports **Cannot have more than 128 tools per request**, deselect tools or servers you do not need.
+
+To point Copilot at one tool, type `#` in the chat input and select the tool from the list.
+
+### Ask Copilot to list the Wopee.io tools
+
+If you cannot find the tools in the UI, ask Copilot in the chat. Copilot answers from the tools it is given in this chat:
+
+```text
+List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
+```
+
+With the local server, Copilot lists 19 tools whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
+
+A list is not a call. To check that the tools reach your project, ask:
+
+```text
+Run wopee_setup_check and tell me which Wopee.io project you are connected to.
+```
 
 ## Copilot CLI
 
@@ -215,7 +252,7 @@ GitHub Copilot in VS Code agent mode gets the Wopee.io MCP server as its testing
 | `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | With `envFile`, check that `.env` is in the workspace root and holds both values. With `${env:...}`, VS Code was started without the variables; start it from a terminal (`code .`). With Copilot CLI, export the variables before `copilot` |
 | Copilot reports the run as started but no verdict | Runs take minutes and Copilot may stop polling after about 45 seconds. Ask "Check the result now" |
 | Copilot CLI `-p` does not use the Wopee.io tools | Pass the config explicitly: `--additional-mcp-config @.mcp.json --allow-tool='wopee'` |
-| Copilot does not use the tools | Use **Agent** mode, check that the `wopee` tools are enabled in the tools picker, and name Wopee.io in the prompt |
+| Copilot does not use the tools | Use **Agent**, name Wopee.io in the prompt, and check that the `wopee` tools are on: [See and enable the Wopee.io tools](#see-and-enable-the-wopeeio-tools). To check what Copilot sees, [ask it to list the Wopee.io tools](#ask-copilot-to-list-the-wopeeio-tools) |
 | Copilot CLI ignores `.vscode/mcp.json` | Expected. Use `~/.copilot/mcp-config.json`, `.mcp.json` or `.github/mcp.json` |
 | Cloud agent: authentication errors | Check the secret names start with `COPILOT_MCP_` and match the names in the configuration |
 
