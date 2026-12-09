@@ -2,7 +2,7 @@
 title: Wopee.io MCP server for AI coding agents
 description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 19 tools, limits.
 type: How-to
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 # Wopee.io MCP server
@@ -226,6 +226,7 @@ Replace the values with references to environment variables in the syntax your c
 | `WOPEE_API_URL` | no | `https://api.wopee.io` | Only for a dedicated or self-hosted instance. Copy the value from the **API Keys** screen. Do not set it to an empty string |
 | `HTTPS_PROXY`, `HTTP_PROXY` | no | none | Corporate proxy. `HTTPS_PROXY` is checked first |
 | `NODE_EXTRA_CA_CERTS` | no | none | Path to a PEM file with your company's root certificate, for TLS inspection proxies |
+| `NODE_OPTIONS` | no | none | `--use-system-ca` makes Node.js trust the operating system's certificate store, for TLS inspection proxies without a PEM file. Node.js 22.15 or newer; see [Corporate proxy with TLS inspection](troubleshooting.md#corporate-proxy-with-tls-inspection) |
 
 ### Pin a version
 
