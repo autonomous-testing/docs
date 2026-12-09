@@ -217,11 +217,12 @@ Each morning, check the results:
 - The plan's **Run history** shows the result and the pass rate of each day, so you can see when a test started to fail.
 - In the **Assistant**, a finished run shows as a card with the number of passed and failed tests, once someone has opened the Assistant in the project. When tests failed, the card offers **Explain failures**.
 
-Commander does not send an e-mail when a scheduled plan fails. To get the results where your team already looks, run the tests from your [CI pipeline](../ci/index.md). To read a failed test, see [Read a run and debug a failure](debug-a-run.md).
+Commander does not send an e-mail when a scheduled plan fails. To get the results where your team already looks, run the tests from your [CI pipeline](../ci/index.md), or add a step to the project's workflow that [posts the result to Slack or Teams](github-actions-workflow.md#notify-a-chat). To read a failed test, see [Read a run and debug a failure](debug-a-run.md).
 
 ## Related topics
 
 - [Read a run and debug a failure](debug-a-run.md)
+- [Customize the project's GitHub Actions workflow](github-actions-workflow.md)
 - [After your first analysis](../first-green-test/after-your-first-analysis.md)
 - [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)
 - [Agent Skills and Run Queue](../concepts/agent-skills.md)
