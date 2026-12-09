@@ -1,8 +1,8 @@
 ---
 title: Read a run and debug a failure
-description: "Read a Wopee.io test run: Report, Steps, Playwright report, the full log and the Playwright trace, why the report and the log count steps differently, bug or test problem, and how to get help."
+description: "Read a Wopee.io test run: Report, Steps, Playwright report, the full log and the Playwright trace, why the report and the log count steps differently, bug or test problem, analyse a run with an AI assistant, the Wopee.io MCP server and gh, and how to get help."
 type: How-to
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 # Read a run and debug a failure
@@ -15,7 +15,7 @@ A test went red and you want to know why. This page shows where each part of a r
 
 ## What this page covers
 
-This page covers the run panel, why the report and the step list count differently, the full log, the trace, how to tell a bug from a test problem, how to tell the agent that a message is not a failure, and where to get help. For the first look at a red result, see [Read your first results](../first-green-test/read-your-first-results.md).
+This page covers the run panel, why the report and the step list count differently, the full log, the trace, how to tell a bug from a test problem, how to tell the agent that a message is not a failure, how to let an AI assistant analyse a run, and where to get help. For the first look at a red result, see [Read your first results](../first-green-test/read-your-first-results.md).
 
 ## The run panel { #the-run-panel }
 
@@ -134,6 +134,75 @@ Sometimes the app shows something that looks wrong but is intended or accepted: 
 
 Tell it once, for every test: add a line to the **By design (not a bug)** section of the [project context](project-context.md#optional-sections), under **More** › **Settings** › **General**. Say what the app shows and that it is not a failure, for example: _"A yellow 'Maintenance tonight' banner can show at the top of every page. It is not an error; ignore it."_ Runs that start after you save it use the new text. Then re-run the test. More: [It is by design](../first-green-test/read-your-first-results.md#by-design).
 
+## Analyse a run with an AI assistant { #ai-assistant }
+
+_Also called: AI triage, ask Copilot why it failed, summarise the log with AI, gh run view, gh run download, group failures, compare runs._
+
+A long log is slow to read by hand. An AI assistant with the Wopee.io MCP server reads the run's report for you. With the GitHub CLI, it also reads the full log and the trace from the project's repository. You get a short answer: where the run went wrong and whether it looks like a bug or a test problem.
+
+### What you need { #ai-assistant-setup }
+
+- **The Wopee.io MCP server** in your assistant: see [Wopee.io MCP server](wopee-mcp/index.md). A **Read only** connection is enough, because the prompts below only read.
+- **Optional: the GitHub CLI** [`gh`](https://cli.github.com/){: target="\_blank"}, for the full log and the trace. Sign it in to the host of the project's repository:
+    - On github.com: `gh auth login`
+    - On GitHub Enterprise Server: `gh auth login --hostname <your GitHub host>`
+
+    You need access to the repository, as for [the full log](#full-log). `gh` runs on your computer, so use an assistant that can run commands, such as a coding agent. Without `gh`, copy the log with **Logs** › **Copy** and paste it into the chat.
+
+### Where the assistant finds each part { #ai-assistant-sources }
+
+| Part of the run                                     | How the assistant reads it                                |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| Verdict and the start of the report, 20 newest runs | `wopee_fetch_recent_executions`                           |
+| Full report of each run of one analysis             | `wopee_fetch_executed_test_cases`                         |
+| Full log                                            | `gh run view <run ID> -R <owner>/<repo> --log`            |
+| Trace                                               | `gh run download <run ID> -R <owner>/<repo> -p "trace-*"` |
+
+- **The run ID and the repository.** Open the run, hover **Logs ▾** and click **Open GitHub Actions run**. The link holds both: it starts with `https://<host>/<owner>/<repo>/actions/runs/<run ID>`. Paste the link into the prompt, and the assistant takes them from it.
+- **Without the link.** The title of a test's GitHub Actions run names the test and ends with `[#` and the first 8 characters of the run's `executedTestCaseUuid`, for example `Analysis - A001 (US001:TC002), agent [#5799729a]`. The MCP tools return that `executedTestCaseUuid`, so the assistant can match the run in `gh run list -R <owner>/<repo> --json databaseId,displayTitle`.
+- **On GitHub Enterprise Server**, put the host in front: `-R <host>/<owner>/<repo>`.
+- **The trace** is the artifact `trace-<executedTestCaseUuid>-a1.zip`. `gh` unpacks it into a folder of that name, with the browser actions, the network requests and the console messages as text files. The assistant reads them there. To open the trace in the Trace Viewer, use **Download trace** in Commander: see [The trace](#trace). Traces are kept for 3 days.
+
+!!! note "Headed runs have no GitHub Actions run"
+
+    A headed run usually runs on Wopee.io's own runners instead of GitHub Actions. It has no **Open GitHub Actions run**, and only the last part of its log is kept: see [The full log](#full-log). `gh` has nothing to fetch for it. The assistant still reads the report through the MCP server, and you can paste the log from **Logs** › **Copy**.
+
+### Prompts { #ai-assistant-prompts }
+
+Name Wopee.io in the prompt, so the assistant uses the MCP tools. Replace the parts in `< >`. Without `gh`, leave out the sentences about the log and the trace.
+
+**Why did this run fail?**
+
+```text
+Why did this Wopee.io run fail? Test: <US003:TC002>. GitHub Actions run: <the Open GitHub Actions run link>.
+Read the run's full report with the Wopee.io MCP tools. Then read its log with gh run view --log, and download its trace with gh run download -p "trace-*".
+Tell me in plain words at which step it went wrong, what the page, the network requests and the console showed there, and whether it looks like a bug in the app or a problem with the test.
+```
+
+Tools: `wopee_fetch_recent_executions` (finds the run) → `wopee_fetch_executed_test_cases` (its full report) → `gh run view` and `gh run download`.
+
+**Group this week's failures by cause**
+
+```text
+Group this week's failed Wopee.io runs by cause. Read the runs of every analysis, not only the 20 newest runs.
+For each group, list the tests and the number of runs, quote the error or the failing step from one report, and say whether it looks like a bug in the app, a test problem or no result (access or the test environment).
+For a group whose reports do not name the cause, read the log of one of its runs with gh run view --log. The project's repository: <owner/repo>.
+```
+
+Tools: `wopee_fetch_analysis_suites` → `wopee_fetch_executed_test_cases` for each analysis, keeping the runs of this week → `gh run list` and `gh run view` for one run per group. `wopee_fetch_recent_executions` alone returns only the 20 newest runs in the project.
+
+**Compare a passing and a failing run of the same test**
+
+```text
+Compare the last passing and the last failing Wopee.io run of <US003:TC002>. Read both full reports with the Wopee.io MCP tools and find the first step where they differ.
+Then find both GitHub Actions runs in <owner/repo>: each run's title ends with [# and the first 8 characters of its executedTestCaseUuid. Read both logs with gh run view --log and compare them around that step.
+Tell me what changed: the app, the test data, the timing or the test itself.
+```
+
+Tools: `wopee_fetch_analysis_suites` → `wopee_fetch_executed_test_cases` (every run of the test's analysis, each with its verdict and report) → `gh run list` → `gh run view` for each run.
+
+The same prompts are in the [Prompt library](wopee-mcp/prompt-library.md#analyse-a-failed-run). When you know the cause, go back to [Bug or test problem?](#triage) for the next step.
+
 ## Get help { #get-help }
 
 _Also called: explain this failure, ask AI, Assistant, help me debug, coding agent, support._
@@ -151,7 +220,7 @@ This Wopee.io test failed. Here is the run's log. Tell me whether the app has a 
 or the test is wrong, and point me to the step where it went wrong.
 ```
 
-With the [Wopee.io MCP server](wopee-mcp/index.md) set up, your coding agent can read the run itself: `wopee_fetch_recent_executions` finds the failed run, and `wopee_fetch_executed_test_cases` returns its full report. Set it up with `npx -y @wopee-io/init@latest`: see [Set up Wopee.io with your coding agent](../agent-setup/index.md).
+With the [Wopee.io MCP server](wopee-mcp/index.md) set up, your coding agent can read the run itself: `wopee_fetch_recent_executions` finds the failed run, and `wopee_fetch_executed_test_cases` returns its full report. Set it up with `npx -y @wopee-io/init@latest`: see [Set up Wopee.io with your coding agent](../agent-setup/index.md). Prompts that also read the log and the trace: [Analyse a run with an AI assistant](#ai-assistant).
 
 **Our team.** Write to [help@wopee.io](mailto:help@wopee.io) with the link to the run. Copy it from your browser's address bar while the run is open.
 
