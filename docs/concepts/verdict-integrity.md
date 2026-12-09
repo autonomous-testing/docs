@@ -2,7 +2,7 @@
 title: Verdict Integrity
 description: "How Wopee.io checks that an AI agent's Passed verdict rests on evidence the run observed: Passed, Failed and Incomplete, and the Report only and Enforce modes."
 type: Concept
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 # Verdict Integrity
@@ -20,7 +20,7 @@ When AI tests pass but prove nothing: a claimed pass becomes Incomplete under En
 
 ## What this page covers
 
-The idea behind verdict integrity, the three verdicts, the two project modes, where you see the result and what to do when a run is flagged. For how the agent interacts with your app and what an assertion is, see [Tools & Assertions](tools-and-assertions.md).
+The idea behind verdict integrity, the three verdicts, the two project modes, where you see the result, a reference of every gate with its usual causes and fixes, and what to do when a run is flagged. For how the agent interacts with your app and what an assertion is, see [Tools & Assertions](tools-and-assertions.md).
 
 ---
 
@@ -41,7 +41,7 @@ The integrity checks fall into a few categories. Typical examples:
 - **Input that never reached the page** – a key press the app provably never received, even after a retry.
 - **A report on values nothing recorded** – the report quotes a number or text that no assertion, no recorded visual check and no test input backs up. The agent saying it saw the value is not enough.
 
-The set of integrity checks is improved continuously, so new runs may be judged by checks this page does not name. The report always names the check that fired. In the report and in tooltips, integrity checks are called **gates**.
+The set of integrity checks is improved continuously, so new runs may be judged by checks this page does not name. The report always names the check that fired. In the report and in tooltips, integrity checks are called **gates**. Every gate is described in the [Gate reference](#gates).
 
 ## Three verdicts
 
@@ -136,22 +136,140 @@ What can happen to a defined assertion:
 
 The mode and the per-assertion outcomes are not separate fields: read them from the Verdict Integrity section in `agentReport`. For a quick overview, `wopee_fetch_test_inventory` marks a flagged pass with `verdictGateDisagreed: true`.
 
-### When a saved assertion did not run { #defined-assert-completeness }
+## Gate reference { #gates }
 
-If the test case defines assertions (steps of type Text assert, Visual assert, Verify visibility, Verify state, Verify count or URL assert), a pass needs every one of them to have run. When the agent reports Passed and a defined assertion is `skipped`, `errored` or `downgraded_to_other`, the integrity check `defined-assert-completeness` fires. Its evidence names each such step: ID, type, name and what happened.
+Each integrity check has a short ID, its **gate**. The tooltip on the run (for example _Verdict gate disagreed: defined-assert-completeness_), the **Gates triggered** line of the report and `verdictIntegrity.gates` show it. Below is one section per gate: what the run could not prove, how the evidence reads in the report (examples are shortened), the usual causes and the usual fix.
 
-- It checks only claimed passes. A Failed run is not checked by it.
-- A test case without saved steps defines no assertions, so this check never fires for it; other checks, such as `evidence-floor`, still apply.
-- You see it in the tooltip on the run (_Verdict gate disagreed: defined-assert-completeness_), in the **Gates triggered** line of the report, and as an entry in `verdictIntegrity.gates`.
-- In Report only, the run stays Passed with an amber ring and `integrityFlagged: true`. In Enforce, it becomes Incomplete.
+Every fix names what to change:
+
+- **The test case's description or steps.** Editing the description of a test that has recorded steps does not change the steps: the next run replays their old wording until the steps are generated again. See [Change what a scripted test checks](intent-and-scripted-tests.md#change-what-a-scripted-test-checks).
+- **The project context**, for a rule that holds for every test. See [Project context](../guides/project-context.md).
+- **An added assertion**: a check step in the test case, or an expected result in its description that the agent has to verify.
+- **Not the test**: the app or the test environment. Re-run.
+
+What a gate does to the verdict:
+
+- In **Report only**, no gate changes a verdict. The gate is listed, and the **Shadow verdict** line says what Enforce would have done. A pass that a gate other than an advisory one disputes stays Passed with an amber ring and `integrityFlagged: true`.
+- In **Enforce**, most gates turn a claimed pass into **Incomplete**. `unsupported-failure` turns an unsupported Failed into Incomplete. `prose-assertion-conflict` and `observed-value-conflict` turn a claimed pass into **Failed**, because a check the run itself made disagreed.
+- `objective-coverage`, `guard-prescribed-assertion` and `self-flagged-discrepancy` are advisory: they are reported and never change the verdict, in either mode.
+
+### A saved assertion did not run (defined-assert-completeness) { #defined-assert-completeness }
+
+- **What it means:** the agent reported Passed, but a check step the test case defines (Text assert, Visual assert, Verify visibility, Verify state, Verify count or URL assert) never ran to a result: it was `skipped`, `errored` or `downgraded_to_other` (see the outcome table above). Only claimed passes are checked. A test case without steps defines no checks, so this gate never fires for it; `evidence-floor` and the other gates still apply. Under Enforce the run becomes Incomplete.
+- **In the report:** `defined step TS004 (TEXT_ASSERT) "Check the order total"`, followed by what happened, for example `never dispatched as an assert` or `dispatched as CLICK instead of an assert`.
+- **Usual causes:** the text or element the check names changed on the page; the agent ran out of steps or stopped early; it clicked the element instead of checking it; the check service errored.
+- **Usual fix:** if the app changed on purpose, update the check in the test case's **steps**. If the app changed by mistake, it is **not the test**: report the app defect. If the check errored once, re-run.
+
+### A test step did not happen (defined-step-completeness) { #defined-step-completeness }
+
+- **What it means:** the agent reported Passed, but a step the test case defines that is not a check (a click, a fill, a navigation) was never attempted, every attempt errored, or every click changed nothing on the page. A step retried until it worked counts as done. Under Enforce the run becomes Incomplete.
+- **In the report:** `defined step TS006 "Open the shopping cart"`, followed by `never attempted`, `3 attempt(s), none of which changed the page` or `2 attempt(s), all of which errored`.
+- **Usual causes:** the flow changed and the step is no longer needed or is in a new place; a cookie banner or a dialog covers the element; the app ignores the click (a disabled button, a slow page).
+- **Usual fix:** if the flow changed on purpose, update or delete the step in the test case's **steps**, or delete all steps and generate them again. If a banner or dialog gets in the way of every test, say how to close it in the **project context** (**Always and never**). If the app ignores a valid click, it is **not the test**.
+
+### A value in the report was never checked (fabrication) { #fabrication }
+
+- **What it means:** the agent reported Passed, and its report quotes a value that nothing in the run backs: no assertion recorded it, no test input supplied it, and no screenshot reading the run verified shows it. The gate also flags a screenshot the report cites that was never attached (`artifact`), a value the report ties to a field whose own check recorded something else (`misattribution`), and a claim that two fields match when their checks recorded different values (`unsupported-match`). Navigation-only tests are exempt. Under Enforce the run becomes Incomplete.
+- **In the report:** `PASSED verdict with 2 assertion record(s) and 2 unverified value(s): "29.99", "2.40"`. The **Assertion records** line lists the same values under **Flagged report values**.
+- **Usual causes:** the test checks the total, but the report also quotes the item price and the tax; the agent read a number off the screen without a check; the report cites a screenshot by a number that does not exist.
+- **Usual fix:** add an **assertion** for every value the report should state, for example assert the item price and the tax, not only the total. If the report must not quote such values, say which results count in the test case's **description**. A `misattribution` can also be a real app defect: the app shows the value in the wrong field.
+
+### The run checked nothing (evidence-floor) { #evidence-floor }
+
+- **What it means:** the agent reported Passed after clicking and typing through the app, but no assertion passed, so the pass rests only on the agent's own words. A wait that never confirmed does not count. Tests whose goal only opens a page or signs in (it starts with "Navigate to", "Open", "Go to", "Log in", "Sign in" or "Setup" and asks to verify nothing) are exempt, and so are runs that never interacted. Under Enforce the run becomes Incomplete.
+- **In the report:** `PASSED verdict with substantive interactions and no passing assertion (0 record(s) held)`.
+- **Usual causes:** the description says what to do but not what to check; the expected result is vague, such as "the checkout works".
+- **Usual fix:** add a concrete expected result to the test case's **description** (for example: PASSES WHEN the confirmation "Order placed" is shown), or add a check step to its **steps**. For a rule that holds for every test, use **How to judge a test** in the **project context**.
+
+### Input never reached the page (undelivered-input) { #undelivered-input }
+
+- **What it means:** the agent reported Passed, but at least one key press or typed input never reached the page. Each one was sent to every candidate element, the page was re-focused, and it was sent again. Any step reported as done with that input did not happen. Under Enforce the run becomes Incomplete.
+- **In the report:** `PASSED verdict with 2 input(s) the browser never received.`
+- **Usual causes:** the keys went to a canvas, an iframe or an overlay that does not take focus; the page was still loading or covered by a dialog; a game or canvas app needs a click before it takes keys.
+- **Usual fix:** often **not the test**: re-run. If it repeats, add a step that clicks the target before the key presses to the test case's **description or steps**, or describe how the app takes focus in the **project context**. See [Test canvas apps and games](../guides/test-canvas-apps-and-games.md).
+
+### Fewer repetitions than the test asks for (iteration-shortfall) { #iteration-shortfall }
+
+- **What it means:** the test case states an explicit count of iterations, cycles, spins, rounds or repetitions (for example "play 10 rounds"), the agent reported Passed, and the run proves fewer. Only proven repetitions count: a sequence that names the action, or a numbered repetition followed by a check that changed. The agent's own count in its report is shown but not counted. Under Enforce the run becomes Incomplete.
+- **In the report:** `PASSED verdict on an explicit objective of 10 round(s) with evidence of only 3 completed`, followed by how each kind of evidence was counted.
+- **Usual causes:** the agent stopped early or ended the run with a summary; the repetitions have no check between them, so nothing proves each one.
+- **Usual fix:** in the test case's **description or steps**, keep the count and add a check after each repetition, for example "after each round, assert the round counter". If the app repeats by itself, say so in the description ("the game plays the 10 rounds automatically"); then no count is enforced.
+
+### A failure nothing in the run supports (unsupported-failure) { #unsupported-failure }
+
+- **What it means:** the agent reported Failed, but nothing recorded supports it: every assertion passed and none failed or errored, every defined step and check happened, every input arrived, any required count was met, the report quotes no unverified value and raises no issue. An issue that the run's own action record disproves is not counted. The stated reason may be a criterion the test never set. Under Enforce the run becomes Incomplete, not Passed; in Report only it stays Failed.
+- **In the report:** `FAILED claim unsupported by any recorded evidence: 4 passing assertion(s), 0 failed, 0 errored, no reported issue, no unverified values, no undelivered input`. In Enforce, the report also says `verdict claim withdrawn by integrity gate: FAILED → INCOMPLETE`.
+- **Usual causes:** the agent judged the run on something the test does not ask, such as the page it ended on; the description names an expectation that no check covers.
+- **Usual fix:** if the reason matters, add an **assertion** for it. If it does not, make the expected result in the test case's **description** explicit, or record the behaviour under **By design (not a bug)** in the **project context**.
+
+### A check was made on an element nobody identified (unproven-target) { #unproven-target }
+
+- **What it means:** the agent reported Passed, and a passing assertion was made on an element whose identity was never proven, for example one of several identical elements picked by its position. The element may be the right one; nothing showed it is. A later check of the same step on a proven element clears it, and clicks alone never trigger it. Under Enforce the run becomes Incomplete.
+- **In the report:** `PASSED verdict with 1 passing assertion(s) taken on an element whose identity was never proven: "Verify the Buy button is visible"`, followed by the element the agent used.
+- **Usual causes:** the page has several elements with the same label (one "Buy" button per product card, a hidden copy for mobile); the step names the element too loosely.
+- **Usual fix:** name the element uniquely in the test case's **description or steps**, by its section, card or nearby text ("the Buy button in the Backpack card"). Describe repeated elements in the **project context** (**Key pages**, **Stable locators**). In the app, unique accessible names or test IDs remove the guess for every test.
+
+### A check ended with an error (errored-acceptance) { #errored-acceptance }
+
+- **What it means:** the agent reported Passed, but an assertion errored before it produced a result. An errored check means unknown, not success. It covers checks the agent added itself and tests without steps, which `defined-assert-completeness` cannot see. A retry of the same check that reached a result clears it; a wait that never confirmed is not counted. Under Enforce the run becomes Incomplete.
+- **In the report:** `PASSED verdict with 1 acceptance assertion(s) that errored before producing a result: "Check the order total" (visualAssert: ...)`.
+- **Usual causes:** the check service or the network failed mid-run (a timeout); the page closed or navigated away during the check.
+- **Usual fix:** **not the test**: the test environment. Re-run. If the same check errors on every run, make it smaller or more specific in the test case's **steps**.
+
+### A claimed change in a value does not match the readings (movement-claim-conflict) { #movement-claim-conflict }
+
+- **What it means:** the agent reported Passed and claims that an amount moved ("the balance decreased by 50.00"), or the test case states it as a formula (opening balance minus a variable), but no two readings the run checked on the same field differ by that amount. It is checked only when the run read at least one field twice with different amounts. The run cannot tell who moved the value, so under Enforce it becomes Incomplete, not Failed.
+- **In the report:** `PASSED verdict with 1 claimed movement(s) no pair of asserted readings supports: ...`, followed by `Asserted readings:` and the values the checks recorded.
+- **Usual causes:** the agent submitted the action twice, for example after a slow response, so the value moved twice; the app moved a different amount (a fee, rounding); something else changed the value during the run.
+- **Usual fix:** watch the run video. If the agent submitted twice, add "submit once; if nothing happens, wait, do not submit again" to the test case's **description**, or to **Always and never** in the **project context** for every test. If the app moved the wrong amount, it is **not the test**: report the app defect.
+
+### The run's own check failed (prose-assertion-conflict) { #prose-assertion-conflict }
+
+- **What it means:** the agent's report says Passed, but an assertion the run made itself ran and failed. The report does not get to overrule it. A wait that never confirmed is not counted. Under Enforce the run becomes **Failed**; in Report only it stays Passed and is flagged.
+- **In the report:** `PASSED verdict with 1 acceptance assertion(s) that ran and failed: "Check the cart shows 2 items" (textAssert: ...)`.
+- **Usual causes:** a real app defect; the expected value in the check is out of date because the app changed on purpose; the check ran before the page updated.
+- **Usual fix:** if the app is wrong, it is **not the test**: report the app defect. If the app changed on purpose, update the expected value in the test case's **steps** (or the description, then generate the steps again). If the check ran too early, add a wait for the result before the check in the **steps**.
+
+### A visual check passed although nothing changed (observed-value-conflict) { #observed-value-conflict }
+
+- **What it means:** a visual assertion asked to confirm a change graded itself passed, but the value it recorded is the same as the reference it should differ from: the change never happened. Under Enforce the run becomes **Failed**; in Report only it stays Passed and is flagged.
+- **In the report:** `PASSED verdict with 1 visual assertion(s) that reported "passed" while their observed value matches the reference`, followed by the element and the value it observed.
+- **Usual causes:** the action before the check did not take effect (an ignored click, a failed request); the check ran before the page updated; an app defect.
+- **Usual fix:** if the action should have changed the value, it is **not the test**: check the app and re-run. If the check ran too early, add a wait before it in the test case's **steps**, and state the expected new value in the check.
+
+### The checks do not answer the test's comparison (objective-coverage) { #objective-coverage }
+
+- **What it means:** the test's goal asks for a comparison (matches, equals, changed, increased), the agent reported Passed, and a model judged that none of the assertions makes that comparison: they checked something else, such as that an element is visible, or compared with a number the agent remembered. Advisory: the verdict does not change, in either mode. Before the run stops, the same check can ask the agent for the missing assertion.
+- **In the report:** `PASSED verdict on a comparison objective ("The balance in the popup matches the account list") with 2 assertion record(s), none of which performs the comparison`, followed by the reason.
+- **Usual causes:** the comparison needs two readings and the run checked only one; the reference value came from the agent's memory, not from a check.
+- **Usual fix:** add an **assertion** for each side of the comparison, then compare the two recorded values. In the test case's **description**, name both places and the expected relation ("the balance in the popup equals the balance in the account list").
+
+### A check was made only because a guard asked for it (guard-prescribed-assertion) { #guard-prescribed-assertion }
+
+- **What it means:** one or more checks ran only because an advisory guard asked for them before the agent could stop, usually the comparison check of `objective-coverage`. A check that could not be answered from the screen (`unanswerable`) measured nothing and is left out of the verdict. A check that produced a real result (`disagreed`) counts like any other. Advisory, on any verdict: this gate itself changes nothing.
+- **In the report:** `1 acceptance check(s) were dispatched only because an advisory stop guard asked for them: visualAssert "..." (unanswerable).`, then `Advisory: this gate changes no verdict.`
+- **Usual causes:** the test's comparison was not checked, so the guard asked for it; the question named a value that was no longer on the screen.
+- **Usual fix:** add the comparison as its own **assertion**, or name it as an expected result in the test case's **description**, so the guard has nothing to ask. If the check `disagreed` and the run failed, read it like any failed check.
+
+### The report flags its own discrepancy (self-flagged-discrepancy) { #self-flagged-discrepancy }
+
+- **What it means:** the agent reported Passed, but its report contains a sentence that flags a problem: it mentions a discrepancy, says something "should be investigated", or says a value "does not match the expected" one. Advisory: the same words also describe harmless notes, so the verdict does not change, in either mode.
+- **In the report:** `PASSED report flags its own discrepancy: "The total does not match the expected amount."`, then `Advisory: the verdict is unchanged.`
+- **Usual causes:** the agent saw a real problem and still passed the run; a harmless note about the automation, such as a retried click.
+- **Usual fix:** read the sentence. If it describes the app behaving wrongly, add an **assertion** for it so the run fails on it. If it is harmless, nothing to do. To say which differences count as defects in every test, use **How to judge a test** in the **project context**.
 
 ## When a run is flagged or Incomplete
 
 A flag means the pass was not proven, not that it was wrong: the app may be fine.
 
 - Open the run report and read the **Verdict Integrity** section. It names what the run did not prove.
+- Find each gate listed under **Gates triggered** in the [Gate reference](#gates). It gives the usual causes and the usual fix.
 - If the test should check that value or step, add an assertion for it (for example, assert the item price and the tax, not only the total) and run the test again.
 - If the report lists a test-environment problem, such as a lost browser connection or an expired login session, run the test again. It says nothing about your app.
+
+## Explain or fix a flagged run with the Assistant { #assistant }
+
+Ask the **Assistant**, or your coding agent through the [Wopee.io MCP server](../guides/wopee-mcp/index.md), in plain words, for example "Why was the last checkout run flagged?" or "Propose a fix for this Incomplete run". For assistants answering a tester: say what the run could not prove in the words of the gate's heading above, and quote the value or step from the evidence. Avoid internal terms such as "shadow verdict", "integrity gate" or a bare gate ID; give the gate ID at most in brackets. Offer 1 to 3 fixes, each naming its target: the test case's description or steps, the project context, an added assertion, or not the test (the app or the test environment; re-run). When a fix edits the description of a test that has recorded steps, say that the steps keep their old wording until they are generated again, and offer **Generate steps for** that test.
 
 ## Test-environment problems are listed apart
 
