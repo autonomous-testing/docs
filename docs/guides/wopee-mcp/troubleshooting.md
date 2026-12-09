@@ -40,7 +40,7 @@ Several clients do not start a server from a project file until you allow it:
 | Cursor | The server is listed as **Disabled** | Open the server in **Customize** › **MCPs** and switch on the `.cursor/mcp.json` source |
 | Gemini CLI | The server stays disconnected | Trust the folder with `gemini trust` |
 | OpenAI Codex | The project `.codex/config.toml` is ignored | Codex reads project config only in trusted projects; trust the project, or use `~/.codex/config.toml` |
-| Copilot CLI | The project `.mcp.json` or `.github/mcp.json` is not loaded | Project config loads only in trusted folders; trust the folder |
+| Copilot CLI | The project `.mcp.json` or `.github/mcp.json` is not loaded | Project config loads only in trusted folders. Trust the folder when `copilot` asks, or add it to `trustedFolders` in `~/.copilot/config.json` (needed for `copilot -p`, which does not ask) |
 | VS Code | The server from `.mcp.json` does not start | Servers from workspace files do not start in Restricted Mode; trust the workspace |
 | Visual Studio | The `wopee` tools are not offered | The tools of a new server are disabled by default; enable them in the Copilot Chat tools picker |
 
