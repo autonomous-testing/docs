@@ -69,7 +69,7 @@ Cascade calls `wopee_fetch_test_inventory` and lists the analyses and test cases
 | Problem | Fix |
 | --- | --- |
 | The server does not appear | Check the file path for your version (Devin Desktop or older Windsurf) and that the JSON is valid, then restart |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | Devin Desktop does not see the variables. Start it from a terminal, or use `${file:...}` |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | Devin Desktop does not see the variables. Start it from a terminal, or use `${file:...}` |
 | Too many tools | Disable unused tools or servers; the limit is 100 tools in total |
 
 All error messages and their fixes: [Troubleshooting](troubleshooting.md).

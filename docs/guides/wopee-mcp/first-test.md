@@ -117,16 +117,16 @@ Test cases dispatched:
   executedTestCaseUuid: <executed-test-case-uuid>
   runName: Analysis - A001 (US001:TC001), agent, by <your e-mail> [#<run id>]
 
-IMPORTANT: These tests are RUNNING asynchronously. Do NOT report them as passed or failed.
-Tell the user their tests are running and results will be available shortly (typically 1-3 minutes).
-You will receive a follow-up notification in chat when tests complete with full results.
+IMPORTANT: These tests are RUNNING. Do NOT report them as passed or failed yet.
+Next: call wopee_wait_for_execution with suiteUuid <analysis-suite-uuid>, analysisIdentifier A001 and executedTestCaseUuids ["<executed-test-case-uuid>"]. It returns the verdicts, or "still running" before your tool-call time limit: call it again with the same input until every run has finished, then report each verdict (agentReportStatus) in this conversation without waiting for the user to ask.
+Only if your client cannot call it: poll wopee_fetch_executed_test_cases ...
 ```
 
 - The run has **started**, it has not passed. `executedTestCaseUuid` is the handle of this run.
-- The last line is meant for the assistant inside Commander. Your coding agent gets **no** notification; it has to ask for the result (step 4).
+- The `Next:` lines tell your coding agent how to get the result (step 4). It gets **no** notification. Older versions end with a line about a follow-up notification in chat, which is meant for the assistant inside Commander.
 - Each project accepts one dispatch every 10 seconds.
 
-If the dispatch is refused, the output starts with `DISPATCH FAILED — tests were NOT started.` and gives the reason. For `Usage limit reached`, see [the usage limit](troubleshooting.md#usage-limit-right-after-the-first-analysis).
+If the dispatch is refused, the output starts with `DISPATCH FAILED` and gives the reason after `Reason:`. For `Usage limit reached`, see [the usage limit](troubleshooting.md#usage-limit-right-after-the-first-analysis).
 
 ## 4. Wait for the verdict
 

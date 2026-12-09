@@ -103,7 +103,7 @@ Codex connects with a project `.codex/config.toml`, lists the tests, writes a ne
 | Problem | Fix |
 | --- | --- |
 | `codex mcp list` shows the remote server as **Not logged in** | Run `codex mcp login wopee` and allow the connection in Commander |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | With `env_vars`, the variables were not set when Codex started. Export them and restart |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | With `env_vars`, the variables were not set when Codex started. Export them and restart |
 | The project `.codex/config.toml` is ignored | Codex reads project config only in trusted projects |
 | The server does not start | Run `npx -y wopee-mcp` in a terminal to see the error. Usually Node.js is older than 20.18 |
 

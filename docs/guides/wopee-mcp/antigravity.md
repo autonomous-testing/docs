@@ -103,7 +103,7 @@ The agent calls `wopee_fetch_test_inventory` and lists the analyses and test cas
 | Problem | Fix |
 | --- | --- |
 | Gemini CLI: the server stays disconnected | Trust the folder with `gemini trust` |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | The key is missing in `env`, or the variable was not exported before start |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | The key is missing in `env`, or the variable was not exported before start |
 | Generation calls time out | Raise `timeout` (milliseconds) in the server entry; generations can take up to 5 minutes |
 
 All error messages and their fixes: [Troubleshooting](troubleshooting.md).

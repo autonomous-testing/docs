@@ -134,7 +134,7 @@ Then name the server in your prompt: "Use wopee-admin to run the login test".
 
 | Problem | Fix |
 | --- | --- |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | Claude Code was started from a shell without the variables. Export them (or `source .env` as above) and start `claude` again |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | Claude Code was started from a shell without the variables. Export them (or `source .env` as above) and start `claude` again |
 | `claude mcp list` shows **✘ Failed** | Run `npx -y wopee-mcp` in the same shell to see the error. Usually Node.js is older than 20.18 or `npx` is not on the `PATH` |
 | `/mcp` shows `wopee` as needing authentication | The remote server is not signed in yet. Select `wopee`, **Authenticate** and approve in the browser |
 | Connected to the wrong project, or no tools that run tests | Disconnect it under **More** › **Settings** › **MCP Connections**, then authenticate again in `/mcp` with the right project and **Read and write** |

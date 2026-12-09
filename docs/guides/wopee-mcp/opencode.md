@@ -102,7 +102,7 @@ OpenCode gets the Wopee.io MCP server as its testing agent, from the setup to a 
 | Problem | Fix |
 | --- | --- |
 | The config is rejected | `command` must be an array (`["npx", "-y", "wopee-mcp"]`), not a string, and variables go under `environment`, not `env` |
-| `[AUTH_ERROR] WOPEE_API_KEY or WOPEE_AUTH_TOKEN must be set` | The variables were not exported in the shell that started `opencode` |
+| `Wopee.io is not connected: no WOPEE_API_KEY ...` | The variables were not exported in the shell that started `opencode` |
 | Tool calls time out | OpenCode waits 30 seconds per call by default. Long generations can take minutes: set `"timeout": 300000` in the `wopee` entry, or ask for `async: true` generation |
 | `mcp list` shows `wopee` connected, but the chat does not answer | OpenCode has no working model. Pick one with `/models`; the free OpenCode models work |
 | The server takes too much context | Set `"enabled": false` when you do not need it, and enable it per project |
