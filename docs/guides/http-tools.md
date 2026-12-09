@@ -58,7 +58,7 @@ Two extra options in **Options JSON** keep a value from the response under a nam
 | `captureHeaders` with `set-cookie:<cookie>` | The value of one cookie | `{"set-cookie:session": "SESSION"}` |
 | `captureBody` | A field of a JSON body, by its dotted path | `{"data.token": "ACCESS_TOKEN"}` |
 
-Later steps of the same run use the value as `${AUTH_TOKEN}`: in a header of the next request, in an **Add cookie** step, in a field or in an address. The agent learns only the name and the length of the value, never the value.
+Later steps of the same run use the value as `${AUTH_TOKEN}`: in a header of the next request, in an **Add cookie** step, in a field or in an address. The agent learns the name and the length of the value, not the value itself. A captured value shorter than four characters is not masked in the response text the step shows.
 
 A capture name is written in capitals, digits and underscores, starts with a letter and is 2 to 41 characters long. It must differ from the names of your variables.
 

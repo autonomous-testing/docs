@@ -83,7 +83,7 @@ The bad example is a click list that breaks on the next UI change, and "it works
 
 Never type a password, token or card number into any of the three fields. The text can be copied into the generated tests, and the tests are stored in your project's repository.
 
-Add the value as a variable under **More** › **Settings** › **Environment Variables** and write its name instead, for example `${TESTING_PASSWORD}`. The agent receives the name, never the value. See [Add a test account](../first-green-test/test-behind-a-login.md#add-a-test-account) and [Variables](../concepts/intent-and-scripted-tests.md#variables).
+Add the value as a variable under **More** › **Settings** › **Environment Variables** and write its name instead, for example `${TESTING_PASSWORD}`. The agent receives the name, not the stored value. See [Add a test account](../first-green-test/test-behind-a-login.md#add-a-test-account) and [Variables](../concepts/intent-and-scripted-tests.md#variables).
 
 ## Rules that hold in every field { #rules }
 

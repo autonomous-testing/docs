@@ -36,7 +36,7 @@ _Also called: requirements, supported apps, prerequisites, can Wopee.io test my 
 
 | Requirement | Detail | Source |
 | --- | --- | --- |
-| A web app with a full web address | The project URL includes `https://` | [Starting URL is not valid.](../troubleshooting/commander.md#starting-url-not-valid) |
+| A web app with a full web address | The project URL starts with `http://` or `https://` (HTTPS recommended) | [Starting URL is not valid.](../troubleshooting/commander.md#starting-url-not-valid) |
 | Reachable from the internet | `localhost`, private addresses and names that resolve only inside your network do not work from the cloud. Use a deployed URL, a tunnel, an IP allowlist or your own runner | [Can the agent reach your app?](../guides/test-localhost.md#check-from-outside) |
 | No wall in front of the app | Deployment protection, bot checks, CAPTCHA and basic auth need a setting or test keys | [Vercel and Netlify](../guides/test-localhost.md#vercel-netlify-protection), [Cloudflare and CAPTCHA](../guides/test-localhost.md#cloudflare-captcha), [Basic auth](../guides/test-localhost.md#basic-auth) |
 | The app itself, not an API host or a store page | The agent needs pages to open | [An API host](../guides/test-localhost.md#api-host), [A store page](../guides/test-localhost.md#store-page) |

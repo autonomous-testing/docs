@@ -198,7 +198,7 @@ Create a test account in your local app and give it to the agent as variables:
 - **For one analysis:** in **Variables & Knowledge**, click **Edit** next to the variables and fill in `TESTING_USERNAME` and `TESTING_PASSWORD`.
 - **For the whole project:** go to **More** › **Settings** › **Environment Variables**.
 
-The agent receives the names of the variables, never their values. Details: [Variables](../concepts/intent-and-scripted-tests.md#variables). Tell the agent about the app itself in the [project context](project-context.md).
+The agent receives the names of the variables, not their stored values. Details: [Variables](../concepts/intent-and-scripted-tests.md#variables). Tell the agent about the app itself in the [project context](project-context.md).
 
 ## Keep the tunnel up for the whole job
 
