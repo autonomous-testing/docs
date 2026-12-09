@@ -2,7 +2,7 @@
 title: Prompt library for the Wopee.io MCP server
 description: "Copy-and-paste prompts for the Wopee.io MCP server: list your tests, run a test and get the verdict, generate tests from an app or a spec, file a failed run as a GitHub issue, check screenshots, and ten prompts for testers and test managers."
 type: How-to
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 # Prompt library
@@ -74,6 +74,36 @@ I fixed the cart discount bug and it is deployed to staging. Find the Wopee.io t
 ```
 
 Tools: `wopee_fetch_test_inventory` → `wopee_dispatch_agent` (after your OK) → `wopee_wait_for_execution`, called again until every verdict is in. This and two more end-to-end flows (spec to tests, failed tests to issues), with the checkpoints where you decide: [Let a coding agent drive Wopee.io](agent-workflows.md).
+
+## Analyse a failed run { #analyse-a-failed-run }
+
+Three prompts for a red result. The parts about the log and the trace need the GitHub CLI `gh`, signed in to the host of the project's repository. Setup, where the run ID comes from and headed runs without a GitHub Actions run: [Analyse a run with an AI assistant](../debug-a-run.md#ai-assistant). Replace the parts in `< >`.
+
+**Why did this run fail?**
+
+```text
+Why did this Wopee.io run fail? Test: <US003:TC002>. GitHub Actions run: <the Open GitHub Actions run link>.
+Read the run's full report with the Wopee.io MCP tools. Then read its log with gh run view --log, and download its trace with gh run download -p "trace-*".
+Tell me in plain words at which step it went wrong, what the page, the network requests and the console showed there, and whether it looks like a bug in the app or a problem with the test.
+```
+
+**Group this week's failures by cause**
+
+```text
+Group this week's failed Wopee.io runs by cause. Read the runs of every analysis, not only the 20 newest runs.
+For each group, list the tests and the number of runs, quote the error or the failing step from one report, and say whether it looks like a bug in the app, a test problem or no result (access or the test environment).
+For a group whose reports do not name the cause, read the log of one of its runs with gh run view --log. The project's repository: <owner/repo>.
+```
+
+**Compare a passing and a failing run of the same test**
+
+```text
+Compare the last passing and the last failing Wopee.io run of <US003:TC002>. Read both full reports with the Wopee.io MCP tools and find the first step where they differ.
+Then find both GitHub Actions runs in <owner/repo>: each run's title ends with [# and the first 8 characters of its executedTestCaseUuid. Read both logs with gh run view --log and compare them around that step.
+Tell me what changed: the app, the test data, the timing or the test itself.
+```
+
+Tools: `wopee_fetch_recent_executions` or `wopee_fetch_analysis_suites` → `wopee_fetch_executed_test_cases` (full reports) → `gh run list`, `gh run view --log` and `gh run download`. Read-only.
 
 ## Point the tests at another environment
 
