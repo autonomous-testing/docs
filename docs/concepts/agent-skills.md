@@ -2,7 +2,7 @@
 title: Agent Skills and Run Queue
 description: "How Wopee.io Agent Skills work: SKILL.md files in the project repository, how the agent loads them, the Off, Read-only and Auto-update modes, and how the Sequential and Parallel Run Queue and Stop queue on failure interact with them."
 type: Concept
-updated: 8 December 2026
+updated: 13 December 2026
 ---
 
 # Agent Skills and Run Queue
@@ -148,7 +148,7 @@ description: "Booking page date range picker (Check-in and Check-out fields). Us
 
 Skills are files in the project's GitHub repository, on its default branch.
 
-Each agent project has its own repository. Open it with **Repo** in the **More** menu. To add or edit skills you need push access to that repository. Project members get push access through the project's GitHub team after they accept the invitation with **GitHub Invite** in the user menu. If you still cannot push, ask [help@wopee.io](mailto:help@wopee.io).
+Each agent project has its own repository. Open it with **Repo** in the **More** menu. To add or edit skills you need push access to that repository. Project members get push access through the project's GitHub team. How to join it, and what to do when GitHub shows 404: [Get access to the project repository](../ai-agent.md#repository-access). If you still cannot push, ask [help@wopee.io](mailto:help@wopee.io).
 
 ```text
 wopee/

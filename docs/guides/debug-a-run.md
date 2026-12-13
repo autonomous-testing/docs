@@ -2,7 +2,7 @@
 title: Read a run and debug a failure
 description: "Read a Wopee.io test run: Report, Steps, Playwright report, the full log and the Playwright trace, why the report and the log count steps differently, bug or test problem, analyse a run with an AI assistant, the Wopee.io MCP server and gh, and how to get help."
 type: How-to
-updated: 9 December 2026
+updated: 13 December 2026
 ---
 
 # Read a run and debug a failure
@@ -68,7 +68,7 @@ Click **Logs**. It is greyed out until the run has a log. While the run is going
 
 - **Copy** copies the log, for example to give it to your coding agent.
 - **Refresh** loads it again. GitHub publishes a log a moment after the run ends, so a log that is not there yet usually is after a refresh.
-- A very long log shows only its last part, and **Copy** reads **Copy (truncated)**. For the whole log, hover **Logs ▾** and click **Open GitHub Actions run**. It opens the run in the project's GitHub repository, where you can read and download the complete log. You need access to that repository: accept the GitHub invitation Wopee.io sent you. A headed run usually runs on Wopee.io's own runners instead of GitHub Actions. It has no **Open GitHub Actions run**, and only the last part of its log is kept.
+- A very long log shows only its last part, and **Copy** reads **Copy (truncated)**. For the whole log, hover **Logs ▾** and click **Open GitHub Actions run**. It opens the run in the project's GitHub repository, where you can read and download the complete log. You need access to that repository: see [Get access to the project repository](../ai-agent.md#repository-access). A headed run usually runs on Wopee.io's own runners instead of GitHub Actions. It has no **Open GitHub Actions run**, and only the last part of its log is kept.
 
 ![The Logs menu open on a run: Open GitHub Actions run, Download trace with its size and the date it is kept until, and Open Trace Viewer](../img/guides/debug-a-run/logs-menu.webp){ width="784" height="318" loading="lazy" }
 
