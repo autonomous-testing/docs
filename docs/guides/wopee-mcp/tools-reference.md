@@ -2,7 +2,7 @@
 title: Wopee.io MCP server tools reference
 description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, whether it reads or writes, how long it takes, which connection offers it, the visual check statuses and the three built-in MCP prompts."
 type: Reference
-updated: 8 December 2026
+updated: 15 December 2026
 ---
 
 # Tools reference
@@ -18,9 +18,9 @@ A coding agent with a project key (the local server) gets 19 tools: every tool b
 | `wopee_create_blank_suite` | Creates an empty analysis suite for tests you write or generate yourself | write | seconds |
 | `wopee_dispatch_analysis` | Creates a suite and starts the crawl that explores the app and generates tests. Optional instructions, variables, rerun of an existing analysis | write | **async**, minutes |
 | `wopee_dispatch_agent` | Starts the testing agent on chosen test cases of an analysis. Returns run handles, not results | write | **async**, minutes |
-| `wopee_wait_for_execution` | Waits for runs started by `wopee_dispatch_agent` and returns their verdicts. Returns "still running" after its timeout (50 s by default, 200 s at most), and the agent calls it again | read | up to 200 s per call |
-| `wopee_fetch_recent_executions` | The 20 newest runs in the project with verdict or status and a short report | read | seconds |
-| `wopee_fetch_executed_test_cases` | Full results of the runs of one analysis, with the agent's report | read | seconds |
+| `wopee_wait_for_execution` | Waits for runs started by `wopee_dispatch_agent` and returns their verdicts, with [run and screenshot links](#run-and-screenshot-links). Returns "still running" after its timeout (50 s by default, 200 s at most), and the agent calls it again | read | up to 200 s per call |
+| `wopee_fetch_recent_executions` | The 20 newest runs in the project with verdict or status, a short report and [run and screenshot links](#run-and-screenshot-links) | read | seconds |
+| `wopee_fetch_executed_test_cases` | Full results of the runs of one analysis, with the agent's report and [run and screenshot links](#run-and-screenshot-links) | read | seconds |
 | `wopee_fetch_artifact` | Reads `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES`, `PLAYWRIGHT_CODE` or `PROJECT_CONTEXT` | read | seconds |
 | `wopee_update_artifact` | Replaces one of those artifacts with content from the agent (whole file, not a patch) | write | seconds |
 | `wopee_generate_artifact` | Generates app context, user stories, test cases or steps with Wopee.io's AI | write | up to 5 min; `async: true` for large `TEST_CASES` |
@@ -40,6 +40,27 @@ A coding agent with a project key (the local server) gets 19 tools: every tool b
 !!! warning "Generations that replace your tests"
 
     `USER_STORIES_WITH_TEST_CASES` rebuilds every user story and test case of the suite, `TEST_CASE_STEPS` regenerates steps, and `TEST_CASES` with `mode: CREATE` replaces test cases and their run history. Use them on an existing suite only when you mean it. `TEST_CASES` defaults to `UPDATE` from version 1.32.0; older versions defaulted to `CREATE`.
+
+## Run and screenshot links
+
+`wopee_wait_for_execution`, `wopee_fetch_recent_executions` and `wopee_fetch_executed_test_cases` add links to the runs they return (up to 20 per call, see below), so the agent can show a result outside Commander: on a ticket, in a pull request or in a chat.
+
+| Field | What it is | Who can open it |
+| --- | --- | --- |
+| `runUrl` | The run in Commander, at the failing step when a direct step link is available | A member of the project, signed in to Commander |
+| `failingStep` | The step the run failed on (`name`, `source`). Only on a run that did not pass | Not a link |
+| `screenshotUrl` | A JPEG of the failing step, or of the last screen the run reached (a passed run, or a failing step with no screenshot of its own). Only on a finished run, and absent when the run recorded no screenshot | Anyone with the link, with no login, until `screenshotExpiresAt` |
+| `screenshotExpiresAt` | When the screenshot link stops working | Not a link |
+| `screenshotCaption` | A short description of what the screenshot shows, when there is one | Not a link |
+
+- **One hour by default.** A screenshot link works for 1 hour and then returns 404; `screenshotExpiresAt` says exactly when. A dedicated or self-hosted instance can set another lifetime or turn the screenshot links off; `runUrl` stays. Ask the agent to read the results again for a fresh link.
+- **Treat the link like the picture.** Anyone who gets the link can open the picture until it expires, and a single link cannot be withdrawn earlier (turning the screenshot links off on the instance stops all of them). A copy that was downloaded or uploaded elsewhere stays after the link expires.
+- **Attach the picture, not the link.** The link is a direct file URL with no redirect. Use an attachment operation that copies the file into the tracker; where the tracker only stores the URL, the agent downloads the picture and uploads the file. [Test a Jira ticket](issue-trackers/jira.md) shows the tested way. A bare screenshot link pasted into a comment stops working when it expires; `runUrl` is the link that lasts.
+- **What a screenshot shows.** It can show data of the app under test. Post it only where the run's result belongs.
+- **One run per link.** A link shows one run's screenshot and cannot be changed to show another.
+- **At most 20 runs per call get links:** the newest finished ones. For the links of one older run, pass its `executedTestCaseUuid`, with the suite it belongs to, to `wopee_fetch_executed_test_cases`.
+- **Text or JSON.** `wopee_wait_for_execution` and `wopee_fetch_executed_test_cases` return the fields above as JSON inside their answer. `wopee_fetch_recent_executions` prints the same links as text lines, with the failing step's name and the expiry time.
+- **Versions.** The links came with `wopee-mcp` 1.46.0; use 1.46.1 or newer when the agent waits for runs, because it fixes waiting for queued runs. A remote (OAuth) connection has nothing to upgrade. The instance has to offer the links: with an older instance the three tools answer as before, without them.
 
 ## Visual check statuses
 
