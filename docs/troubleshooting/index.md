@@ -1,8 +1,8 @@
 ---
 title: "Troubleshooting: find your symptom"
-description: "Find the Wopee.io message or symptom you see and jump to its fix: new project and first analysis, runs and test plans, traces and logs, reaching your app, MCP and coding agents, visual testing SDKs, limits."
+description: "Find the Wopee.io message or symptom you see and jump to its fix: new project and first analysis, runs and test plans, traces and logs, the project repository on GitHub, reaching your app, MCP and coding agents, visual testing SDKs, limits."
 type: Reference
-updated: 9 December 2026
+updated: 13 December 2026
 ---
 
 # Troubleshooting: find your symptom
@@ -110,6 +110,18 @@ _Also called: no log, no trace, step numbers don't match, Trace Viewer._
 | The report has a **Verdict Integrity** section that flags the run | [When a run is flagged or Incomplete](../concepts/verdict-integrity.md#when-a-run-is-flagged-or-incomplete) |
 | The report has a **Test environment (not the application)** section | [Test-environment problems are listed apart](../concepts/verdict-integrity.md#test-environment-problems-are-listed-apart) |
 | There is no **Create GitHub issue** on a failed run | [The run panel](../guides/debug-a-run.md#the-run-panel) |
+
+## The project repository on GitHub { #project-repository }
+
+_Also called: repo, GitHub invitation, GitHub team, access denied, Repository not found, cannot push._
+
+| What you see | Where it is explained |
+| --- | --- |
+| GitHub shows a 404 page for the project repository, or `git clone` says `Repository not found` | [The repository shows 404](../ai-agent.md#repository-404) |
+| No GitHub invitation arrived for a new project | [Get access to the project repository](../ai-agent.md#repository-access) |
+| **GitHub Invite** opens GitHub, and there is nothing to accept | [Get access to the project repository](../ai-agent.md#repository-access) |
+| **Connect GitHub Account**, **Repository access pending** or **No repository access** after **More** › **Repo** | [Check your access](../ai-agent.md#check-repository-access) |
+| **No GitHub linked**, **Not on team** or **Sync failed** in **Users** | [Check your access](../ai-agent.md#check-repository-access) |
 
 ## Reaching your app (localhost, firewalls) { #reaching-your-app }
 

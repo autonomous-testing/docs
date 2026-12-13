@@ -2,7 +2,7 @@
 title: Customize the project's GitHub Actions workflow
 description: "Add your own steps to the GitHub Actions workflow that runs the Wopee.io testing agent: agent.yml and repository_dispatch, the client_payload and the variables of each run, reading a variable in your step, what is safe to edit, a Slack or Teams message when a run ends, and scheduled runs."
 type: How-to
-updated: 9 December 2026
+updated: 13 December 2026
 ---
 
 # Customize the project's GitHub Actions workflow
@@ -21,7 +21,7 @@ This page covers the repository and its workflow files, how Wopee.io starts a ru
 
 _Also called: project repo, pw repository, agent.yml, workflow file, GitHub Actions, CI of the project._
 
-Wopee.io creates the repository when you create an agent project. It is named `pw-` followed by the project UUID, and it is a copy of Wopee.io's Playwright template. If you linked an existing repository when you created the project, that repository is used instead. Open it with **Repo** in the Commander **More** menu. To push to it, accept the project's GitHub invitation with **GitHub Invite** in the user menu.
+Wopee.io creates the repository when you create an agent project. It is named `pw-` followed by the project UUID, and it is a copy of Wopee.io's Playwright template. If you linked an existing repository when you created the project, that repository is used instead. Open it with **Repo** in the Commander **More** menu. To push to it, you need to be on the project's GitHub team: see [Get access to the project repository](../ai-agent.md#repository-access).
 
 | File                           | Workflow `name:`               | Started for                                                | What it runs                                    |
 | ------------------------------ | ------------------------------ | ---------------------------------------------------------- | ----------------------------------------------- |

@@ -2,7 +2,7 @@
 title: "Files in tests: upload and download"
 description: "Test file upload and download in Wopee.io: where test files live (the data folder of the project repository), the Upload file step, naming a file in a test description, and what the agent can check about a downloaded file."
 type: How-to
-updated: 8 December 2026
+updated: 13 December 2026
 ---
 
 # Files in tests: upload and download
@@ -12,7 +12,7 @@ Many apps let users attach a file or export one. This page shows how a Wopee.io 
 ## Before you start
 
 - You have a project in [Commander](https://cmd.wopee.io/login) with at least one analysis.
-- You have access to the project's GitHub repository. Accept the GitHub invitation Wopee.io sent you.
+- You have access to the project's GitHub repository. See [Get access to the project repository](../ai-agent.md#repository-access).
 - The files are safe to share with everyone who can read that repository. Do not use real customer documents.
 
 ## Where test files live { #where-files-live }

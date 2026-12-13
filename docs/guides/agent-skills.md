@@ -2,7 +2,7 @@
 title: "Agent Skills: good practices"
 description: "Choose the right Wopee.io Agent Skills mode and Run Queue per project stage, write and curate SKILL.md files, review the agent's commits in Git, measure whether skills help, and fix common problems."
 type: How-to
-updated: 8 December 2026
+updated: 13 December 2026
 ---
 
 # Agent Skills: good practices
@@ -68,7 +68,7 @@ Start with hand-written skills. You know things the agent cannot discover, and i
 2. For each problem, add or extend one skill in `wopee/skills/<name>/SKILL.md` and commit it to the default branch.
 3. Run the affected tests again on **Read-only**. In the run's logs, check that the skill appears in `[SKILLS] Loaded ... valid skill(s)` and that the agent now gets the step right. If your catalog is larger than the preload budget, also check that the skill appears in the `Skills used:` line (with a small catalog every skill is always listed).
 
-Open the repository with **Repo** in the Commander **More** menu, or clone it. To push, you need to have accepted the project's GitHub invitation (see [Where skills live](../concepts/agent-skills.md#where-skills-live)).
+Open the repository with **Repo** in the Commander **More** menu, or clone it. To push, you need to be on the project's GitHub team: see [Get access to the project repository](../ai-agent.md#repository-access).
 
 ### Structure
 

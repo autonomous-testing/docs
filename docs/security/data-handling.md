@@ -2,7 +2,7 @@
 title: Security and data handling
 description: "What Wopee.io accesses when it tests your app, where tests and results are kept, data residency and deletion, AI models and training, bring your own LLM account, test credentials, API keys, roles, MCP access, network paths and compliance status."
 type: Reference
-updated: 8 December 2026
+updated: 13 December 2026
 ---
 
 # Security and data handling
@@ -47,7 +47,7 @@ _Also called: data flow, data inventory, what is stored where._
 | Files a test downloads                                                    | The run's results in Commander.                                                                    |
 | Prompts and page content sent to the model during a run                   | The LLM provider: Wopee.io's, or your own account if you set one.                                  |
 
-Every project gets its own GitHub repository, and GitHub invites you to the organization that holds it. Open the repository with **Repo** in the **More** menu. See [Your tests in your repository](../ai-agent.md#9-your-tests-in-your-repository).
+Every project gets its own private GitHub repository. Project members get access through the project's GitHub team: see [Get access to the project repository](../ai-agent.md#repository-access). Open the repository with **Repo** in the **More** menu. See [Your tests in your repository](../ai-agent.md#9-your-tests-in-your-repository).
 
 ## Data residency, isolation and deletion { #residency-and-deletion }
 
