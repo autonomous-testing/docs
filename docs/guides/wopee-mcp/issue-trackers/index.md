@@ -139,7 +139,7 @@ More: [How test runs work](../index.md#how-test-runs-work).
 
 ## Run and screenshot links
 
-Each finished run comes back with links the agent can use outside Commander. All fields: [Tools reference](../tools-reference.md).
+Each finished run comes back with links the agent can use outside Commander. All fields: [Tools reference](../tools-reference.md#run-and-screenshot-links).
 
 | Field | What it is | Use it for |
 | --- | --- | --- |
