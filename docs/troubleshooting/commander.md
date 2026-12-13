@@ -1,8 +1,8 @@
 ---
 title: Troubleshooting Commander
-description: Fix the messages Wopee.io Commander shows on a new project and a first analysis - the app returned an error or is not reachable, private network, we couldn't check your app's URL, project limit, waiting for a live browser session, agent needs your input, crawling failed, ran out of time, login failed, stopped before it could report, step limit, content policy.
+description: Fix the messages Wopee.io Commander shows on a new project and a first analysis - the app returned an error or is not reachable, private network, we couldn't check your app's URL, project limit, waiting for a live browser session, agent needs your input, crawling failed, ran out of time, login failed, stopped before it could report, step limit, content policy, and which version you are on (About Wopee.io Commander, Copy diagnostics).
 type: How-to
-updated: 30 November 2026
+updated: 13 December 2026
 ---
 
 # Troubleshooting Commander
@@ -339,8 +339,20 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 
 **Fix:** click create again. If it keeps failing, send the time and your app's URL to [help@wopee.io](mailto:help@wopee.io).
 
+## Which version am I on? { #which-version }
+
+**Also called:** Commander version, API version, build, release, About, diagnostics.
+
+Click **?** (Help) in the header. The Commander version is under **About Wopee.io Commander**, for example _v4.31.1 · Cloud · Production_. Click **About Wopee.io Commander** for the details. The dialog shows:
+
+- **Instance**: where you are signed in, for example _Cloud · Production · cmd.wopee.io_.
+- **Commander**: the version of the web app, its build and its date, for example _v4.31.1 · build 1bd412d · 13 Dec 2026_.
+- **API**: the version of the Wopee.io API, with its build and date.
+
+Quote these versions when you report a problem. **Copy diagnostics** copies them together with the page you are on, the project, your user ID, your browser, the window size, the theme and the time, ready to paste into your message. It never copies your e-mail. **What's new in v4.31** (named after your version) opens the changelog.
+
 ## Still stuck?
 
 For a test run that failed or stopped, see [Read a run and debug a failure](../guides/debug-a-run.md).
 
-Write to [help@wopee.io](mailto:help@wopee.io) with the message you see, the project name and the time, or ask in the [Community Q&A](https://github.com/orgs/Wopee-io/discussions/categories/q-a).
+Write to [help@wopee.io](mailto:help@wopee.io) with the message you see, the project name and the time, or ask in the [Community Q&A](https://github.com/orgs/Wopee-io/discussions/categories/q-a). Paste the text from **Copy diagnostics** too: see [Which version am I on?](#which-version)

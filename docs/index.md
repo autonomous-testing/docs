@@ -119,7 +119,7 @@ Visual checks inside the tests you already have.
 
 </div>
 
-What's new: see the [changelog](https://wopee.io/changelog/){: target="\_blank"}.
+What's new: see the [changelog](https://wopee.io/changelog/){: target="\_blank"}. Which version you are on: [About Wopee.io Commander](troubleshooting/commander.md#which-version).
 { .wo-small }
 
 Limited support also exists for mobile apps, PDFs, desktop apps and images your application generates. [Contact us](mailto:help@wopee.io) for details.
