@@ -222,7 +222,7 @@ or the test is wrong, and point me to the step where it went wrong.
 
 With the [Wopee.io MCP server](wopee-mcp/index.md) set up, your coding agent can read the run itself: `wopee_fetch_recent_executions` finds the failed run, and `wopee_fetch_executed_test_cases` returns its full report. Set it up with `npx -y @wopee-io/init@latest`: see [Set up Wopee.io with your coding agent](../agent-setup/index.md). Prompts that also read the log and the trace: [Analyse a run with an AI assistant](#ai-assistant).
 
-**Our team.** Write to [help@wopee.io](mailto:help@wopee.io) with the link to the run. Copy it from your browser's address bar while the run is open.
+**Our team.** Write to [help@wopee.io](mailto:help@wopee.io) with the link to the run. Copy it from your browser's address bar while the run is open. Add the Commander and API versions from **?** › **About Wopee.io Commander**, or paste the text from its **Copy diagnostics**: see [Which version am I on?](../troubleshooting/commander.md#which-version)
 
 ## Related topics
 
