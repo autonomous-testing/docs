@@ -92,7 +92,7 @@ Expected Result: Message is sent successfully and is visible in outbox
 
 ## Artifact Mapping Table
 
-Wopee.io has no Jira or Figma connector. Paste stories and documents into Commander as text, and upload designs as exported images.
+Wopee.io has no Jira or Figma connector. Paste stories and documents into Commander as text, and upload designs as exported images. A coding agent with the Atlassian and Wopee.io MCP servers can read a Jira story and test it for you: [Test a Jira ticket](../guides/wopee-mcp/issue-trackers/jira.md).
 
 | Artifact Type        | What Wopee.io Extracts                                    | Affects User Stories        | Affects Tests                  |
 | -------------------- | --------------------------------------------------------- | --------------------------- | ------------------------------ |
