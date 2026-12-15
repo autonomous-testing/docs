@@ -388,6 +388,7 @@ Yes, with one server entry per project, see [Several projects](#several-projects
 - [Your first test from your coding agent](first-test.md): from the first question to a verdict, with sample outputs
 - [Prompt library](prompt-library.md): prompts to paste, with the tools each one calls
 - [Let a coding agent drive Wopee.io](agent-workflows.md): three end-to-end flows with their checkpoints: spec to tests, bug fix to retest, failed tests to issues
+- [Issue trackers](issue-trackers/index.md): test a ticket and post the verdict back on it, with the recipe for [Jira](issue-trackers/jira.md)
 - [Tools reference](tools-reference.md): every tool, the visual check statuses and the MCP prompts
 - [Quickstart](../../ai-agent.md): create a project and run the first analysis in Commander
 - [Project context](../project-context.md): project-wide context for the test generator and the testing agent
