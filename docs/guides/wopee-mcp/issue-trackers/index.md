@@ -2,7 +2,7 @@
 title: Test a ticket from your issue tracker with Wopee.io
 description: "Let a coding agent read a ticket from your issue tracker, test its acceptance criteria with the Wopee.io MCP server and post the verdict back: prerequisites, the prompt, the tools in order, the comment template, labels and statuses, re-runs by ticket key, troubleshooting."
 type: How-to
-updated: 15 December 2026
+updated: 17 December 2026
 ---
 
 # Issue trackers
@@ -14,7 +14,7 @@ This page is the recipe that holds for every tracker. Each tracker has its own p
 | Tracker | Recipe |
 | --- | --- |
 | Jira | [Test a Jira ticket](jira.md) |
-| GitHub | Planned. Today `wopee_create_github_issue` files a failed run as an issue, see the [Prompt library](../prompt-library.md#file-a-failed-run-as-a-github-issue) |
+| GitHub | [Test a GitHub issue](github-issues.md) |
 | Azure Boards | Planned |
 | GitLab | Planned |
 | Linear | Planned |
