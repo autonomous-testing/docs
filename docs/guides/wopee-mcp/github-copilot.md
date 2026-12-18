@@ -153,7 +153,7 @@ If you cannot find the tools in the UI, ask Copilot in the chat. Copilot answers
 List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
 ```
 
-With the local server, Copilot lists 19 tools whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
+With the local server, Copilot lists 20 tools whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
 
 A list is not a call. To check that the tools reach your project, ask:
 
