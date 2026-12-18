@@ -2,7 +2,7 @@
 title: Test a Jira ticket with Wopee.io and the Atlassian MCP server
 description: "Let Claude Code, Cursor or Codex read a Jira work item through the Atlassian MCP server (v2), test its acceptance criteria with the Wopee.io MCP server and post the verdict back: comment, screenshots, label and status. v2 URL, tools=all, sign-in options, Jira Service Management, IP allowlists, Data Center."
 type: How-to
-updated: 15 December 2026
+updated: 18 December 2026
 ---
 
 # Test a Jira ticket
@@ -10,6 +10,8 @@ updated: 15 December 2026
 Ask your coding agent to test a Jira work item. It reads the acceptance criteria through the Atlassian MCP server, runs one Wopee.io test per criterion in a real browser, and posts the verdict on the same work item: a results comment, the screenshots, a label and a status.
 
 This page follows the [recipe for every tracker](index.md) and adds what is specific to Jira. It covers Jira Cloud. For Jira Data Center see [Jira Data Center](#jira-data-center).
+
+Prefer to watch first? [Test Jira issues with AI: Claude Code + Wopee.io MCP](https://youtu.be/L0QHaeMGdz8){: target="\_blank"} (8:47) shows the whole loop.
 
 Atlassian facts and tool names on this page were checked against Atlassian's documentation on 15 Dec 2026. Atlassian changes them often, so follow the links when something does not match.
 
