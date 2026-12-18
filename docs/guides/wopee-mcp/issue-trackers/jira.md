@@ -11,7 +11,7 @@ Ask your coding agent to test a Jira work item. It reads the acceptance criteria
 
 This page follows the [recipe for every tracker](index.md) and adds what is specific to Jira. It covers Jira Cloud. For Jira Data Center see [Jira Data Center](#jira-data-center).
 
-Prefer to watch first? [Test Jira issues with AI: Claude Code + Wopee.io MCP](https://youtu.be/L0QHaeMGdz8){: target="\_blank"} (8:47) shows the whole loop.
+Prefer to watch first? [Test Jira issues with AI: Claude Code + Wopee.io MCP](https://youtu.be/L0QHaeMGdz8?utm_source=docs&utm_medium=referral&utm_campaign=integrations-ticketing&utm_content=jira-docs-video){: target="\_blank"} (8:47) shows the whole loop.
 
 Atlassian facts and tool names on this page were checked against Atlassian's documentation on 15 Dec 2026. Atlassian changes them often, so follow the links when something does not match.
 
