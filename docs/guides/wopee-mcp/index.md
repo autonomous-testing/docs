@@ -1,6 +1,6 @@
 ---
 title: Wopee.io MCP server for AI coding agents
-description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 19 tools, limits.
+description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 20 tools, limits.
 type: How-to
 updated: 9 December 2026
 ---
@@ -243,7 +243,7 @@ One server entry works with one project. To use several projects, add one entry 
 ## Verify the connection
 
 1. Check that your agent lists the server as connected: `/mcp` in Claude Code, Copilot CLI, Codex and Gemini CLI; **Chat: Open Customizations** › **MCP Servers** or **MCP: List Servers** in VS Code; **Customize** › **MCPs** in Cursor; `opencode mcp list` in OpenCode. Each agent's guide has the exact place.
-2. Check that it shows **19 tools** starting with `wopee_` (16 with the [remote server](#remote-server-oauth)).
+2. Check that it shows **20 tools** starting with `wopee_` (16 with the [remote server](#remote-server-oauth)).
 3. Ask a read-only question: "List my Wopee.io analysis suites". You get the suites of your project with their identifiers (`A001`, `A002`, ...) and status.
 
 If the tools load but every answer contains an error such as `[AUTH_ERROR]`, see [Troubleshooting](troubleshooting.md). The server returns errors as normal text, so the client may show the call as successful.
@@ -270,7 +270,7 @@ See the [Prompt library](prompt-library.md).
 
 ## Tools reference
 
-A coding agent with a project key (the local server) gets 19 tools. The [remote server](#remote-server-oauth) with **Read and write** gets 16, and a **Read only** connection gets the 9 that read. The server also ships three MCP prompts.
+A coding agent with a project key (the local server) gets 20 tools. The [remote server](#remote-server-oauth) with **Read and write** gets 16, and a **Read only** connection gets the 9 that read. The server also ships three MCP prompts.
 
 Every tool with its access and timing: [Tools reference](tools-reference.md). The same page has the [visual check statuses](tools-reference.md#visual-check-statuses){ #visual-check-statuses } and the three [MCP prompts](tools-reference.md#prompts){ #prompts }.
 
@@ -329,7 +329,7 @@ Every error message and its fix, and the setup problems (the server not visible 
 
 ### What is the Wopee.io MCP server?
 
-An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the official MCP Registry as `io.github.Wopee-io/wopee-mcp`. It gives AI coding agents 19 tools to explore a web app, generate tests, run them with Wopee.io's testing agent in the cloud, read verdicts, file GitHub issues and check screenshots against their visual baselines. Source: [github.com/Wopee-io/wopee-mcp](https://github.com/Wopee-io/wopee-mcp){: target="\_blank"}.
+An open-source (MIT) MCP server, published on npm as `wopee-mcp` and in the official MCP Registry as `io.github.Wopee-io/wopee-mcp`. It gives AI coding agents 20 tools to explore a web app, generate tests, run them with Wopee.io's testing agent in the cloud, read verdicts, file GitHub issues and check screenshots against their visual baselines. Source: [github.com/Wopee-io/wopee-mcp](https://github.com/Wopee-io/wopee-mcp){: target="\_blank"}.
 
 ### Which coding agents does the Wopee.io MCP server work with?
 
