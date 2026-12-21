@@ -2,7 +2,7 @@
 title: Test a ticket from your issue tracker with Wopee.io
 description: "Let a coding agent read a tracker ticket, test its acceptance criteria with the Wopee.io MCP server and post the verdict: prompt, comment template, labels."
 type: How-to
-updated: 17 December 2026
+updated: 21 December 2026
 ---
 
 # Issue trackers
@@ -17,7 +17,7 @@ This page is the recipe that holds for every tracker. Each tracker has its own p
 | GitHub | [Test a GitHub issue](github-issues.md) |
 | Azure Boards | Planned |
 | GitLab | Planned |
-| Linear | Planned |
+| Linear | [Test a Linear issue](linear.md) (draft: Linear tool names not verified yet) |
 | Trello | Planned |
 | ClickUp | Planned |
 | Notion | Planned |
