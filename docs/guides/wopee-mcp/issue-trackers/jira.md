@@ -1,5 +1,5 @@
 ---
-title: Test a Jira ticket with Wopee.io and the Atlassian MCP server
+title: Test a Jira ticket with the Atlassian MCP server
 description: "Let Claude Code, Cursor or Codex read a Jira work item through the Atlassian MCP server (v2), test its acceptance criteria with the Wopee.io MCP server and post the verdict back: comment, screenshots, label and status. v2 URL, tools=all, sign-in options, Jira Service Management, IP allowlists, Data Center."
 type: How-to
 updated: 18 December 2026
