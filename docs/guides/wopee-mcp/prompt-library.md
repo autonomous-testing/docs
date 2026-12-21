@@ -1,6 +1,6 @@
 ---
 title: Prompt library for the Wopee.io MCP server
-description: "Copy-and-paste prompts for the Wopee.io MCP server: list your tests, run a test and get the verdict, generate tests from an app or a spec, file a failed run as a GitHub issue, check screenshots, and ten prompts for testers and test managers."
+description: "Copy-paste prompts for the Wopee.io MCP server: list and run tests, generate tests from an app or a spec, file failed runs as GitHub issues, screenshots."
 type: How-to
 updated: 9 December 2026
 ---

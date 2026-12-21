@@ -1,6 +1,6 @@
 ---
 title: Customize the project's GitHub Actions workflow
-description: "Add your own steps to the GitHub Actions workflow that runs the Wopee.io testing agent: agent.yml and repository_dispatch, the client_payload and the variables of each run, reading a variable in your step, what is safe to edit, a Slack or Teams message when a run ends, and scheduled runs."
+description: "Add steps to the GitHub Actions workflow that runs the Wopee.io agent: agent.yml, repository_dispatch, client_payload, variables, Slack, schedules."
 type: How-to
 updated: 13 December 2026
 ---

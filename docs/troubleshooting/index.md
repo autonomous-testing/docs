@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting: find your symptom"
-description: "Find the Wopee.io message or symptom you see and jump to its fix: new project and first analysis, runs and test plans, traces and logs, the project repository on GitHub, reaching your app, MCP and coding agents, visual testing SDKs, limits."
+description: "Find the Wopee.io message or symptom you see and its fix: first analysis, runs, traces and logs, the GitHub repository, app access, MCP, SDKs, limits."
 type: Reference
 updated: 13 December 2026
 ---

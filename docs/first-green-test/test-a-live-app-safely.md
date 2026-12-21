@@ -1,6 +1,6 @@
 ---
 title: Test a live app safely
-description: "Keep Wopee.io tests from placing real orders or creating real accounts: staging first, a test account, a MUST NOT template, and what to do if a test created records."
+description: "Keep Wopee.io tests from placing real orders or creating real accounts: staging first, a test account, a MUST NOT template, cleaning up test records."
 type: How-to
 updated: 30 November 2026
 ---

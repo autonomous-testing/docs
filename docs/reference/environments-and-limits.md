@@ -1,6 +1,6 @@
 ---
 title: Supported environments and limits
-description: "Wopee.io on one page: where the testing agent runs, browsers and device emulation, viewport 1280x720 by default, headed and headless runs, what your app must be, and every limit: steps per 5 hours, open projects, one start per 10 seconds, trace kept 3 days, skill and file sizes."
+description: "Where the Wopee.io testing agent runs, browsers and device emulation, the 1280x720 default viewport, headed and headless runs, and every limit on one page."
 type: Reference
 updated: 8 December 2026
 ---

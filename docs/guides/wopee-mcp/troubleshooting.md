@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting the Wopee.io MCP server
-description: "Fix Wopee.io MCP server problems: Wopee.io is not connected, AUTH_ERROR, Not Authorised!, NETWORK_ERROR, certificate errors behind a corporate proxy, USAGE_LIMIT_EXCEEDED, server not visible until restart, Claude and ChatGPT sign-in, localhost URLs."
+description: "Fix Wopee.io MCP server problems: not connected, AUTH_ERROR, Not Authorised!, NETWORK_ERROR, proxy certificate errors, USAGE_LIMIT_EXCEEDED, sign-in."
 type: How-to
 updated: 9 December 2026
 ---

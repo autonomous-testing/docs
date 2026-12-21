@@ -1,6 +1,6 @@
 ---
 title: HTTP Request Tool
-description: "Call an API from inside a Wopee.io test with an HTTP request step: the Url and Options JSON fields, which hosts a request may reach, keeping a token from the response with captureHeaders and captureBody, limits and troubleshooting."
+description: "Call an API from a Wopee.io test with an HTTP request step: Url and Options JSON, reachable hosts, captureHeaders and captureBody for tokens, limits."
 type: How-to
 updated: 8 December 2026
 ---

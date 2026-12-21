@@ -1,6 +1,6 @@
 ---
 title: Read a run and debug a failure
-description: "Read a Wopee.io test run: Report, Steps, Playwright report, the full log and the Playwright trace, why the report and the log count steps differently, bug or test problem, analyse a run with an AI assistant, the Wopee.io MCP server and gh, and how to get help."
+description: "Read a Wopee.io test run: Report, Steps, Playwright report, full log and trace, bug or test problem, and analysing it with an AI assistant, MCP and gh."
 type: How-to
 updated: 13 December 2026
 ---

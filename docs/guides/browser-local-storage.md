@@ -1,6 +1,6 @@
 ---
 title: Browser local storage
-description: "Start Wopee.io runs already signed in with a Playwright storage state file (auth.json): capture it with playwright codegen, upload it at project or analysis level (user story level in the legacy view), the file shape Commander accepts, limits and troubleshooting."
+description: "Start Wopee.io runs already signed in with a Playwright storage state file (auth.json): capture it with codegen, upload to a project or analysis, limits."
 type: How-to
 updated: 8 December 2026
 ---

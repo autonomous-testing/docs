@@ -1,6 +1,6 @@
 ---
 title: Test a GitHub issue with Wopee.io and the GitHub MCP server
-description: "Let Claude Code, Cursor or Codex read a GitHub issue through GitHub's official MCP server, test its acceptance criteria with the Wopee.io MCP server and post the verdict back: a results comment, labels, a Project status and a bug sub-issue with the screenshot. Token, toolsets, lockdown mode, sub-issue IDs."
+description: "Let Claude Code, Cursor or Codex test a GitHub issue's acceptance criteria with Wopee.io via GitHub's MCP server, post the verdict and a bug sub-issue."
 type: How-to
 updated: 17 December 2026
 ---

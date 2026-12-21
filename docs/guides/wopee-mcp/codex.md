@@ -1,6 +1,6 @@
 ---
 title: Add the Wopee.io MCP server to OpenAI Codex
-description: Set up the Wopee.io MCP server in OpenAI Codex (CLI, IDE extension, ChatGPT desktop app). Remote server with codex mcp login, the Wopee.io plugin, or the local server with an API key via env_vars. Verify.
+description: "Set up the Wopee.io MCP server in OpenAI Codex (CLI, IDE, desktop app): remote server with codex mcp login, the plugin, or a local server with env_vars."
 type: How-to
 updated: 8 December 2026
 ---

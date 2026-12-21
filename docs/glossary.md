@@ -1,6 +1,6 @@
 ---
 title: Glossary
-description: "What Wopee.io terms mean: Commander, project, analysis, crawl, user story, test, scenario, suite, intent and scripted tests, the three meanings of step, run, test plan, Run Queue, verdicts, amber ring, verdict gate, step limit, baseline, API key, MCP server."
+description: "What Wopee.io terms mean: Commander, analysis, crawl, user story, test, scenario, intent and scripted tests, the three meanings of step, run, verdicts."
 type: Reference
 updated: 8 December 2026
 ---
