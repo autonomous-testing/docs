@@ -2,12 +2,12 @@
 title: Test a GitHub issue with Wopee.io and the GitHub MCP server
 description: "Let Claude Code, Cursor or Codex test a GitHub issue's acceptance criteria with Wopee.io via GitHub's MCP server, post the verdict and a bug sub-issue."
 type: How-to
-updated: 20 December 2026
+updated: 21 December 2026
 ---
 
 # Test a GitHub issue
 
-Ask your coding agent to test a GitHub issue. It reads the acceptance criteria through GitHub's MCP server, runs one Wopee.io test per criterion in a real browser, and posts the verdict on the same issue: a results comment, labels, a Project status and, for every criterion that failed, a bug sub-issue with the failing step and the run link.
+Ask your coding agent to test a GitHub issue. It reads the acceptance criteria through GitHub's MCP server, runs one Wopee.io test per criterion in a real browser, and posts the verdict on the same issue: a results comment, labels, a Project status and, for each defect it finds, one bug sub-issue that lists the criteria it fails, with the failing steps and the run links.
 
 This page follows the [recipe for every tracker](index.md) and adds what is specific to GitHub. GitHub facts and tool names on this page were checked against the [github-mcp-server](https://github.com/github/github-mcp-server){: target="\_blank"} README, version 2.4.1, on 20 Dec 2026. GitHub changes them often, so follow the links when something does not match.
 
@@ -16,7 +16,7 @@ This page follows the [recipe for every tracker](index.md) and adds what is spec
 - **A comment** with the count ("1 of 4 acceptance criteria passed"), where it was tested, one row per criterion and a link to each run in Commander. A second round edits this comment instead of adding a new one, and GitHub keeps the edit history.
 - **A label**: `wopee-passed` or `wopee-failed`.
 - **A Project status**: "QA passed" or "QA failed", when the issue is on a GitHub Project that has them.
-- **A bug sub-issue** for every criterion that did not pass, filed by the agent through GitHub's MCP server, with the failing step, expected versus actual, a caption of the failing screenshot and a link to the run. The picture stays in the Wopee.io run.
+- **A bug sub-issue** for each defect, filed by the agent through GitHub's MCP server. One bug lists every criterion the defect fails, with the failing step, expected versus actual, a caption of the failing screenshot and a link to each run. The picture stays in the Wopee.io run.
 
 The agent does not close the issue.
 
@@ -118,7 +118,7 @@ Test GitHub issue acme/shop#42 with Wopee.io and post the result on the issue. T
 5. Post one comment with add_issue_comment: a hidden marker line <!-- wopee-results issue=42 -->, the count ("1 of 4 acceptance criteria passed"), a table with the criterion, the verdict and one sentence on what you saw, and the run links (runUrl). Do not paste a screenshotUrl. If a comment with the marker exists, change it with update_issue_comment instead of adding a new one.
 6. Read the issue's labels with issue_read, then set them with issue_write: every existing label, plus wopee-failed or wopee-passed, without the other of the two.
 7. Set the issue's Project status with projects_write (update_project_item): "QA failed" or "QA passed". If the issue is not on a Project, say so in the comment.
-8. For every failed test case, file a bug with issue_write (method create): the repro steps, the failed criterion, the run link (runUrl) and the screenshot reference (the failing step it shows). Take the new issue's id from the create response, then link it under this issue with sub_issue_write (method add; sub_issue_id is that id, not the issue number).
+8. File one bug per defect, not per failed test case: issue_write (method create) with the repro steps, every failed criterion the defect explains, the run links (runUrl) and the screenshot references (the failing step each run shows). Take the new issue's id from the create response, then link it under this issue with sub_issue_write (method add; sub_issue_id is that id, not the issue number).
 
 Do not close the issue. A run that ended INCOMPLETE or was flagged by a verdict gate is not a pass: report it as it is.
 ```
@@ -136,7 +136,7 @@ GitHub tool names are the server's names as of 20 Dec 2026.
 | 5 | GitHub | `issue_read` (`get_comments`), then `add_issue_comment` or `update_issue_comment` | Finds the results comment by its marker and adds or edits it |
 | 6 | GitHub | `issue_read` (`get_labels`), then `issue_write` (`update`) | Sets the full label list with the result label |
 | 7 | GitHub | `projects_write` (`update_project_item`) | Sets the Project status field |
-| 8 | GitHub | `issue_write` (`create`), then `sub_issue_write` (`add`) | Files a bug per failed criterion and links it under the issue by the `id` from the create response |
+| 8 | GitHub | `issue_write` (`create`), then `sub_issue_write` (`add`) | Files one bug per defect, listing the criteria it fails, and links it under the issue by the `id` from the create response |
 
 ## Comment template
 
@@ -156,7 +156,7 @@ Tested on https://staging.example.com.
 | AC4: No promo line for SUMMER15 | Failed | The order summary listed "Promo SUMMER15" |
 
 Runs in Commander: [AC1](<runUrl>), [AC2](<runUrl>), [AC3](<runUrl>), [AC4](<runUrl>)
-Bugs: #43, #44, #45
+Bug: #43 (one defect, AC1, AC2 and AC4)
 ```
 
 The rules are the [same for every tracker](index.md#comment-template): the count first, one row per criterion, the run link, no `screenshotUrl`. On GitHub the comment is edited in place, so the history is in the comment's edit history and not in a list of comments.
@@ -174,7 +174,7 @@ The rules are the [same for every tracker](index.md#comment-template): the count
 
 ## Bugs as sub-issues
 
-For a criterion that did not pass, the agent files the bug itself with `issue_write` (`method: create`): the repro steps, the failed criterion, expected versus actual, the run link (`runUrl`) and the screenshot reference, that is the failing step and what its screenshot shows. It does not paste a `screenshotUrl`: the link stops working after about an hour, so the picture stays in the run. The create response gives the new issue's `id` and its URL, and the number is the last part of the URL. `sub_issue_write` (`method: add`) needs the **id**, which is not the number: the agent passes the parent's `issue_number` and that `id` as `sub_issue_id`.
+The agent files one bug per defect, not one per failed criterion: when one wrong behaviour fails several criteria, a single bug lists them all. It files the bug itself with `issue_write` (`method: create`): the repro steps, every failed criterion the defect explains, expected versus actual, the run links (`runUrl`) and the screenshot references, that is the failing step and what its screenshot shows. It does not paste a `screenshotUrl`: the link stops working after about an hour, so the picture stays in the run. The create response gives the new issue's `id` and its URL, and the number is the last part of the URL. `sub_issue_write` (`method: add`) needs the **id**, which is not the number: the agent passes the parent's `issue_number` and that `id` as `sub_issue_id`.
 
 ## Lockdown mode
 
