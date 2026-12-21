@@ -1,6 +1,6 @@
 ---
 title: "Files in tests: upload and download"
-description: "Test file upload and download in Wopee.io: where test files live (the data folder of the project repository), the Upload file step, naming a file in a test description, and what the agent can check about a downloaded file."
+description: "Test file upload and download in Wopee.io: files in the project repository's data folder, the Upload file step, naming a file in a test, download checks."
 type: How-to
 updated: 13 December 2026
 ---

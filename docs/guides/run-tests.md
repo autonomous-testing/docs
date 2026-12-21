@@ -1,6 +1,6 @@
 ---
 title: Run tests and test plans
-description: "Start Wopee.io test runs and test plans: which way saves steps, the order a plan runs in, Run Queue Sequential and Parallel, create-then-edit tests, stopping runs, limits and daily scheduled runs."
+description: "Start Wopee.io test runs and test plans: which way saves steps, plan order, Run Queue Sequential and Parallel, create-then-edit tests, stopping, schedules."
 type: How-to
 updated: 8 December 2026
 ---

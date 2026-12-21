@@ -1,6 +1,6 @@
 ---
 title: Test a ticket from your issue tracker with Wopee.io
-description: "Let a coding agent read a ticket from your issue tracker, test its acceptance criteria with the Wopee.io MCP server and post the verdict back: prerequisites, the prompt, the tools in order, the comment template, labels and statuses, re-runs by ticket key, troubleshooting."
+description: "Let a coding agent read a tracker ticket, test its acceptance criteria with the Wopee.io MCP server and post the verdict: prompt, comment template, labels."
 type: How-to
 updated: 17 December 2026
 ---

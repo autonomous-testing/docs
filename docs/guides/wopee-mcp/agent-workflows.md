@@ -1,6 +1,6 @@
 ---
 title: Let a coding agent drive Wopee.io
-description: "Three end-to-end flows for a coding agent with the Wopee.io MCP server: from a spec to tests, from a bug fix to a retest, from failed tests to GitHub issues. Prompts, tools in order, human checkpoints, costs."
+description: "Three end-to-end flows with the Wopee.io MCP server: spec to tests, bug fix to retest, failed tests to GitHub issues. Prompts, tools, checkpoints, costs."
 type: How-to
 updated: 9 December 2026
 ---

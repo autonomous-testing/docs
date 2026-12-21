@@ -1,6 +1,6 @@
 ---
 title: Test your web app from ChatGPT with the Wopee.io MCP server
-description: "Add Wopee.io to ChatGPT as a custom MCP server from the Plugins page: plans, OAuth sign-in, icon, Read only or Read and write, when ChatGPT asks before a run, first prompts, disconnect."
+description: "Add Wopee.io to ChatGPT as a custom MCP server: plans, OAuth, Read only or Read and write, when ChatGPT asks before a run, first prompts, disconnect."
 type: How-to
 updated: 8 December 2026
 ---

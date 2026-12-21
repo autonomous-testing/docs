@@ -1,6 +1,6 @@
 ---
 title: Wopee.io MCP server tools reference
-description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, whether it reads or writes, how long it takes, which connection offers it, the visual check statuses and the three built-in MCP prompts."
+description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, read or write, how long it takes, which connection has it, visual check statuses, prompts."
 type: Reference
 updated: 15 December 2026
 ---

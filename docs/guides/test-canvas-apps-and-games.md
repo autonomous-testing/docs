@@ -1,6 +1,6 @@
 ---
 title: Test canvas apps and games
-description: "How the Wopee.io agent tests canvas and WebGL apps such as HTML5 games: keys and screen-position clicks, the check that the game reacted, games in iframes, and how to write the tests."
+description: "How the Wopee.io agent tests canvas and WebGL apps such as HTML5 games: keys and screen-position clicks, checking the game reacted, iframes, writing tests."
 type: How-to
 updated: 8 December 2026
 ---

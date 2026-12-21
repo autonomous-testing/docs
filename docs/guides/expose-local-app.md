@@ -1,6 +1,6 @@
 ---
 title: "Expose a local app: staging URL or tunnel"
-description: "Give Wopee.io's cloud agent an address for an app on your machine: a deployed staging or preview URL, a Cloudflare quick tunnel or ngrok, allowed hosts in your dev server, a test account, keeping the tunnel up, and updating the project when the URL changes."
+description: "Give Wopee.io's cloud agent an address for an app on your machine: a staging or preview URL, a Cloudflare quick tunnel or ngrok, dev-server allowed hosts."
 type: How-to
 updated: 8 December 2026
 ---

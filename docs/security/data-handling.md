@@ -1,6 +1,6 @@
 ---
 title: Security and data handling
-description: "What Wopee.io accesses when it tests your app, where tests and results are kept, data residency and deletion, AI models and training, bring your own LLM account, test credentials, API keys, roles, MCP access, network paths and compliance status."
+description: "What Wopee.io accesses when it tests your app, where data is kept, residency and deletion, AI models and training, your own LLM, credentials, compliance."
 type: Reference
 updated: 13 December 2026
 ---
