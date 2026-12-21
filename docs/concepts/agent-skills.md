@@ -1,6 +1,6 @@
 ---
 title: Agent Skills and Run Queue
-description: "How Wopee.io Agent Skills work: SKILL.md files in the project repository, how the agent loads them, the Off, Read-only and Auto-update modes, and how the Sequential and Parallel Run Queue and Stop queue on failure interact with them."
+description: "How Wopee.io Agent Skills work: SKILL.md files in the project repository, how they load, the Off, Read-only and Auto-update modes, and the Run Queue."
 type: Concept
 updated: 13 December 2026
 ---

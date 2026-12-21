@@ -1,6 +1,6 @@
 ---
 title: Write test instructions
-description: "What to type into Test instructions, Additional instructions and a test's Description in Wopee.io: the GOAL, PASSES WHEN, MUST NOT, DATA format, good and bad examples, and why passwords go into variables."
+description: "What to write in Test instructions, Additional instructions and a test's Description in Wopee.io: GOAL, PASSES WHEN, MUST NOT, DATA, examples, passwords."
 type: How-to
 updated: 8 December 2026
 ---

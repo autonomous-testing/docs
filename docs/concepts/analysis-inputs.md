@@ -1,6 +1,6 @@
 ---
 title: "Analysis - Inputs"
-description: Give Wopee.io your requirements, designs and app crawl data to generate higher-quality test cases. There is no Jira or Figma connector; paste or upload the content.
+description: "Give Wopee.io requirements, designs and app crawl data to generate better test cases. There is no Jira or Figma connector: paste or upload the content."
 updated: 8 December 2026
 type: Concept
 ---

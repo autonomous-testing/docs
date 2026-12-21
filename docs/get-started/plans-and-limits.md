@@ -1,6 +1,6 @@
 ---
 title: Plans and limits
-description: "The Wopee.io free plan never expires: 50 steps every 5 hours, 2 open projects (demos don't count) and a free first analysis. What a step is and how to spend them."
+description: "The Wopee.io free plan never expires: 50 steps every 5 hours, 2 open projects (demos don't count), a free first analysis. What a step is, how to use them."
 type: Reference
 updated: 8 December 2026
 ---

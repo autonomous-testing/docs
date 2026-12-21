@@ -1,6 +1,6 @@
 ---
 title: "Agent Skills: good practices"
-description: "Choose the right Wopee.io Agent Skills mode and Run Queue per project stage, write and curate SKILL.md files, review the agent's commits in Git, measure whether skills help, and fix common problems."
+description: "Choose the Wopee.io Agent Skills mode and Run Queue per project stage, write and curate SKILL.md files, review the agent's commits, measure the effect."
 type: How-to
 updated: 13 December 2026
 ---

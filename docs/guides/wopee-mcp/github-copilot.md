@@ -1,6 +1,6 @@
 ---
 title: Add the Wopee.io MCP server to GitHub Copilot
-description: "Set up the Wopee.io MCP server in GitHub Copilot: VS Code (.mcp.json or the Copilot user config, remote server or an API key from an environment variable), Copilot CLI (copilot mcp add) and the cloud agent. Verify, enable the tools."
+description: "Set up the Wopee.io MCP server in GitHub Copilot: VS Code (.mcp.json, remote server or API key), Copilot CLI with copilot mcp add, and the cloud agent."
 type: How-to
 updated: 9 December 2026
 ---

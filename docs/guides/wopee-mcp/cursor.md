@@ -1,6 +1,6 @@
 ---
 title: Add the Wopee.io MCP server to Cursor
-description: Set up the Wopee.io MCP server in Cursor with the install link or .cursor/mcp.json. Remote server with a browser sign-in, or the local server with an API key from .env. Enable it in Customize › MCPs, Cursor CLI, first prompt.
+description: "Set up the Wopee.io MCP server in Cursor with the install link or .cursor/mcp.json: remote with browser sign-in or local with an API key, Cursor CLI."
 type: How-to
 verified: 27 October 2026
 ---

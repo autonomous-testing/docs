@@ -1,6 +1,6 @@
 ---
 title: Test your web app from Claude with the Wopee.io connector
-description: "Add Wopee.io to Claude (claude.ai on the web, Claude Desktop, Claude mobile) as a custom connector: sign in, Read only or Read and write, first prompts, tool permissions, disconnect."
+description: "Add Wopee.io to Claude (web, Desktop, mobile) as a custom connector: sign in, Read only or Read and write, first prompts, tool permissions, disconnect."
 type: How-to
 updated: 8 December 2026
 ---
