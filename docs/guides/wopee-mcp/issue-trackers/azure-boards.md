@@ -221,9 +221,9 @@ Tested on https://staging.example.com.
 
 | Acceptance criterion | Verdict | What the agent saw |
 | --- | --- | --- |
-| AC1: A percent code takes 10% of the food only | Failed | TESENA10 took $1.74 instead of $1.30; the total showed $15.70, not $16.14 |
-| AC2: An expired code shows an error | Passed | "This code has expired" appeared and the total stayed $17.44 |
-| AC3: FREESHIP takes the delivery fee off | Passed | The delivery fee of $2.99 came off and the total showed $14.45 |
+| AC1: Under $25 of food, no 20% promotion | Failed | With $24.94 of food the row "20% OFF orders over $25" took $4.99 off; the total showed $24.44, not $29.43 |
+| AC2: Over $25 of food, 20% off the food | Passed | With $28.94 of food the row showed -$5.79 and the total $27.64 |
+| AC3: One dish, no promotion | Passed | With $12.95 of food no promotion row appeared and the total was $17.44 |
 
 Runs in Commander: [AC1](https://cmd.wopee.io/...), [AC2](https://cmd.wopee.io/...), [AC3](https://cmd.wopee.io/...)
 Bug: #43
