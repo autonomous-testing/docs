@@ -39,7 +39,7 @@ Everything in the [general prerequisites](index.md#prerequisites), and:
 
 The example on this page is issue `QAL-12` in the team `QAL`, "Checkout: apply promo code TESENA10", on the FoodDash demo app at `https://fooddash-demo.vercel.app`. Its acceptance criteria:
 
-1. TESENA10 takes 10% off the food subtotal only, not the delivery or service fee: with one Classic Burger ($12.95) the promo line shows -$1.30 and the total goes from $17.44 to $16.14.
+1. TESENA10 takes 10% off the food subtotal only, not the delivery or service fee: with one Classic Beef Burger ($12.95) the promo line shows -$1.30 and the total goes from $17.44 to $16.14.
 2. Removing the code restores the total to $17.44.
 3. An unknown code such as TESENA20 is refused with "This code is not valid" and the total stays $17.44.
 
