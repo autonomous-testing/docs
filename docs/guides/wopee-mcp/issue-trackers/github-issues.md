@@ -2,34 +2,34 @@
 title: Test a GitHub issue with Wopee.io and the GitHub MCP server
 description: "Let Claude Code, Cursor or Codex test a GitHub issue's acceptance criteria with Wopee.io via GitHub's MCP server, post the verdict and a bug sub-issue."
 type: How-to
-updated: 17 December 2026
+updated: 20 December 2026
 ---
 
 # Test a GitHub issue
 
-Ask your coding agent to test a GitHub issue. It reads the acceptance criteria through GitHub's MCP server, runs one Wopee.io test per criterion in a real browser, and posts the verdict on the same issue: a results comment, labels, a Project status and, for every criterion that failed, a bug sub-issue with the screenshot.
+Ask your coding agent to test a GitHub issue. It reads the acceptance criteria through GitHub's MCP server, runs one Wopee.io test per criterion in a real browser, and posts the verdict on the same issue: a results comment, labels, a Project status and, for every criterion that failed, a bug sub-issue with the failing step and the run link.
 
-This page follows the [recipe for every tracker](index.md) and adds what is specific to GitHub. GitHub facts and tool names on this page were checked against the [github-mcp-server](https://github.com/github/github-mcp-server){: target="\_blank"} README, version 2.4.1, on 17 Dec 2026. GitHub changes them often, so follow the links when something does not match.
+This page follows the [recipe for every tracker](index.md) and adds what is specific to GitHub. GitHub facts and tool names on this page were checked against the [github-mcp-server](https://github.com/github/github-mcp-server){: target="\_blank"} README, version 2.4.1, on 20 Dec 2026. GitHub changes them often, so follow the links when something does not match.
 
 ## What lands on the issue
 
 - **A comment** with the count ("1 of 4 acceptance criteria passed"), where it was tested, one row per criterion and a link to each run in Commander. A second round edits this comment instead of adding a new one, and GitHub keeps the edit history.
 - **A label**: `wopee-passed` or `wopee-failed`.
 - **A Project status**: "QA passed" or "QA failed", when the issue is on a GitHub Project that has them.
-- **A bug sub-issue** for every criterion that did not pass, with the failing step, expected versus actual, the screenshot and a link to the run.
+- **A bug sub-issue** for every criterion that did not pass, filed by the agent through GitHub's MCP server, with the failing step, expected versus actual, a caption of the failing screenshot and a link to the run. The picture stays in the Wopee.io run.
 
 The agent does not close the issue.
 
-!!! note "Why the screenshots are not on the comment"
+!!! note "Why the screenshots stay in the run"
 
-    GitHub has no API to attach a file to an issue or a comment. The screenshot reaches GitHub through the bug that `wopee_create_github_issue` files for a failed criterion. A passed criterion has no screenshot on the issue.
+    GitHub has no API to attach a file to an issue or a comment, and GitHub's MCP server has no upload tool. A Wopee.io `screenshotUrl` stops working after about an hour. So neither the comment nor the bug carries the picture: the bug names the failing step and says what its screenshot shows, and the run link opens the screenshots, the video and the trace in Commander.
 
 ## Prerequisites
 
 Everything in the [general prerequisites](index.md#prerequisites), and:
 
 - **A repository with Issues on**, and an issue with acceptance criteria.
-- **A Wopee.io project linked to that repository.** `wopee_create_github_issue` files bugs only into the repository linked to the project, and the Wopee.io GitHub App needs Issues (read and write). See [Let a coding agent drive Wopee.io](../agent-workflows.md).
+- **A Wopee.io project** for the app under test. It does not need a linked repository: the agent files the bugs with GitHub's own tools, not with `wopee_create_github_issue`.
 - **A GitHub token** for the GitHub MCP server. Use a fine-grained personal access token for this repository only, with Issues (read and write) and Projects (read and write). Keep it in an environment variable or a git-ignored `.env`, never in a prompt or a committed file.
 - **Labels** `wopee-passed` and `wopee-failed` in the repository, or let the agent create them.
 - **A GitHub Project (v2) with a single-select field `Status`** that has the options "QA passed" and "QA failed" (and, if you use it, "Ready for QA"), and the issue added to it. Without it the agent leaves the status and says so.
@@ -118,14 +118,14 @@ Test GitHub issue acme/shop#42 with Wopee.io and post the result on the issue. T
 5. Post one comment with add_issue_comment: a hidden marker line <!-- wopee-results issue=42 -->, the count ("1 of 4 acceptance criteria passed"), a table with the criterion, the verdict and one sentence on what you saw, and the run links (runUrl). Do not paste a screenshotUrl. If a comment with the marker exists, change it with update_issue_comment instead of adding a new one.
 6. Read the issue's labels with issue_read, then set them with issue_write: every existing label, plus wopee-failed or wopee-passed, without the other of the two.
 7. Set the issue's Project status with projects_write (update_project_item): "QA failed" or "QA passed". If the issue is not on a Project, say so in the comment.
-8. For every failed test case, file a bug with wopee_create_github_issue and its executedTestCaseUuid, read the bug with issue_read to get its id, then link it under this issue with sub_issue_write (method add; sub_issue_id is the bug's id, not its number).
+8. For every failed test case, file a bug with issue_write (method create): the repro steps, the failed criterion, the run link (runUrl) and the screenshot reference (the failing step it shows). Take the new issue's id from the create response, then link it under this issue with sub_issue_write (method add; sub_issue_id is that id, not the issue number).
 
 Do not close the issue. A run that ended INCOMPLETE or was flagged by a verdict gate is not a pass: report it as it is.
 ```
 
 ## The tool chain
 
-GitHub tool names are the server's names as of 17 Dec 2026.
+GitHub tool names are the server's names as of 20 Dec 2026.
 
 | Step | Server | Tool | What happens |
 | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ GitHub tool names are the server's names as of 17 Dec 2026.
 | 5 | GitHub | `issue_read` (`get_comments`), then `add_issue_comment` or `update_issue_comment` | Finds the results comment by its marker and adds or edits it |
 | 6 | GitHub | `issue_read` (`get_labels`), then `issue_write` (`update`) | Sets the full label list with the result label |
 | 7 | GitHub | `projects_write` (`update_project_item`) | Sets the Project status field |
-| 8 | Wopee.io, GitHub | `wopee_create_github_issue`, `issue_read` (`get`), `sub_issue_write` (`add`) | Files a bug per failed criterion and links it under the issue |
+| 8 | GitHub | `issue_write` (`create`), then `sub_issue_write` (`add`) | Files a bug per failed criterion and links it under the issue by the `id` from the create response |
 
 ## Comment template
 
@@ -174,7 +174,7 @@ The rules are the [same for every tracker](index.md#comment-template): the count
 
 ## Bugs as sub-issues
 
-For a criterion that did not pass, the agent calls `wopee_create_github_issue` with the run's `executedTestCaseUuid`. Wopee.io adds the failing step, expected versus actual, the screenshot and a link to the run. The tool answers with the bug's number and URL. `sub_issue_write` needs the bug's **id**, which is not its number, so the agent reads the bug with `issue_read` first and passes the `id` it finds as `sub_issue_id`.
+For a criterion that did not pass, the agent files the bug itself with `issue_write` (`method: create`): the repro steps, the failed criterion, expected versus actual, the run link (`runUrl`) and the screenshot reference, that is the failing step and what its screenshot shows. It does not paste a `screenshotUrl`: the link stops working after about an hour, so the picture stays in the run. The create response gives the new issue's `id` and its URL, and the number is the last part of the URL. `sub_issue_write` (`method: add`) needs the **id**, which is not the number: the agent passes the parent's `issue_number` and that `id` as `sub_issue_id`.
 
 ## Lockdown mode
 
@@ -193,7 +193,7 @@ The agent finds the user story whose name starts with `GH-42`, runs its test cas
 ## Limits and access
 
 - **Token scope.** A fine-grained token only works for the repositories you select, and Projects need their own permission. A 401 or 403 usually means the scope is missing.
-- **Public repositories.** The screenshot of a failed run lands in a public bug. Use a demo app and synthetic data.
+- **Public repositories.** The comment and the bugs are public, with the failing step, the screenshot caption and the values the app showed. Use a demo app and synthetic data.
 - **GitHub Enterprise.** The hosted server URL differs for GitHub Enterprise Cloud with data residency and for GitHub Enterprise Server. This recipe was run on github.com only. See the server's README.
 - **Wopee.io limits.** A project accepts one dispatch every 10 seconds, and runs use steps from your plan. See [How test runs work](../index.md#how-test-runs-work).
 
@@ -204,8 +204,8 @@ The agent finds the user story whose name starts with `GH-42`, runs its test cas
 | The agent has no `projects_write` tool | The `projects` toolset is off. Send the header `X-MCP-Toolsets: default,projects` and restart the agent |
 | `issue_read` returns an error or no comments for a public issue | Lockdown mode hides content from authors without push access. See [Lockdown mode](#lockdown-mode) |
 | The issue lost its other labels | `issue_write` got only the new label. Tell the agent to send the full label list |
-| `sub_issue_write` says the sub-issue was not found | The agent passed the bug's number. It needs the bug's `id` from `issue_read` |
-| `wopee_create_github_issue` fails with no repository | The Wopee.io project has no linked repository. Link it in the project settings |
+| `sub_issue_write` says the sub-issue was not found | The agent passed the bug's number. It needs the `id` from the `issue_write` create response |
+| The bug has no picture | Expected: GitHub's MCP server cannot upload a file. The bug has the caption and the run link: open the run for the screenshot |
 | The Project status did not change | The issue is not on the Project, or the `Status` field has no option with that name. Check the Project |
 | 401 or 403 from the GitHub server | The token is missing, expired or has no access to the repository or the Project |
 | Cursor does not see `GITHUB_PAT_TOKEN` | Start Cursor from a terminal where the variable is set |
