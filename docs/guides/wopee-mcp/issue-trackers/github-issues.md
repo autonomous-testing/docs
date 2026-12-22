@@ -64,7 +64,8 @@ It signs in with a token in the `Authorization` header, not with a browser sign-
           "url": "https://api.githubcopilot.com/mcp/",
           "headers": {
             "Authorization": "Bearer ${env:GITHUB_PAT_TOKEN}",
-            "X-MCP-Toolsets": "default,projects"
+            "X-MCP-Toolsets": "default,projects",
+            "X-MCP-Features": "mcp_apps_disable_form_deferral"
           }
         },
         "wopee": {
@@ -75,6 +76,8 @@ It signs in with a token in the `Authorization` header, not with a browser sign-
     ```
 
     Start Cursor from a terminal where `GITHUB_PAT_TOKEN` is set, so that it can read the variable. Open **Customize** › **MCPs**, switch both servers on and sign in to Wopee.io. More: [Cursor](../cursor.md).
+
+    The `X-MCP-Features` header lets `issue_write` save labels and bugs directly. Without it, GitHub's server opens a form in Cursor and [waits for you to submit it](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md#mcp-apps){: target="\_blank"}. Leave the header out if you want to review each change in that form.
 
 === "OpenAI Codex"
 
@@ -208,6 +211,7 @@ The agent finds the user story whose name starts with `GH-42`, runs its test cas
 | The bug has no picture | Expected: GitHub's MCP server cannot upload a file. The bug has the caption and the run link: open the run for the screenshot |
 | The Project status did not change | The issue is not on the Project, or the `Status` field has no option with that name. Check the Project |
 | 401 or 403 from the GitHub server | The token is missing, expired or has no access to the repository or the Project |
+| Cursor shows a GitHub form, and the label or the bug is missing | `issue_write` waits for the form. Submit it, or send the header `X-MCP-Features: mcp_apps_disable_form_deferral` and restart Cursor |
 | Cursor does not see `GITHUB_PAT_TOKEN` | Start Cursor from a terminal where the variable is set |
 
 Problems on the Wopee.io side: [Issue trackers, Troubleshooting](index.md#troubleshooting).
