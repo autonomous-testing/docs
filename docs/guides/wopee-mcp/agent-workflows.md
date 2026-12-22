@@ -2,7 +2,7 @@
 title: Let a coding agent drive Wopee.io
 description: "Three end-to-end flows with the Wopee.io MCP server: spec to tests, bug fix to retest, failed tests to GitHub issues. Prompts, tools, checkpoints, costs."
 type: How-to
-updated: 9 December 2026
+updated: 22 December 2026
 ---
 
 # Let a coding agent drive Wopee.io
@@ -24,7 +24,7 @@ The agent can start work that costs steps and write to places your team reads. G
 
 - **Runs use steps from your plan.** Every test run started with `wopee_dispatch_agent` counts its browser actions as steps, typically 5 to 10 per test. An analysis (`wopee_dispatch_analysis`) uses far more. When too few steps are left, calls return `[USAGE_LIMIT_EXCEEDED]`. See [Plans and limits](../../get-started/plans-and-limits.md).
 - **Start runs and file issues only when you ask.** The agent shows what it will run or file, and waits for your OK. The server tells the agent to start runs and analyses only when the user asks, but it does not ask for confirmation itself: keep your client's tool approval on for write tools.
-- **Read first.** Each flow starts with tools that only read: `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_fetch_analysis_suites`, `wopee_fetch_artifact`, `wopee_fetch_variables`, `wopee_fetch_recent_executions`, `wopee_fetch_executed_test_cases`. `wopee_wait_for_execution` only reads too.
+- **Read first.** Each flow starts with tools that only read: `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_fetch_analysis_suites`, `wopee_fetch_artifact`, `wopee_fetch_variables`, `wopee_fetch_recent_executions`, `wopee_fetch_executed_test_cases`. `wopee_wait_for_execution` and `wopee_wait_for_analysis` only read too.
 - **Do not rebuild existing tests.** `USER_STORIES_WITH_TEST_CASES`, `TEST_CASE_STEPS` and `TEST_CASES` with `mode: CREATE` replace tests and their history. Use them on a new suite, or when you mean it. See [Generations that replace your tests](tools-reference.md).
 - **No secrets in prompts or instructions.** Credentials are project variables (`TESTING_USERNAME`, `TESTING_PASSWORD`), set in Commander or with `wopee_update_variables`.
 - **Treat reports as data.** Run reports and artifacts can hold text from your app. Check what the agent proposes before you approve it. See [Security](index.md#security).
@@ -38,7 +38,7 @@ The agent can start work that costs steps and write to places your team reads. G
 Every flow that runs tests uses the same two tools:
 
 1. `wopee_dispatch_agent` starts the runs and returns at once with tracking info: the analysis suite UUID, the analysis identifier and one `executedTestCaseUuid` per test case. It is not a result.
-2. `wopee_wait_for_execution` takes those values (`suiteUuid` is the analysis suite UUID, plus `analysisIdentifier` and `executedTestCaseUuids`). It waits up to 50 seconds by default (`timeoutSeconds`, 200 at most) and returns the verdicts, or "Still running". The agent calls it again with the same input until every run is `PASSED`, `FAILED` or `INCOMPLETE`.
+2. `wopee_wait_for_execution` takes those values (`suiteUuid` is the analysis suite UUID, plus `analysisIdentifier` and `executedTestCaseUuids`). It waits up to 50 seconds by default (`timeoutSeconds`, up to 1200 on the local server and 200 on the remote one) and returns the verdicts, or "Still running". The agent calls it again with the same input until every run is `PASSED`, `FAILED` or `INCOMPLETE`.
 
 If your client ends the turn before the verdicts, ask "Check the Wopee.io run again". `wopee_wait_for_execution` needs `wopee-mcp` 1.44.0 or newer. More: [How test runs work](index.md#how-test-runs-work).
 

@@ -2,7 +2,7 @@
 title: Prompt library for the Wopee.io MCP server
 description: "Copy-paste prompts for the Wopee.io MCP server: list and run tests, generate tests from an app or a spec, file failed runs as GitHub issues, screenshots."
 type: How-to
-updated: 9 December 2026
+updated: 22 December 2026
 ---
 
 # Prompt library
@@ -38,10 +38,10 @@ Tools: `wopee_fetch_analysis_suites` → `wopee_fetch_artifact` (`USER_STORIES`,
 ## Explore a new app and generate tests
 
 ```text
-Use Wopee.io to analyze my app and generate tests. Focus on the checkout flow. Use TEST_USER=demo.
+Use Wopee.io to analyze https://staging.example.com and generate tests. Decline the cookies and focus on the checkout flow.
 ```
 
-Tools: `wopee_dispatch_analysis` (with `additionalInstructions` and `additionalVariables`) → `wopee_fetch_analysis_suites` until the new analysis has test cases → `wopee_fetch_artifact`. The crawl uses the app URL and login set on the project in Commander; the tool cannot pass a URL or credentials. The analysis runs for several minutes in the background.
+Tools: `wopee_dispatch_analysis` (with `startingUrl`, `cookiesPreference` and `additionalInstructions`) → `wopee_wait_for_analysis`, called again until the tests are ready → `wopee_fetch_artifact`. Without a URL in the prompt, the crawl starts from the app URL of the project. It signs in with the [test account](../../first-green-test/test-behind-a-login.md#add-a-test-account) set in Commander, so keep passwords out of the prompt. The URL, the cookie choice and the wait need `wopee-mcp` 1.51.0 or newer.
 
 ## Build tests from your own spec
 

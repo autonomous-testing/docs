@@ -2,7 +2,7 @@
 title: Your first test from your coding agent
 description: "Run your first Wopee.io test from Claude Code, Cursor, Copilot or Codex via the MCP server: what the agent asks, PASSED, FAILED, INCOMPLETE and the step limit."
 type: Tutorial
-updated: 8 December 2026
+updated: 22 December 2026
 steps: true
 ---
 
@@ -91,7 +91,7 @@ What to read in it:
 An analysis explores your app at the URL set on the project, writes user stories and generates test cases. It takes several minutes.
 
 - **Recommended: start it in Commander.** Sign up with your app's URL (`https://cmd.wopee.io/signup?url=<your-app-url>`) or click **NEW PROJECT** in Commander, see the [Quickstart](../../ai-agent.md). On the free plan, your first analysis started there does not count toward the step limit.
-- **Through your agent:** "Use Wopee.io to analyze my app and generate tests". The agent calls `wopee_dispatch_analysis`. It cannot pass a URL, a login or cookie settings: the analysis uses what is set on the project in Commander. This analysis counts toward your plan.
+- **Through your agent:** "Use Wopee.io to analyze my app and generate tests". The agent calls `wopee_dispatch_analysis`, then `wopee_wait_for_analysis` until the tests are ready. To analyze another address, such as a preview or staging deployment, name it in the prompt, and say whether to accept or decline cookies. If the app needs a login, [add a test account](../../first-green-test/test-behind-a-login.md#add-a-test-account) in Commander first; do not type a password into the chat. This analysis counts toward your plan.
 
 When the analysis is finished, ask the question from step 1 again.
 

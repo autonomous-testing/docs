@@ -2,7 +2,7 @@
 title: Wopee.io MCP server for AI coding agents
 description: Connect the Wopee.io MCP server (wopee-mcp) to Claude Code, GitHub Copilot, Cursor, OpenCode, Codex and other MCP clients. Quick start, all 20 tools, limits.
 type: How-to
-updated: 9 December 2026
+updated: 22 December 2026
 ---
 
 # Wopee.io MCP server
@@ -277,7 +277,9 @@ Every tool with its access and timing: [Tools reference](tools-reference.md). Th
 ## How test runs work
 
 - **Dispatch returns at once.** `wopee_dispatch_agent` and `wopee_dispatch_analysis` start the work on Wopee.io's runners and return within seconds. They do not return the verdict.
-- **The agent waits for the verdict.** Nothing is pushed back to your editor or chat. After a dispatch the agent calls `wopee_wait_for_execution`: each call waits up to 50 seconds (200 at most, below Claude's 240-second limit per tool call) and returns the verdicts, or "still running", and the agent calls it again until every run is `PASSED`, `FAILED` or `INCOMPLETE`. So one prompt starts a run and ends with its verdict. A test run usually takes a few minutes, an analysis longer.
+- **The agent waits for the verdict.** Nothing is pushed back to your editor or chat. After a dispatch the agent calls `wopee_wait_for_execution`: each call waits up to 50 seconds by default and returns the verdicts, or "still running", and the agent calls it again until every run is `PASSED`, `FAILED` or `INCOMPLETE`. So one prompt starts a run and ends with its verdict. A test run usually takes a few minutes.
+- **An analysis has its own wait.** After `wopee_dispatch_analysis` the agent calls `wopee_wait_for_analysis`. It returns when the tests are ready or the crawl failed. If the crawl waits for a person at a login, a code or a CAPTCHA, it returns at once with the Commander link. It needs `wopee-mcp` 1.51.0 or newer.
+- **How long one call can wait.** `timeoutSeconds` goes up to 1200 on the local server from version 1.51.0, and up to 200 on the remote server, below Claude's 240-second limit per tool call. A client that stops after one or two calls does better with one long wait. The local server also reports progress to clients that ask for it.
 - **When a client stops waiting.** Some clients end the turn early. Ask "Check the Wopee.io run again": the agent reads the result with `wopee_fetch_recent_executions` or `wopee_fetch_executed_test_cases`. Servers older than 1.44.0 have no wait tool and always work this way.
 - **Fetch results by analysis suite.** `wopee_dispatch_agent` and `wopee_fetch_recent_executions` print each run's analysis suite UUID (`analysisSuiteUuid`). `wopee_fetch_executed_test_cases` takes it, with the run's `executedTestCaseUuid` to return just that run and its full report.
 - **10 seconds between dispatches.** Each project accepts one dispatch every 10 seconds. The server retries automatically after a rate-limit answer.

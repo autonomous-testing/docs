@@ -2,7 +2,7 @@
 title: Supported environments and limits
 description: "Where the Wopee.io testing agent runs, browsers and device emulation, the 1280x720 default viewport, headed and headless runs, and every limit on one page."
 type: Reference
-updated: 8 December 2026
+updated: 22 December 2026
 ---
 
 # Supported environments and limits
@@ -120,7 +120,7 @@ _Also called: Node.js version, wopee-mcp version, supported frameworks, Python v
 | `wopee-mcp` version | 1.32.0 or newer | [Requirements](../guides/wopee-mcp/index.md#requirements) |
 | Remote server `https://mcp.wopee.io/mcp` | Wopee.io cloud only. Dedicated and self-hosted instances use the local server | [Remote server (OAuth)](../guides/wopee-mcp/index.md#remote-server-oauth) |
 | Dispatches through MCP | One every 10 seconds per project. The server retries by itself | [How test runs work](../guides/wopee-mcp/index.md#how-test-runs-work) |
-| `wopee_wait_for_execution` | Each call waits up to 50 seconds, 200 at most | [How test runs work](../guides/wopee-mcp/index.md#how-test-runs-work) |
+| `wopee_wait_for_execution`, `wopee_wait_for_analysis` | Each call waits up to 50 seconds by default, 1200 at most (200 on the remote server) | [How test runs work](../guides/wopee-mcp/index.md#how-test-runs-work) |
 | Screenshot for an MCP visual check | A PNG up to 25 MB | [Tools reference](../guides/wopee-mcp/tools-reference.md) |
 | Not possible through MCP | Starting a test plan, stopping a run, approving baselines and more | [What is not possible through MCP](../guides/wopee-mcp/index.md#what-is-not-possible-through-mcp) |
 | Visual testing frameworks | Playwright, Cypress, WebdriverIO, Robot Framework. Anything else through the GraphQL API | [Visual testing with your own tests](../visual-testing.md) |
