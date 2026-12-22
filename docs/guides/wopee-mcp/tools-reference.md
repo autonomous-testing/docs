@@ -2,7 +2,7 @@
 title: Wopee.io MCP server tools reference
 description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, read or write, how long it takes, which connection has it, visual check statuses, prompts."
 type: Reference
-updated: 15 December 2026
+updated: 22 December 2026
 ---
 
 # Tools reference
@@ -16,9 +16,10 @@ A coding agent with a project key (the local server) gets 20 tools: every tool b
 | `wopee_fetch_test_inventory` | Counts tests per analysis with the latest status of each, including never-run ones (`NOT_RUN`) | read | seconds |
 | `wopee_fetch_analysis_suites` | Lists analysis suites with their UUIDs, identifiers (`A001`) and status | read | seconds |
 | `wopee_create_blank_suite` | Creates an empty analysis suite for tests you write or generate yourself | write | seconds |
-| `wopee_dispatch_analysis` | Creates a suite and starts the crawl that explores the app and generates tests. Optional instructions, variables, rerun of an existing analysis | write | **async**, minutes |
+| `wopee_dispatch_analysis` | Creates a suite and starts the crawl that explores the app and generates tests. Optional start URL (`startingUrl`), cookie choice (`cookiesPreference`: `ACCEPT_ALL`, `DECLINE_ALL` or `IGNORE`), instructions, variables, rerun of an existing analysis | write | **async**, minutes |
+| `wopee_wait_for_analysis` | Waits for an analysis started by `wopee_dispatch_analysis`. Says whether the tests are ready or why the crawl failed, lists the runs Wopee.io started by itself, and returns early with a Commander link when the crawl waits for a person. From version 1.51.0 | read | 50 s per call by default, up to 1200 s (200 s on the remote server) |
 | `wopee_dispatch_agent` | Starts the testing agent on chosen test cases of an analysis. Returns run handles, not results | write | **async**, minutes |
-| `wopee_wait_for_execution` | Waits for runs started by `wopee_dispatch_agent` and returns their verdicts, with [run and screenshot links](#run-and-screenshot-links). Returns "still running" after its timeout (50 s by default, 200 s at most), and the agent calls it again | read | up to 200 s per call |
+| `wopee_wait_for_execution` | Waits for runs started by `wopee_dispatch_agent` and returns their verdicts, with [run and screenshot links](#run-and-screenshot-links). Returns "still running" after its timeout, and the agent calls it again | read | 50 s per call by default, up to 1200 s (200 s on the remote server) |
 | `wopee_fetch_recent_executions` | The 20 newest runs in the project with verdict or status, a short report and [run and screenshot links](#run-and-screenshot-links) | read | seconds |
 | `wopee_fetch_executed_test_cases` | Full results of the runs of one analysis, with the agent's report and [run and screenshot links](#run-and-screenshot-links) | read | seconds |
 | `wopee_fetch_artifact` | Reads `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES`, `PLAYWRIGHT_CODE` or `PROJECT_CONTEXT` | read | seconds |
