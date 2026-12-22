@@ -37,7 +37,7 @@ Everything in the [general prerequisites](index.md#prerequisites), and:
 - **The statuses "Ready for QA", "QA failed" and "QA passed"** in the workflow of the issue's team. Statuses belong to a team, so create them for each team you test. Without them the agent leaves the status and says so.
 - **Labels** `wopee-passed` and `wopee-failed`, the same names as in the [GitHub recipe](github-issues.md), or let the agent create them.
 
-The example on this page is issue `QAL-12` in the team `QAL`, "Checkout: apply promo code TESENA10", on the FoodDash demo app at `https://fooddash-demo.vercel.app`. Its acceptance criteria:
+The example on this page is issue `QAL-2` in the team `QAL`, "Checkout: apply promo code TESENA10", on the FoodDash demo app at `https://fooddash-demo.vercel.app`. Its acceptance criteria:
 
 1. TESENA10 takes 10% off the food subtotal only, not the delivery or service fee: with one Classic Beef Burger ($12.95) the promo line shows -$1.30 and the total goes from $17.44 to $16.14.
 2. Removing the code restores the total to $17.44.
@@ -94,7 +94,7 @@ The server signs in with OAuth 2.1 in the browser (with dynamic client registrat
 Check the connection before the first run:
 
 ```text
-Run wopee_setup_check and tell me the project and its app URL. Then list the tools of the Linear MCP server, read Linear issue QAL-12 and list its acceptance criteria. Do not change anything.
+Run wopee_setup_check and tell me the project and its app URL. Then list the tools of the Linear MCP server, read Linear issue QAL-2 and list its acceptance criteria. Do not change anything.
 ```
 
 The tool list from this check is where the Linear tool names on this page get verified.
@@ -141,13 +141,13 @@ With the browser sign-in, you can limit the connection to teams when you authori
 There is no example skill for Linear yet. Paste the whole procedure, or save it as a skill or a rule in your repository so that one sentence is enough later. Replace the issue key and the URL:
 
 ```text
-Test Linear issue QAL-12 with Wopee.io and post the result on the issue. The app is deployed at https://fooddash-demo.vercel.app.
+Test Linear issue QAL-2 with Wopee.io and post the result on the issue. The app is deployed at https://fooddash-demo.vercel.app.
 
 1. Read the issue with get_issue. Take the acceptance criteria and the test data from its description. If it has no acceptance criteria, stop and tell me.
 2. Run wopee_setup_check. If the project's app URL is not the app above, stop and ask me.
-3. In Wopee.io, add the issue as one user story named "QAL-12 <title>", with one test case per acceptance criterion named "QAL-12 AC<n>: <title>", where the title is 2 to 5 words. Read the USER_STORIES artifact first and keep every existing user story in what you save. In each test case give the objective (quote the criterion), the preconditions, the steps and the expected result, with the exact values from the issue. Write what the issue asks for, not what the app does today. Do not write a URL into a test case.
+3. In Wopee.io, add the issue as one user story named "QAL-2 <title>", with one test case per acceptance criterion named "QAL-2 AC<n>: <title>", where the title is 2 to 5 words. Read the USER_STORIES artifact first and keep every existing user story in what you save. In each test case give the objective (quote the criterion), the preconditions, the steps and the expected result, with the exact values from the issue. Write what the issue asks for, not what the app does today. Do not write a URL into a test case.
 4. Start the runs with wopee_dispatch_agent, then call wopee_wait_for_execution again until every run has a verdict. Never report a verdict before the run has one.
-5. Read the issue's comments with list_comments. Post one comment with save_comment: a hidden marker line <!-- wopee-results issue=QAL-12 -->, the count ("<n> of 3 acceptance criteria passed"), a table with the criterion, the verdict and one sentence on what you saw, and the run links (runUrl). Do not paste a screenshotUrl. If a comment with the marker exists, edit it with save_comment and that comment's id instead of adding a new one.
+5. Read the issue's comments with list_comments. Post one comment with save_comment: a hidden marker line <!-- wopee-results issue=QAL-2 -->, the count ("<n> of 3 acceptance criteria passed"), a table with the criterion, the verdict and one sentence on what you saw, and the run links (runUrl). Do not paste a screenshotUrl. If a comment with the marker exists, edit it with save_comment and that comment's id instead of adding a new one.
 6. Read the issue's labels with get_issue, then set them with save_issue: every existing label, plus wopee-failed or wopee-passed, without the other of the two.
 7. Read the team's statuses with list_issue_statuses and set the status by name with save_issue: "QA failed" or "QA passed". If the team has no such status, leave the status and say so in the comment.
 8. For every failed test case, file a bug with save_issue in the same team, with parentId set to this issue: the repro steps, the failed criterion, the failing step, expected versus actual and the run link (runUrl). Do not paste a screenshotUrl.
@@ -177,7 +177,7 @@ The Linear tool names are not verified, see the note at the top of the page. The
 The template starts with a hidden marker so that the next round finds the same comment. The verdicts and the sentences below are placeholders, not a recorded result:
 
 ```markdown
-<!-- wopee-results issue=QAL-12 -->
+<!-- wopee-results issue=QAL-2 -->
 **Wopee.io: <n> of 3 acceptance criteria passed**
 
 Tested on https://fooddash-demo.vercel.app.
@@ -207,7 +207,7 @@ The rules are the [same for every tracker](index.md#comment-template): the count
 
 ## Bugs as sub-issues
 
-For a criterion that did not pass, the agent files the bug itself with `save_issue` in the same team, with `parentId` set to the issue under test, so the bug is a sub-issue of it. The bug has the repro steps, the failed criterion, the failing step, expected versus actual and the run link (`runUrl`). It does not paste a `screenshotUrl`: the link stops working after about an hour, so the picture stays in the run. Whether `parentId` takes the issue's key (`QAL-12`) or its internal id is not verified; the agent can take the id from `get_issue`.
+For a criterion that did not pass, the agent files the bug itself with `save_issue` in the same team, with `parentId` set to the issue under test, so the bug is a sub-issue of it. The bug has the repro steps, the failed criterion, the failing step, expected versus actual and the run link (`runUrl`). It does not paste a `screenshotUrl`: the link stops working after about an hour, so the picture stays in the run. Whether `parentId` takes the issue's key (`QAL-2`) or its internal id is not verified; the agent can take the id from `get_issue`.
 
 Check first whether the failure is a bug in the app or a problem in the test: [Read your first results](../../../first-green-test/read-your-first-results.md).
 
@@ -216,10 +216,10 @@ Check first whether the failure is a bug in the app or a problem in the test: [R
 After the fix is deployed:
 
 ```text
-Re-test QAL-12 with Wopee.io and post the result on the issue.
+Re-test QAL-2 with Wopee.io and post the result on the issue.
 ```
 
-The agent finds the user story whose name starts with `QAL-12`, runs its test cases again, edits the results comment, swaps the label and moves the status. Details: [Re-run by ticket key](index.md#re-run-by-ticket-key).
+The agent finds the user story whose name starts with `QAL-2`, runs its test cases again, edits the results comment, swaps the label and moves the status. Details: [Re-run by ticket key](index.md#re-run-by-ticket-key).
 
 ## Linear Agent and Automations
 
@@ -244,7 +244,7 @@ Whether the Wopee.io MCP server works from Linear Agent or from an Automation ha
 | The agent cannot write to the issue | The connection uses the read-only URL, or the API key has no write permission for the team. Use `https://mcp.linear.app/mcp` and check the key |
 | The issue lost its other labels | `save_issue` got only the new label. Tell the agent to send the full label list |
 | The status did not change | The team has no status with that name. Create "QA passed" and "QA failed" for the team, or use your own names in the prompt |
-| A re-run added a second results comment | The agent did not find the marker. Tell it to read the comments with `list_comments` and edit the comment with `<!-- wopee-results issue=QAL-12 -->` |
+| A re-run added a second results comment | The agent did not find the marker. Tell it to read the comments with `list_comments` and edit the comment with `<!-- wopee-results issue=QAL-2 -->` |
 | The bug is not under the issue | `parentId` was missing or did not match the issue. Ask the agent to set it from the issue's id |
 | The bug has no picture | Expected: the screenshot stays in the Wopee.io run. Open the run link |
 | Cursor does not see `LINEAR_API_KEY` | Start Cursor from a terminal where the variable is set |
