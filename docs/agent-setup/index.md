@@ -2,7 +2,7 @@
 title: Set up Wopee.io with your coding agent
 description: Set up Wopee.io in a repository with npx -y @wopee-io/init@latest, run by you or Claude Code, Cursor, Copilot, Codex or OpenCode. What it changes, manual setup.
 type: How-to
-updated: 9 December 2026
+updated: 22 December 2026
 ---
 
 # Set up Wopee.io with your coding agent
@@ -65,12 +65,12 @@ The env file is written in both cases, because the test SDKs and CI read the key
 | --- | --- |
 | Claude Code | `.mcp.json` in the repository (the hosted server on Wopee.io Cloud) |
 | Cursor | `.cursor/mcp.json` |
-| GitHub Copilot in VS Code | `.vscode/mcp.json` |
+| GitHub Copilot in VS Code | `.mcp.json` in the repository (the local server) |
 | OpenCode | `opencode.json` |
 | OpenAI Codex | `~/.codex/config.toml` (Codex reads project config only in trusted projects) |
 | Other MCP clients | One entry in the client's MCP config file, added by the agent; you type the values into `.env` |
 
-VS Code now calls `.vscode/mcp.json` an older format. Copilot chats get that entry only by forwarding, which drops `envFile`. If the Wopee.io tools are missing or have no key in a Copilot chat, set up `.mcp.json` as in [GitHub Copilot](../guides/wopee-mcp/github-copilot.md#vs-code-agent-mode).
+Set up VS Code with version 1.4.1 or older of the command? It wrote `.vscode/mcp.json`, an older format whose `envFile` does not reach Copilot chats. Run the command again to write `.mcp.json`, then delete the `wopee` entry from the old file. See [GitHub Copilot](../guides/wopee-mcp/github-copilot.md#older-setups).
 
 It keeps other servers and comments in these files, never overwrites a different `wopee` entry without asking, and refuses to write the key into an env file that git tracks. In Commander, the key is listed as `wopee-init · <agent> · <machine> · <date>`.
 
@@ -86,7 +86,7 @@ It never:
 - **Nobody copies the key.** It travels from the api to the waiting command, encrypted to a one-time key the command made, and the command writes it straight to the git-ignored env file. No line the command prints contains it. Chat history is stored, so a key in the chat is a key in a transcript.
 - **Pasted it anyway?** Generate a new key in Commander and delete the pasted one under **Existing keys**. See [Rotate a key](../guides/api-keys.md#rotate-a-key).
 - **The key acts as you.** It works for one project, with the rights of the user who created it, and runs count toward that user's plan. Treat it like a password.
-- **The config holds no key**, so you can commit `.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json` or `opencode.json`. Each teammate runs the command and gets their own key.
+- **The config holds no key**, so you can commit `.mcp.json`, `.cursor/mcp.json` or `opencode.json`. Each teammate runs the command and gets their own key.
 - **What leaves your machine:** only the arguments of the tool calls your agent makes. The server does not read your repository.
 
 ## Set it up by hand
