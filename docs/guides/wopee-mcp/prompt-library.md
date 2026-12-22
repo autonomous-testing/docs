@@ -17,7 +17,7 @@ Name Wopee.io in the prompt, so the agent picks these tools and not a local brow
 List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
 ```
 
-Tools: none. The agent answers from the tools its client gives it, so use this prompt when you cannot find the tools in your client's UI. With the local server it lists 20 tools whose names start with `wopee_`. If it lists none, the server is not connected in this chat; for GitHub Copilot in VS Code see [See and enable the Wopee.io tools](github-copilot.md#see-and-enable-the-wopeeio-tools).
+Tools: none. The agent answers from the tools its client gives it, so use this prompt when you cannot find the tools in your client's UI. It lists 20 tools whose names start with `wopee_` (10 with a **Read only** connection). If it lists none, the server is not connected in this chat; for GitHub Copilot in VS Code see [See and enable the Wopee.io tools](github-copilot.md#see-and-enable-the-wopeeio-tools).
 
 ## What do I have?
 
@@ -123,7 +123,7 @@ Tools: `wopee_fetch_artifact` (`USER_STORIES`) → `wopee_update_artifact` (`USE
 Take screenshots of the checkout pages with Playwright and check them visually with Wopee.io.
 ```
 
-Tools: `wopee_start_visual_run` → `wopee_check_visual` for each PNG → `wopee_finish_visual_run`. The agent brings the screenshots itself; the tools upload them and compare them with their baselines, as the [visual testing SDKs](../../visual-testing.md) do. Needs the local server and version 1.43.0 or later. What each status means: [Visual check statuses](tools-reference.md#visual-check-statuses).
+Tools: `wopee_start_visual_run` → `wopee_check_visual` for each PNG → `wopee_finish_visual_run`. The agent brings the screenshots itself, and Wopee.io compares them with their baselines, as the [visual testing SDKs](../../visual-testing.md) do. Needs a connection that can write: the local server from version 1.43.0, or the remote server, where the agent [uploads the screenshots first](tools-reference.md#visual-checks-over-the-remote-server). What each status means: [Visual check statuses](tools-reference.md#visual-check-statuses).
 
 ## Prompts for testers and test managers
 

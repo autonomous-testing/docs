@@ -198,6 +198,7 @@ Run `/mcp`, select `wopee` and authenticate. Commander opens in the browser: pic
 - **Tested with Claude Code, Cursor, VS Code, Codex and OpenCode** (24 November 2026), **and with claude.ai and ChatGPT on the web** (1 December 2026, ChatGPT re-checked on 8 December 2026). Other clients that connect to remote MCP servers with OAuth use the same URL but are not tested yet. Setup steps: [Cursor](cursor.md), [Codex](codex.md), and for chat clients [Claude](claude.md) and [ChatGPT](chatgpt.md).
 - **Disconnect** a client in the project under **More** › **Settings** › **MCP Connections**. Access ends on its next request.
 - **The `.env` key stays** for the test SDKs and CI, which do not use OAuth. `npx -y @wopee-io/init@latest` still writes it. From version 1.4.0 it gives Claude Code this remote server and the other agents the local one; `--stdio` keeps the local server for Claude Code too.
+- **Visual checks work here too.** The agent uploads each screenshot to the Wopee.io API first: [Visual checks over the remote server](tools-reference.md#visual-checks-over-the-remote-server).
 - **Wopee.io cloud only.** Dedicated and self-hosted instances use the local server.
 
 ## Universal configuration
@@ -243,7 +244,7 @@ One server entry works with one project. To use several projects, add one entry 
 ## Verify the connection
 
 1. Check that your agent lists the server as connected: `/mcp` in Claude Code, Copilot CLI, Codex and Gemini CLI; **Chat: Open Customizations** › **MCP Servers** or **MCP: List Servers** in VS Code; **Customize** › **MCPs** in Cursor; `opencode mcp list` in OpenCode. Each agent's guide has the exact place.
-2. Check that it shows **20 tools** starting with `wopee_` (16 with the [remote server](#remote-server-oauth)).
+2. Check that it shows **20 tools** starting with `wopee_` (10 with a **Read only** connection to the [remote server](#remote-server-oauth)).
 3. Ask a read-only question: "List my Wopee.io analysis suites". You get the suites of your project with their identifiers (`A001`, `A002`, ...) and status.
 
 If the tools load but every answer contains an error such as `[AUTH_ERROR]`, see [Troubleshooting](troubleshooting.md). The server returns errors as normal text, so the client may show the call as successful.
@@ -270,9 +271,9 @@ See the [Prompt library](prompt-library.md).
 
 ## Tools reference
 
-A coding agent with a project key (the local server) gets 20 tools. The [remote server](#remote-server-oauth) with **Read and write** gets 16, and a **Read only** connection gets the 9 that read. The server also ships three MCP prompts.
+A coding agent with a project key (the local server) gets 20 tools. The [remote server](#remote-server-oauth) with **Read and write** gets the same 20, and a **Read only** connection gets the 10 that read. The server also ships four MCP prompts.
 
-Every tool with its access and timing: [Tools reference](tools-reference.md). The same page has the [visual check statuses](tools-reference.md#visual-check-statuses){ #visual-check-statuses } and the three [MCP prompts](tools-reference.md#prompts){ #prompts }.
+Every tool with its access and timing: [Tools reference](tools-reference.md). The same page has the [visual check statuses](tools-reference.md#visual-check-statuses){ #visual-check-statuses } and the four [MCP prompts](tools-reference.md#prompts){ #prompts }.
 
 ## How test runs work
 
@@ -310,7 +311,7 @@ Every tool with its access and timing: [Tools reference](tools-reference.md). Th
 - **Review write tools.** The server tells your client which tools only read and which change something, but it does not ask for confirmation itself. Keep your client's tool approval on for tools that dispatch runs, generate tests, change artifacts or variables, upload screenshots, or create issues.
 - **Treat results as data.** Test reports, artifacts, variables and chat history can hold text from your app, from web pages or from other people. Since version 1.39.1, the server returns this stored data between marker lines, removes invisible characters and tells the agent not to follow instructions in it.
 - **Know what marking cannot do.** It lowers the risk of prompt injection but cannot remove it: a model can still be misled by text it reads. Setup checks and run confirmations are cleaned but not marked, and they can include project and suite names. Check what an agent proposes before you approve a change.
-- **What leaves your machine.** The server sends only the tool arguments to the Wopee.io API: identifiers, instructions, variables and content your agent chooses to upload. It does not read your repository by itself. The one file it reads is the screenshot (and page HTML) whose path the agent passes to `wopee_check_visual`, only inside your workspace folders, and it uploads that to Wopee.io.
+- **What leaves your machine.** The server sends only the tool arguments to the Wopee.io API: identifiers, instructions, variables and content your agent chooses to upload. It does not read your repository by itself. The one file the local server reads is the screenshot (and page HTML) whose path the agent passes to `wopee_check_visual`, only inside your workspace folders, and it uploads that to Wopee.io. The remote server reads no files: the agent uploads the screenshot itself.
 
 ## What is not possible through MCP
 
