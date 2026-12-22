@@ -2,7 +2,7 @@
 title: After your first analysis
 description: "Run the tests still under NOT RUN, choose between a re-run and a new analysis, schedule a daily test plan, set notifications, run tests from your coding agent."
 type: How-to
-updated: 8 December 2026
+updated: 22 December 2026
 ---
 
 # After your first analysis
@@ -43,7 +43,7 @@ There are three ways to "run it again". They cost very different amounts of step
 
 **Re-run the tests you have first.** It is the cheapest option, and it is the right one after most fixes: a test that stopped at the sign-in page signs in once the [test account](test-behind-a-login.md#add-a-test-account) is set. Start a new analysis only when you need tests that do not exist yet.
 
-Only your very first analysis started in Commander is free, once per account. It stays used when it stopped early, and an analysis of a demo app uses it too.
+Only your very first analysis is free, once per account. It stays used when it stopped early, and an analysis of a demo app uses it too.
 
 ## Run them every day: a test plan { #daily-test-plan }
 

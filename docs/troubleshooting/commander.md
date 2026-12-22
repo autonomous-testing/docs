@@ -2,7 +2,7 @@
 title: Troubleshooting Commander
 description: Fix the messages Wopee.io Commander shows on a new project and a first analysis - the app returned an error or is not reachable, private network, we couldn't check your app's URL, project limit, waiting for a live browser session, agent needs your input, crawling failed, ran out of time, login failed, stopped before it could report, step limit, content policy, and which version you are on (About Wopee.io Commander, Copy diagnostics).
 type: How-to
-updated: 13 December 2026
+updated: 22 December 2026
 ---
 
 # Troubleshooting Commander
@@ -11,7 +11,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 
 !!! note "Retries count on the free plan"
 
-    The free plan gives the testing agent 50 steps every 5 hours, counted across your projects. A run is refused when fewer than 5 steps are left. Your first analysis started in Commander does not count, once per account, even when it ends early. Every later analysis, **Re-run crawl** and test run counts. So after a fix, re-run the tests you already have first, and start a new analysis only when you need new tests.
+    The free plan gives the testing agent 50 steps every 5 hours, counted across your projects. A run is refused when fewer than 5 steps are left. Your first analysis does not count, once per account, even when it ends early. Every later analysis, **Re-run crawl** and test run counts. So after a fix, re-run the tests you already have first, and start a new analysis only when you need new tests.
 
 ## Enter a full URL, for example https://example.com { #enter-a-full-url }
 

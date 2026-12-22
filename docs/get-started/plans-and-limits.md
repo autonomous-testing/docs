@@ -2,7 +2,7 @@
 title: Plans and limits
 description: "The Wopee.io free plan never expires: 50 steps every 5 hours, 2 open projects (demos don't count), a free first analysis. What a step is, how to use them."
 type: Reference
-updated: 8 December 2026
+updated: 22 December 2026
 ---
 
 # Plans and limits
@@ -51,7 +51,7 @@ During some promotions a **usage boost** raises the limit for a few days. The to
 
 _Also called: free crawl, first analysis free, why did the second analysis use my steps._
 
-The analysis Commander starts when you create a project with **Explore the app and generate tests** on does not count against your steps, and neither do the tests it starts on its own. An analysis you start later from the **Analysis** tab always counts, even if it is your first. The free analysis holds once per account, while none of your projects has been explored yet:
+Your first analysis does not count against your steps, and neither do the tests it starts on its own. It does not matter how you start it: Commander starts it when you create a project with **Explore the app and generate tests** on, or you start it later from the **Analysis** tab or from your coding agent. The free analysis holds once per account:
 
 - It stays used when the analysis stopped early, for example at a login or an unreachable URL.
 - **An analysis of a demo app uses it too.** If you try a demo first, the first analysis of your own app counts against the 50 steps.
