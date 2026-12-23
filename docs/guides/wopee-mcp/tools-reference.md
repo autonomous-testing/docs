@@ -2,14 +2,14 @@
 title: Wopee.io MCP server tools reference
 description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, read or write, how long it takes, which connection has it, visual check statuses, prompts."
 type: Reference
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 
 # Tools reference
 
 The tools the [Wopee.io MCP server](index.md) gives your agent, the statuses a visual check returns, and the four built-in MCP prompts. For prompts that use these tools, see the [Prompt library](prompt-library.md).
 
-A coding agent with a project key (the local server) gets 20 tools: every tool below except the two chat tools. The [remote server](index.md#remote-server-oauth) with **Read and write** gets the same 20, and a **Read only** connection gets the 10 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
+A coding agent with a project key (the local server) gets 21 tools: every tool below except the two chat tools. The [remote server](index.md#remote-server-oauth) with **Read and write** gets the same 21, and a **Read only** connection gets the 11 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
 
 | Tool | What it does | Access | Timing |
 | --- | --- | --- | --- |

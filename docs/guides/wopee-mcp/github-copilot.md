@@ -2,7 +2,7 @@
 title: Add the Wopee.io MCP server to GitHub Copilot
 description: "Set up the Wopee.io MCP server in GitHub Copilot: VS Code (.mcp.json, remote server or API key), Copilot CLI with copilot mcp add, and the cloud agent."
 type: How-to
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 
 # Add the Wopee.io MCP server to GitHub Copilot
@@ -153,7 +153,7 @@ If you cannot find the tools in the UI, ask Copilot in the chat. Copilot answers
 List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
 ```
 
-Copilot lists 20 tools (10 with a **Read only** connection) whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
+Copilot lists 21 tools (11 with a **Read only** connection) whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
 
 A list is not a call. To check that the tools reach your project, ask:
 

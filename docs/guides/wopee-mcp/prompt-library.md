@@ -2,7 +2,7 @@
 title: Prompt library for the Wopee.io MCP server
 description: "Copy-paste prompts for the Wopee.io MCP server: list and run tests, generate tests from an app or a spec, file failed runs as GitHub issues, screenshots."
 type: How-to
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 
 # Prompt library
@@ -17,7 +17,7 @@ Name Wopee.io in the prompt, so the agent picks these tools and not a local brow
 List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
 ```
 
-Tools: none. The agent answers from the tools its client gives it, so use this prompt when you cannot find the tools in your client's UI. It lists 20 tools whose names start with `wopee_` (10 with a **Read only** connection). If it lists none, the server is not connected in this chat; for GitHub Copilot in VS Code see [See and enable the Wopee.io tools](github-copilot.md#see-and-enable-the-wopeeio-tools).
+Tools: none. The agent answers from the tools its client gives it, so use this prompt when you cannot find the tools in your client's UI. It lists 21 tools whose names start with `wopee_` (11 with a **Read only** connection). If it lists none, the server is not connected in this chat; for GitHub Copilot in VS Code see [See and enable the Wopee.io tools](github-copilot.md#see-and-enable-the-wopeeio-tools).
 
 ## What do I have?
 

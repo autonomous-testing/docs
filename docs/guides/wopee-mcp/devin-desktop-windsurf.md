@@ -2,7 +2,7 @@
 title: Add Wopee.io MCP to Devin Desktop (Windsurf)
 description: Set up the Wopee.io MCP server in Devin Desktop, formerly Windsurf, with mcp_config.json. API key with ${env:VAR}, verify in Cascade, Devin cloud setup.
 type: How-to
-updated: 8 December 2026
+updated: 23 December 2026
 ---
 
 # Add the Wopee.io MCP server to Devin Desktop (formerly Windsurf)
@@ -44,7 +44,7 @@ Before you start: Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT
 
 ## Verify the Wopee.io MCP server is connected
 
-In the Cascade panel, open the **...** menu › **MCPs**. The `wopee` server lists 20 tools. Devin Desktop allows up to 100 tools across all servers; disable tools you do not need if you reach the limit.
+In the Cascade panel, open the **...** menu › **MCPs**. The `wopee` server lists 21 tools. Devin Desktop allows up to 100 tools across all servers; disable tools you do not need if you reach the limit.
 
 ## Devin (cloud)
 
