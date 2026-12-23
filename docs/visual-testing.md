@@ -2,7 +2,7 @@
 title: Visual testing with your own tests
 description: "Add Wopee.io visual checks to existing Playwright, Cypress, WebdriverIO or Robot Framework tests: projects, API keys, baselines, branches and the GraphQL API."
 type: How-to
-updated: 8 December 2026
+updated: 23 December 2026
 ---
 
 # Visual testing with your own tests
@@ -105,6 +105,31 @@ On the next run, matching steps are `ok` and changed steps are `unresolved`:
 - Set the branch of a run with `WOPEE_BRANCH_NAME` (or the `branchName` option of the plugin). The SDKs default to `master`.
 - Approved baselines are listed under **More** › **Baselines**. There you can delete baselines and merge the baselines of one branch into another (**Merge Branches**), for example after a feature branch is merged.
 - **Add Baseline** in **More** › **Baselines** defaults to the branch `main`, while the SDKs default to `master`. Use the same branch name in both places, or a baseline you add by hand is never compared with your runs.
+
+## Check a screenshot in the Assistant { #check-in-the-assistant }
+
+_Also called: visual check in the chat, compare an attached image._
+
+You can compare a screenshot with its baseline without writing a test. You need to be a project admin.
+
+1. In the project, open the **Assistant** and attach the screenshot, or paste it into the message. One message takes up to 5 files.
+2. Ask for a visual check and say what the screenshot shows, for example:
+
+    ```text
+    Run a visual check on this screenshot. Scenario: Cart. Step: Cart page.
+    ```
+
+3. The Assistant answers with the status of each screenshot, the difference in percent and a link to the step in **Runs**.
+4. The first check of a step is `new`. Open the link and [approve the screenshot](#3-review-in-runs) to make it the baseline. The Assistant cannot approve or reject for you.
+
+Every message that asks for a check opens its own entry in **Runs**, named `Chat check` with the date and time in UTC.
+
+- **Use the same names every time.** The scenario and the step decide which baseline is used. Without names in your message, the Assistant takes them from an earlier check in the chat or from your description.
+- **Send PNG.** JPEG and WebP images are converted to PNG first. Their compression changes pixels, so they are often `unresolved` against a PNG baseline although the page looks the same.
+- **Keep the size the same.** Take the screenshot in the same browser window size as the baseline. Another size shows up as a difference.
+- **To compare with a baseline of your tests,** give its name as listed under **More** › **Baselines**, its branch when it is not `master`, and any labels it has for OS, browser, viewport or device. When one of them does not match, the check returns `new`. A baseline with custom tags cannot be used here.
+
+This works in the Assistant in Commander, not in Slack or Microsoft Teams. To check screenshots from your coding agent, use the [Wopee.io MCP server](guides/wopee-mcp/tools-reference.md).
 
 ## Wait for fonts and images before tracking
 

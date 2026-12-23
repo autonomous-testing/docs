@@ -2,7 +2,7 @@
 title: Glossary
 description: "What Wopee.io terms mean: Commander, analysis, crawl, user story, test, scenario, intent and scripted tests, the three meanings of step, run, verdicts."
 type: Reference
-updated: 8 December 2026
+updated: 23 December 2026
 ---
 
 # Glossary
@@ -188,9 +188,9 @@ More: [Watch and steer the live agent](concepts/analysis-process.md#workspace-li
 
 ### Assistant { #assistant }
 
-The chat in a Commander project. It can start runs, shows a card for each finished run with **Explain failures**, and proposes changes such as a change to the project context.
+The chat in a Commander project. It can start runs, shows a card for each finished run with **Explain failures**, proposes changes such as a change to the project context, and compares an attached screenshot with its baseline.
 
-More: [Get help](guides/debug-a-run.md#get-help)
+More: [Get help](guides/debug-a-run.md#get-help) and [Check a screenshot in the Assistant](visual-testing.md#check-in-the-assistant)
 
 ### Agent skill { #agent-skill }
 
