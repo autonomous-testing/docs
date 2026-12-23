@@ -2,14 +2,14 @@
 title: Wopee.io MCP server tools reference
 description: "Every tool of the Wopee.io MCP server (wopee-mcp): what it does, read or write, how long it takes, which connection has it, visual check statuses, prompts."
 type: Reference
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 
 # Tools reference
 
-The tools the [Wopee.io MCP server](index.md) gives your agent, the statuses a visual check returns, and the three built-in MCP prompts. For prompts that use these tools, see the [Prompt library](prompt-library.md).
+The tools the [Wopee.io MCP server](index.md) gives your agent, the statuses a visual check returns, and the four built-in MCP prompts. For prompts that use these tools, see the [Prompt library](prompt-library.md).
 
-A coding agent with a project key (the local server) gets 20 tools: every tool below except the two chat tools. The [remote server](index.md#remote-server-oauth) with **Read and write** gets 16: not the four visual run tools either, because a check reads the screenshot from your disk. A **Read only** connection gets the 9 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
+A coding agent with a project key (the local server) gets 21 tools: every tool below except the two chat tools. The [remote server](index.md#remote-server-oauth) with **Read and write** gets the same 21, and a **Read only** connection gets the 11 that read. The chat tools are offered only inside Commander's Assistant. With a key, every tool works in the project set by `WOPEE_PROJECT_UUID`; with the remote server, in the project picked at sign-in. **Write** tools change data in your project; let your agent ask before it calls them.
 
 | Tool | What it does | Access | Timing |
 | --- | --- | --- | --- |
@@ -32,10 +32,10 @@ A coding agent with a project key (the local server) gets 20 tools: every tool b
 | `wopee_read_chat_history` | Reads the project chat. Only inside Commander's Assistant; not offered with a project key or the remote server | read | seconds |
 | `wopee_setup_check` | Checks the connection: the project, its app URL, the plan and steps left, and a Commander link. With a key, names the problem when the key belongs to another project or is rejected | read | seconds |
 | `wopee_search_docs` | Searches docs.wopee.io and returns the matching sections with their page URL | read | seconds |
-| `wopee_start_visual_run` | Opens a new visual run on a branch (default `master`) and returns its `runId`, or joins an existing run by `runId`; a `runId` the project does not have is an error and opens nothing. Local server only | write | seconds |
-| `wopee_check_visual` | Uploads a PNG from your workspace and compares it with its baseline. Returns the status, the diff percentage, the checkpoint ID and a Commander link. Local server only | write | seconds, up to 3 min |
-| `wopee_fetch_visual_run` | Reads a visual run without closing it: its name, branch, status and pass rate. Local server only | read | seconds |
-| `wopee_finish_visual_run` | Closes the run and returns its steps and scenarios counted by status, with a Commander link to the run. Local server only | write | seconds |
+| `wopee_start_visual_run` | Opens a new visual run on a branch (default `master`) and returns its `runId`, or joins an existing run by `runId`; a `runId` the project does not have is an error and opens nothing. Over the remote server it also returns how to [upload screenshots](#visual-checks-over-the-remote-server) | write | seconds |
+| `wopee_check_visual` | Compares a PNG with its baseline. Returns the status, the diff percentage, the checkpoint ID and a Commander link. The local server reads the PNG from your workspace; over the remote server the agent [uploads it first](#visual-checks-over-the-remote-server) | write | seconds, up to 3 min |
+| `wopee_fetch_visual_run` | Reads a visual run without closing it: its name, branch, status and pass rate | read | seconds |
+| `wopee_finish_visual_run` | Closes the run and returns its steps and scenarios counted by status, with a Commander link to the run | write | seconds |
 
 `wopee_generate_artifact` types: `APP_CONTEXT`, `GENERAL_USER_STORIES`, `USER_STORIES_WITH_TEST_CASES`, `TEST_CASES`, `TEST_CASE_STEPS`, `REUSABLE_TEST_CASES`, `REUSABLE_TEST_CASE_STEPS`. Generate in order: app context, then user stories, then test cases, then steps.
 
@@ -78,20 +78,37 @@ A coding agent with a project key (the local server) gets 20 tools: every tool b
 
 - **One run per start.** Each `wopee_start_visual_run` opens a new run: the date, time and 4 random characters are added to its name. To add screenshots to a run an SDK opened in CI, pass its suite UUID as `runId`.
 - **Baselines per environment.** A baseline belongs to a `trackName` (default `<scenario>-<step>`) and to the `os`, `browser`, `device` and `viewport` labels. Screenshots taken on your machine rarely match baselines taken on CI runners, so keep local baselines on their own branch, or pass `baselineBranch` on purpose. See [Baselines and branches](../../visual-testing.md#baselines-and-branches).
-- **Only workspace files.** The server reads a PNG only inside the folders your client opened (or its working directory), up to 25 MB.
+- **Only workspace files.** The local server reads a PNG only inside the folders your client opened (or its working directory), up to 25 MB.
 - **Repeats replay.** The same check with the same inputs within 10 minutes returns the first answer. To compare a screenshot again, check it in a new run.
 - **Read a run without closing it.** `wopee_fetch_visual_run` returns the run's name, branch, status (`IN_PROGRESS` while open, `FINISHED` once closed) and pass rate, the percent of its scenarios that pass. It does not count steps by status; `wopee_finish_visual_run` does.
 - **Finish again after a review.** `wopee_finish_visual_run` counts the statuses at the time of the call. After someone approves or rejects screenshots in Commander, ask the agent to finish the run again: it changes nothing and counts the new decisions.
 
+### Visual checks over the remote server
+
+The [remote server](index.md#remote-server-oauth) cannot read files on your machine, so your agent uploads each screenshot straight to the Wopee.io API and then checks it by its number:
+
+1. `wopee_start_visual_run` returns the `runId` and an `upload` block: a ready `curl` command, one credential for the whole run and `expiresAt`, one hour ahead.
+2. For each screenshot, the agent runs the command with an index it picks, from 1 to 999: the first PNG goes to `1.png`, the next to `2.png`. To keep the page's HTML too, it uploads the file to the same index, for example `1.html`.
+3. `wopee_check_visual` takes that `index` instead of `imagePath`, and `withHtml: true` when the HTML was uploaded.
+4. `wopee_finish_visual_run` closes the run.
+
+- **What it needs.** A **Read and write** connection, whose user is an admin of the project, and an agent that can run `curl` and reach `api.wopee.io`. A chat that cannot run commands on your files cannot upload; use a coding agent there.
+- **One hour per run.** After `expiresAt` uploads are refused, and the agent starts a new run. Results already in Commander stay.
+- **Size.** A PNG up to 25 MB, HTML up to 10 MB.
+- **Replace a screenshot.** A new upload to the same index replaces the file, and the next check compares the new one.
+- **Uploaded files are temporary.** Wopee.io deletes them some time after the upload. A checked screenshot is kept with its result.
+- **The credential only uploads to that run.** It reads nothing and gives no access to your project. Still, do not save it or post it.
+
 ## Prompts
 
-The server also ships three MCP prompts. In Claude Code they appear as slash commands, for example `/mcp__wopee__run-test`; other clients list them in their prompt or command picker.
+The server also ships four MCP prompts. A **Read only** connection gets the first two. In Claude Code they appear as slash commands, for example `/mcp__wopee__run-test`; other clients list them in their prompt or command picker.
 
 | Prompt | What the agent does |
 | --- | --- |
 | `fetch-project-summary` | Lists your suites, user stories and test cases as two tables |
 | `fetch-test-results` | Lists the latest results per suite, with a section for failed reports |
 | `run-test` | Finds the test case that matches your request, asks "Run this test? (yes/no)", starts it and fetches the result. If nothing matches, offers a full analysis or a quick single test |
+| `test-issue` | Tests a ticket from your issue tracker, one test case per acceptance criterion, and posts the result on it. See [Issue trackers](issue-trackers/index.md) |
 
 ## Related topics
 
