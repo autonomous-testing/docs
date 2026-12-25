@@ -77,7 +77,7 @@ Test ticket DEMO-42 with Wopee.io and post the result on the ticket. The app is 
 
 1. Read the ticket. Take the acceptance criteria and any test data from it. If it has no acceptance criteria, stop and tell me.
 2. Run wopee_setup_check. If the project's app URL is not the app above, stop and ask me.
-3. In Wopee.io, add the ticket as one user story named "DEMO-42 <ticket title>", with one test case per acceptance criterion named "DEMO-42 AC1", "DEMO-42 AC2" and so on. Keep every existing user story. In each test case give the objective (quote the criterion), the preconditions, the steps and the expected result, with the exact values from the ticket. Write what the ticket asks for, not what the app does today.
+3. In Wopee.io, add the ticket as one user story named "DEMO-42 <ticket title>", with one test case per acceptance criterion named "DEMO-42 AC1: <title>", "DEMO-42 AC2: <title>" and so on. The title is two to five words in the style of a film title that say what the criterion checks, for example "DEMO-42 AC1: The Vanishing Delivery Fee". Keep every existing user story. In each test case give the objective (quote the criterion), the preconditions, the steps and the expected result, with the exact values from the ticket. Write what the ticket asks for, not what the app does today.
 4. Start the runs with wopee_dispatch_agent, then call wopee_wait_for_execution again until every run has a verdict. Never report a verdict before the run has one.
 5. Download each run's screenshot right away and attach the file to the ticket.
 6. Add one new comment to the ticket: a line with the count ("2 of 3 acceptance criteria passed"), where it was tested, and a table with the criterion, the verdict and one sentence on what you saw. Link each run in Commander and name the attached files. Do not paste a screenshot link.
@@ -212,7 +212,7 @@ Re-test DEMO-42 with Wopee.io and post the result on the ticket.
 
 The agent reads `USER_STORIES`, finds the user story whose name starts with `DEMO-42` and runs its test cases again. It creates no new tests. Then it adds a new comment, swaps the label and moves the status.
 
-- **Keep the key in the names.** The user story is named `DEMO-42 <ticket title>` and its test cases `DEMO-42 AC1`, `DEMO-42 AC2`. The key is how the agent, and you in Commander, find the tests again.
+- **Keep the key in the names.** The user story is named `DEMO-42 <ticket title>` and its test cases `DEMO-42 AC1: <title>`, `DEMO-42 AC2: <title>`. The key is how the agent, and you in Commander, find the tests again. The short title is how you recognise each test at a glance.
 - **Criteria changed on the ticket?** Say so. The agent updates the matching test cases before it runs them.
 - **One suite per ticket?** The agent finds the analysis by its name with `wopee_fetch_analysis_suites`.
 
