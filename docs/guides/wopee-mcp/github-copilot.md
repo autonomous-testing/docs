@@ -2,7 +2,7 @@
 title: Add the Wopee.io MCP server to GitHub Copilot
 description: "Set up the Wopee.io MCP server in GitHub Copilot: VS Code (.mcp.json, remote server or API key), Copilot CLI with copilot mcp add, and the cloud agent."
 type: How-to
-updated: 9 December 2026
+updated: 23 December 2026
 ---
 
 # Add the Wopee.io MCP server to GitHub Copilot
@@ -18,7 +18,7 @@ The VS Code steps follow the VS Code documentation for VS Code 1.150 (December 2
 There are two ways to connect:
 
 - **Remote server** (recommended): Copilot connects to `https://mcp.wopee.io/mcp` and you sign in once in the browser. No API key and no Node.js. Wopee.io cloud only.
-- **Local server**: Copilot starts `wopee-mcp` with `npx`, with the API key from an environment variable. Use it for a dedicated or self-hosted Wopee.io instance, or for the visual check tools, which read screenshots from your disk. It needs Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
+- **Local server**: Copilot starts `wopee-mcp` with `npx`, with the API key from an environment variable. Use it for a dedicated or self-hosted Wopee.io instance. It needs Node.js 20.18 or newer, and `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from **More** › **Settings** › **API Keys** in your project ([how](../api-keys.md)).
 
 Copilot chats in VS Code read the server from `.mcp.json` in the workspace root, or from your Copilot user configuration. Both use a top-level `mcpServers` object. Still on `.vscode/mcp.json` with `servers`? See [Older setups](#older-setups).
 
@@ -153,7 +153,7 @@ If you cannot find the tools in the UI, ask Copilot in the chat. Copilot answers
 List the Wopee.io tools you can use in this chat. For each one, give its name and one sentence on what it does. Do not call any tool.
 ```
 
-With the local server, Copilot lists 20 tools whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
+Copilot lists 21 tools (11 with a **Read only** connection) whose names start with `wopee_`, for example `wopee_setup_check`, `wopee_fetch_test_inventory`, `wopee_dispatch_agent` and `wopee_wait_for_execution`. All of them: [Tools reference](tools-reference.md). If Copilot lists none, or only its own browser tools, the Wopee.io tools are not available in this chat: check the server and the tools above, then start a new chat.
 
 A list is not a call. To check that the tools reach your project, ask:
 

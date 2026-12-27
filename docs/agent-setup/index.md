@@ -2,7 +2,7 @@
 title: Set up Wopee.io with your coding agent
 description: Set up Wopee.io in a repository with npx -y @wopee-io/init@latest, run by you or Claude Code, Cursor, Copilot, Codex or OpenCode. What it changes, manual setup.
 type: How-to
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 
 # Set up Wopee.io with your coding agent
@@ -187,4 +187,4 @@ How many tests do I have in Wopee.io, and which ones have never run?
 
 - [Your first test from your coding agent](../guides/wopee-mcp/first-test.md): from the first question to a verdict, with sample outputs
 - [Troubleshooting](../guides/wopee-mcp/troubleshooting.md): every error message and its fix
-- [Wopee.io MCP server](../guides/wopee-mcp/index.md): all 20 tools, prompts and how runs work
+- [Wopee.io MCP server](../guides/wopee-mcp/index.md): all 21 tools, prompts and how runs work

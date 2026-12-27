@@ -2,7 +2,7 @@
 title: Your first test from your coding agent
 description: "Run your first Wopee.io test from Claude Code, Cursor, Copilot or Codex via the MCP server: what the agent asks, PASSED, FAILED, INCOMPLETE and the step limit."
 type: Tutorial
-updated: 22 December 2026
+updated: 23 December 2026
 steps: true
 ---
 
@@ -16,7 +16,7 @@ From the first question to a verdict, in your coding agent's chat. Each step sho
 
 ## Before you start
 
-- The Wopee.io MCP server is connected: your agent lists the `wopee` server with 20 tools (16 with the remote server). Not yet? [Let your agent set it up](../../agent-setup/index.md) or follow the [quick start](index.md#quick-start).
+- The Wopee.io MCP server is connected: your agent lists the `wopee` server with 21 tools (11 with a **Read only** connection). Not yet? [Let your agent set it up](../../agent-setup/index.md) or follow the [quick start](index.md#quick-start).
 - Your project's app URL is reachable from the internet. The tests run on Wopee.io's cloud runners, so `localhost` does not work. Running it locally? [Expose it with a tunnel or use a deployed URL](../expose-local-app.md).
 
 !!! warning "Free plan: 50 steps every 5 hours"
