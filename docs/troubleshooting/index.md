@@ -40,6 +40,8 @@ _Also called: new project, sign-up, first crawl, exploration failed, analysis fa
 | _"Login failed."_ | [Login failed.](commander.md#login-failed) |
 | _"The agent could not finish exploring."_ | [The agent could not finish exploring.](commander.md#agent-could-not-finish) |
 | _"The agent reported a problem."_ | [The agent reported a problem.](commander.md#agent-reported-a-problem) |
+| _"The agent needed your help and nobody answered."_ | [The agent needed your help and nobody answered.](commander.md#crawling-stopped-no-answer) |
+| _"The agent stopped unexpectedly."_ | [The crawl stopped before it could report.](commander.md#crawl-stopped-before-report) |
 | _"The crawl stopped before it could report."_ | [The crawl stopped before it could report.](commander.md#crawl-stopped-before-report) |
 | _"Crawling stopped"_ | [Crawling stopped](commander.md#crawling-stopped) |
 | _"Image processing blocked due to content policy violation"_ in the logs | [Content policy](commander.md#content-policy) |
