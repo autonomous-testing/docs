@@ -160,6 +160,8 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 - [Login failed.](#login-failed)
 - [The agent could not finish exploring.](#agent-could-not-finish)
 - [The agent reported a problem.](#agent-reported-a-problem)
+- [The agent needed your help and nobody answered.](#crawling-stopped-no-answer)
+- [The agent stopped unexpectedly.](#crawl-stopped-before-report)
 - [The crawl stopped before it could report.](#crawl-stopped-before-report)
 
 **Re-run crawl** counts toward your steps, see the note at the top of this page.
@@ -266,18 +268,34 @@ If the agent asks a question with options instead, pick one. Until you answer, t
 
 **More:** [Read your first results](../first-green-test/read-your-first-results.md)
 
+## The agent needed your help and nobody answered. { #crawling-stopped-no-answer }
+
+**Also called:** agent waited for me, hand-off timed out, no test account, stopped at the login page.
+
+**Where:** under "Crawling stopped", followed by "It waited for you to sign in or solve a check, then stopped." The box below quotes what the agent asked for.
+
+**Cause:** the agent reached something it can't do alone (a login without a test account, a CAPTCHA, a code sent by SMS) and asked you to take over. It waited, nobody answered, so the crawl stopped.
+
+**Fix:**
+
+- Add a test account: `TESTING_USERNAME` and `TESTING_PASSWORD` in **Variables & Knowledge**. Then click **Re-run crawl**, and the agent signs in on its own.
+- For a CAPTCHA or an SMS code, use a [staging URL without it](../guides/test-localhost.md#cloudflare-captcha).
+- Or stay on the page during the next crawl and answer when the agent asks.
+
+**More:** [Test an app behind a login](../first-green-test/test-behind-a-login.md#add-a-test-account)
+
 ## The crawl stopped before it could report. { #crawl-stopped-before-report }
 
 **Also called:** crawl died, no report, nothing recorded, run failed after a few seconds.
 
-**Where:** under "Crawling failed", followed by "Nothing was recorded — no agent report, steps or screenshots." or "Its partial results are below."
+**Where:** under "Crawling failed", followed by "Nothing was recorded — no agent report, steps or screenshots." or "Its partial results are below." When Commander knows that the agent was lost, it says "The agent stopped unexpectedly. This was on our side, not a problem with your app." instead.
 
 **Cause:** the run ended before the agent wrote its report. A failure in the first seconds is usually the runner (it could not start or was lost). Later in the run, a common cause is an AI model refusal, see [content policy](#content-policy).
 
 **Fix:**
 
 - Re-run the crawl. A failure this early is often temporary.
-- If it fails again, open the logs and look for the first error.
+- If it fails again, open the logs and look for the first error. For "The agent stopped unexpectedly.", write to [help@wopee.io](mailto:help@wopee.io) with the project name.
 - Check the app's address in **Project settings** and the login details in **Variables & Knowledge**.
 
 ## Crawling stopped { #crawling-stopped }
