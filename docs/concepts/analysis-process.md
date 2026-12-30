@@ -1,7 +1,7 @@
 ---
 title: "Analysis Process"
 description: "How a Wopee.io analysis explores your web app and turns it into tests: start an analysis, steer the live agent, edit user flows and publish scenarios."
-updated: 8 December 2026
+updated: 30 December 2026
 type: Concept
 ---
 
@@ -140,7 +140,7 @@ Generated scenarios take concrete values such as prices and limits from the appl
 
 The **Scenarios** board groups the scenarios of the analysis into **RUNNING NOW**, **QUEUED**, **NOT RUN** and **COMPLETED**. The **Initial crawl** card is the crawl itself.
 
-- **Run a scenario:** click ▶ on its card, or open it and click **Run**. **Interactive run (headed)** is on, so you can watch the run live. If the scenario has no steps yet, **Save steps from this run** stores the steps the agent takes.
+- **Run a scenario:** click ▶ on its card, or open it and click **Run**. **Interactive run (headed)** is on, so you can watch the run live. **Run mode** decides [how much AI takes part](run-modes.md). If the scenario has no steps yet, **Save steps from this run** stores the steps the agent takes.
 - **Read a result:** open a scenario. **Test Runs** lists its runs; each has a **Report** with the verdict and every step, **Steps**, **Playwright report** and **Logs**. See [Read your first results](../first-green-test/read-your-first-results.md).
 - **Edit steps:** in **Steps**, click **Edit**, change the steps and click **Save**.
 - **Write a scenario by hand:** click **+ New test**, give it a name and a description, click **Create** and add its steps. Hand-written scenarios are filed under the user story "Manually added scenarios".
@@ -215,7 +215,7 @@ With no test cases yet, the step offers **Generate test cases**, **Add user stor
 
 **Edit and organise.** Each user story has **Edit user story**, **Delete user story** and **Add test case**. Each test case has a ⋮ menu with **Edit**, **Duplicate**, **Delete** and **Stop/Dequeue**.
 
-**Run.** Click ▶ next to a test case, or select several and click **Run tests**. The run dialog has two switches:
+**Run.** Click ▶ next to a test case, or select several and click **Run tests**. The run dialog has the [**Run mode**](run-modes.md) choice and two switches:
 
 - **Save steps from this run** (on): when the test case has no steps yet, the agent's steps are saved to it.
 - **Interactive run (headed)** (off): watch the run live and take control. Off means a headless run.

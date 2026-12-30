@@ -2,7 +2,7 @@
 title: After your first analysis
 description: "Run the tests still under NOT RUN, choose between a re-run and a new analysis, schedule a daily test plan, set notifications, run tests from your coding agent."
 type: How-to
-updated: 22 December 2026
+updated: 30 December 2026
 ---
 
 # After your first analysis
@@ -23,7 +23,7 @@ At the end of the first analysis, the agent starts up to 4 of the tests it wrote
 
 ![A test under NOT RUN on the analysis board: click ▶, then Run in the Run test case dialog, and the test moves to Running now with the live browser](../img/guides/run-tests/run-waiting-test.webp){ width="700" height="427" loading="lazy" }
 
-**Several tests at once:** open **Scenarios**, tick the tests and click **Run (N)**. The selection starts as one run, also with tests from several analyses. Tests that have no steps yet are skipped there; run those with ▶. Or put the tests in a [test plan](#daily-test-plan) and click **Run now**. The plan runs all its tests, one after another.
+**Several tests at once:** open **Scenarios**, tick the tests and click **Run (N)**. The selection starts as one run, also with tests from several analyses. Or put the tests in a [test plan](#daily-test-plan) and click **Run now**. The plan runs all its tests, one after another.
 
 !!! warning "These runs use free-plan steps"
 

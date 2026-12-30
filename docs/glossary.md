@@ -2,7 +2,7 @@
 title: Glossary
 description: "What Wopee.io terms mean: Commander, analysis, crawl, user story, test, scenario, intent and scripted tests, the three meanings of step, run, verdicts."
 type: Reference
-updated: 8 December 2026
+updated: 30 December 2026
 ---
 
 # Glossary
@@ -128,7 +128,7 @@ More: [Intent-driven and Scripted Tests](concepts/intent-and-scripted-tests.md)
 
 _Also called: test with steps._
 
-A test with saved steps. The agent follows the steps in order, starting from each step's recorded locator. A scripted test is still run by the AI agent.
+A test with saved steps. The agent follows the steps in order, starting from each step's recorded locator. How much AI takes part in its run depends on the [run mode](#run-mode).
 
 More: [Intent-driven and Scripted Tests](concepts/intent-and-scripted-tests.md#the-difference-is-the-steps)
 
@@ -170,6 +170,22 @@ The project setting that decides how tests started together run. With **Sequenti
 
 More: [Order and queue](guides/run-tests.md#order-and-queue) and [Stop queue on failure](guides/run-tests.md#stop-queue-on-failure)
 
+### Run mode { #run-mode }
+
+_Also called: execution mode, Adaptive, Hybrid, Strict, run without AI._
+
+How the saved steps of a test run. **Adaptive** (the default): the AI agent performs them and works around changes. **Hybrid**: they run as written, and AI does only what a step does not have saved. **Strict**: they run exactly as written, with no AI model.
+
+More: [Run modes](concepts/run-modes.md)
+
+### Repair { #repair }
+
+_Also called: update saved steps, re-record._
+
+A run in which the AI agent works around what changed in your app. If it passes, its steps replace the test's saved ones, and a Strict run checks them. It can be undone.
+
+More: [Repair a test after your app has changed](concepts/run-modes.md#repair)
+
 ### Interactive run (headed) { #interactive-run }
 
 _Also called: headed run, live run._
@@ -202,7 +218,7 @@ More: [What a skill is](concepts/agent-skills.md#what-a-skill-is) and [The three
 
 ### Self-healing { #self-healing }
 
-How Wopee.io keeps tests running when your UI changes: the agent reads the page's accessibility tree at run time and falls back through other locator strategies when one fails. Self-healing never changes a verdict.
+How Wopee.io keeps tests running when your UI changes: the agent reads the page's accessibility tree at run time and falls back through other locator strategies when one fails. It works in Adaptive runs. Self-healing never changes a verdict.
 
 More: [Self-Healing](concepts/self-healing.md)
 
@@ -270,7 +286,9 @@ _Also called: Not run, grey dot._
 
 The test has not run yet. On the **Scenarios** board, such tests wait in the **NOT RUN** group.
 
-More: [Run the tests that are waiting](first-green-test/after-your-first-analysis.md#run-the-rest)
+**Not run** is also the result of a test that needs AI and was therefore not started in the Strict run mode. Its report says why.
+
+More: [Run the tests that are waiting](first-green-test/after-your-first-analysis.md#run-the-rest) and [Not run in Strict](concepts/run-modes.md#not-run)
 
 ### Verdict gate { #verdict-gate }
 

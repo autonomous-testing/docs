@@ -2,7 +2,7 @@
 title: "Troubleshooting: find your symptom"
 description: "Find the Wopee.io message or symptom you see and its fix: first analysis, runs, traces and logs, the GitHub repository, app access, MCP, SDKs, limits."
 type: Reference
-updated: 13 December 2026
+updated: 30 December 2026
 ---
 
 # Troubleshooting: find your symptom
@@ -64,7 +64,8 @@ _Also called: test failed, red test, queue, order, test plan did not run, amber 
 | A green dot with an amber ring, _"Test passed · verdict gate disagreed"_ | [Incomplete and the amber ring](../first-green-test/read-your-first-results.md#incomplete-and-amber) |
 | A red dot, _"Execution stopped"_ | [No result](../first-green-test/read-your-first-results.md#no-result) |
 | A green test that only checked the login page | [Green tests on the login page](../first-green-test/read-your-first-results.md#green-on-the-login-page) |
-| **Run (N)** marks a test _(no steps)_ and skips it | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
+| _"This test needs AI, so it cannot run in Strict"_, or a test shows **Not run** after a run | [Which tests can run in Strict](../concepts/run-modes.md#strict-ready) |
+| A scripted test fails since the app was changed on purpose | [Repair a test after your app has changed](../concepts/run-modes.md#repair) |
 | A passing run turned an intent test into a scripted test | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
 | Running several tests in the legacy view asks you to upgrade | [Ways to start a run](../guides/run-tests.md#ways-to-start) |
 | A test plan runs its tests in the wrong order | [Order and queue](../guides/run-tests.md#order-and-queue) |

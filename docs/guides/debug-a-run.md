@@ -2,7 +2,7 @@
 title: Read a run and debug a failure
 description: "Read a Wopee.io test run: Report, Steps, Playwright report, full log and trace, bug or test problem, and analysing it with an AI assistant, MCP and gh."
 type: How-to
-updated: 13 December 2026
+updated: 30 December 2026
 ---
 
 # Read a run and debug a failure
@@ -34,6 +34,8 @@ In the analysis workspace, click a test. Its panel shows **Steps** (the test's o
 | **Create GitHub issue**  | Files the failure as an issue in the project's linked repository. Shown on a failed run when the project has a linked repository.          |
 
 **Create GitHub issue** asks for a **Title**, optional **Notes** and **Labels**. Wopee.io adds the failing step, expected versus actual, the failing step's screenshot and a link to the run.
+
+A note above the report says when a run was not an ordinary one: a **Strict** or **Hybrid** run, a test Strict did not run, or a repair. Their reports are shorter: one row per saved step, and for a failed step what it means and what to do next. See [Read a Strict or Hybrid report](../concepts/run-modes.md#reports).
 
 Clicking a step opens the older test-case dialog. There, and in the legacy analysis view, the same views are icons at the top: **Test report**, **Playwright report**, **Code** and **Logs**, a ▾ menu for the GitHub Actions run and the trace, and a bug icon for **Create GitHub issue**.
 
@@ -125,6 +127,12 @@ When the report does not settle it, go one level deeper:
 2. Open **Steps** and find the screenshot of that moment. Is the page the one the test expected? Is the value on it wrong, or is the test looking for the wrong thing?
 3. If the page looks right but the test still failed, read the **log** around that step, or open the **trace** and look at the network requests and the console at that action.
 4. Run the test again. A real bug fails the same way. A result that changes from run to run points at test data, timing or the test environment.
+
+### The app changed on purpose { #app-changed }
+
+_Also called: update the test, broken test, outdated steps._
+
+When a scripted test fails because your app was changed on purpose, click **Repair** on its latest run. The AI agent runs the test again, and if it passes, its steps replace the saved ones. You can undo it. See [Repair a test after your app has changed](../concepts/run-modes.md#repair).
 
 ### Mark a tolerated message as not a failure { #not-a-failure }
 
@@ -227,6 +235,7 @@ With the [Wopee.io MCP server](wopee-mcp/index.md) set up, your coding agent can
 ## Related topics
 
 - [Run tests and test plans](run-tests.md)
+- [Run modes: Adaptive, Hybrid and Strict](../concepts/run-modes.md)
 - [Read your first results](../first-green-test/read-your-first-results.md)
 - [Verdict Integrity](../concepts/verdict-integrity.md)
 - [Project context](project-context.md)
