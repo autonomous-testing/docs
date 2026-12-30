@@ -2,7 +2,7 @@
 title: Run tests and test plans
 description: "Start Wopee.io test runs and test plans: which way saves steps, plan order, Run Queue Sequential and Parallel, create-then-edit tests, stopping, schedules."
 type: How-to
-updated: 8 December 2026
+updated: 30 December 2026
 ---
 
 # Run tests and test plans
@@ -15,29 +15,45 @@ Once your tests exist, most of the work is running them: one test after a fix, a
 
 ## What this page covers
 
-This page covers the ways to start a run, test plans, the order and the queue, tests that depend on each other, how to stop runs, the limits on starting runs, and daily runs. To read a finished run and find out why it failed, see [Read a run and debug a failure](debug-a-run.md).
+This page covers the ways to start a run, the run mode, test plans, the order and the queue, tests that depend on each other, how to stop runs, the limits on starting runs, and daily runs. To read a finished run and find out why it failed, see [Read a run and debug a failure](debug-a-run.md).
 
 ## Ways to start a run { #ways-to-start }
 
 _Also called: run a test, run several tests, run all, bulk run, re-run, play button, does this save steps._
 
-A test without steps is an intent-driven test: the agent works out the clicks on every run. Some ways of starting a run save the steps of a passing run, which turns the test into a scripted test. The difference is explained in [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md).
+A test without steps is an intent-driven test: the agent works out the clicks on every run. A passing run saves its steps, which turns the test into a scripted test, unless you switch that off in the run dialog. The difference is explained in [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md).
 
-![The Run test case dialog for a test that already has steps, with the Interactive run (headed) switch and the Cancel and Run buttons](../img/guides/run-tests/run-test-case-dialog.webp){ width="500" height="240" loading="lazy" }
+![The Run test case dialog for a test that already has steps, with the Run mode choice of Adaptive, Hybrid and Strict, the Interactive run (headed) switch and the Cancel and Run buttons](../img/guides/run-tests/run-test-case-dialog.webp){ width="500" height="368" loading="lazy" }
 
 | How you start it                                                                                            | Tests                          | A test without steps                                                                                                               |
 | ----------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | ▶ on a test card that has never run, or **Run** in an open test                                             | One                            | Runs. **Save steps from this run** is on by default: if the run passes, its steps are saved. Switch it off to keep the test intent-driven. |
-| **Scenarios**: tick the tests, click **Run (N)**                                                            | Several                        | Skipped. The dialog marks it _(no steps)_ and says it will be skipped. Run it with ▶ instead.                                       |
+| **Scenarios**: tick the tests, click **Run (N)**                                                            | Several                        | Runs. The dialog marks it _(no steps)_. If the run passes, its steps are saved.                                                    |
 | **Run all** link in an analysis e-mail, confirmed with **Run all** in the *Run all N tests?* dialog         | Every test of the analysis     | Runs. If the run passes, its steps are saved.                                                                                                     |
-| A test plan: **Run now** in the **Test Plans** list, **Run** on the plan's **Settings** tab, or its schedule | Every test in the plan         | Runs. No steps are saved, so the test stays intent-driven.                                                                         |
+| A test plan: **Run now** in the **Test Plans** list, **Run** on the plan's **Settings** tab, or its schedule | Every test in the plan         | Runs. If the run passes, its steps are saved.                                                                                      |
 | The **Assistant**, or your coding agent through the Wopee.io MCP server                                     | One or several                 | Runs. If the run passes, its steps are saved.                                                                                                     |
 
-The ▶ button and **Run** open the **Run test case** dialog. **Save steps from this run** shows only for a test that has no steps yet. **Interactive run (headed)** opens a browser you can watch and take over; switch it off for a headless run.
+The ▶ button and **Run** open the **Run test case** dialog. **Run mode** decides how much AI takes part: see [Choose the run mode](#run-mode). **Save steps from this run** shows for a test that has no steps yet, and for one whose steps must be saved again before it can run in Strict. **Interactive run (headed)** opens a browser you can watch and take over; switch it off for a headless run. It shows only in Adaptive.
+
+To keep a test intent-driven, run it on its own with **Save steps from this run** switched off. The other ways to start a run in Commander have no such switch.
 
 In the legacy analysis view, selecting several tests and running them asks you to upgrade below Premium. Start them from **Scenarios** instead.
 
 To run a test from your coding agent, see [Run tests from your coding agent](../first-green-test/after-your-first-analysis.md#coding-agent).
+
+## Choose the run mode { #run-mode }
+
+_Also called: Strict, Hybrid, Adaptive, run without AI, faster runs._
+
+A test with saved steps can run in three modes:
+
+| Mode | How the saved steps run |
+| --- | --- |
+| **Adaptive** (default) | The AI agent performs them and works around changes in your app. |
+| **Hybrid** | They run as written. AI does only what a step does not have saved, such as answering a visual check. |
+| **Strict** | They run exactly as written, with no AI model. This is the fastest mode. |
+
+Set the mode for the whole project under **More** › **Settings** › **Skills** › **Run Mode**, for one plan on its **Settings** tab, or for one run in the run dialog. A test that needs AI does not run in Strict: the dialog asks you to use another mode, and a scheduled plan shows the test as **Not run**. Which tests that concerns, and how to fix a test after your app has changed: [Run modes](../concepts/run-modes.md).
 
 ## Test plans { #test-plans }
 
@@ -52,6 +68,8 @@ A test plan is a saved list of tests that you run with one click or on a schedul
 **Remove tests.** In the plan's **Scenarios** tab, tick the tests and click **Remove from test plan**. **Show already added** narrows the table to the tests in the plan.
 
 **Run it.** Click **Run now** on the plan's row in the **Test Plans** list, or **Run** on the plan's **Settings** tab. **Run (N)** is hidden inside a plan, because that table lists every test of the project, not only the plan's.
+
+**Choose its run mode.** On the plan's **Settings** tab, pick **Adaptive**, **Hybrid** or **Strict** under **Run Mode**. It applies to every run of the plan. When the plan is set to Strict and some of its tests need AI, a warning there says so.
 
 **Schedule it.** On the plan's **Settings** tab, click the pencil next to **Schedule** (it reads **Schedule: Not scheduled** until you set one). Pick **Every hour**, **Every day**, **Every week**, **Every month** or **Custom** (a cron expression), then click **Save schedule**. The dialog says which time zone it uses. **Remove schedule** in the same dialog stops it.
 
@@ -79,13 +97,15 @@ To move a test to the end of the plan, remove it and add it again.
 
 **Run (N)** in **Scenarios** also makes one queue for the whole selection. When the order matters, use a test plan: it is the only way to fix the order.
 
-**Speed and cost.** Each test is one run in both modes, so the queue mode does not change how a single run is executed or counted. Only the total time differs. A **Sequential** batch takes at least the sum of its runs, plus processing between them: ten five-minute tests take 50 minutes or more. A **Parallel** batch takes about as long as its slowest test, if enough runners are free.
+**Speed and cost.** Each test is one run in both queue settings, so the queue does not change how a single run is executed or counted. Only the total time differs. To make each run shorter, use the [Strict run mode](../concepts/run-modes.md). A **Sequential** batch takes at least the sum of its runs, plus processing between them: ten five-minute tests take 50 minutes or more. A **Parallel** batch takes about as long as its slowest test, if enough runners are free.
 
 ### Stop queue on failure { #stop-queue-on-failure }
 
 With **Stop queue on failure** checked, a test that ends badly stops the rest of its queue: all tests still **Queued** in that batch become **Stopped**, and the batch shows as failed. A test ends badly when its verdict is **Failed** or **Incomplete**, or when the run errors out. Not only **Failed** counts: an **Incomplete** verdict from [Verdict Integrity](../concepts/verdict-integrity.md), a cancelled job or a run that never reported back stop the queue too.
 
 Unchecked, a failed test does not hold up the queue: the next test starts as soon as the failure is recorded.
+
+A test that Strict did not run (**Not run**) does not stop the queue: it says nothing about your app. See [Not run](../concepts/run-modes.md#not-run).
 
 Two exceptions:
 
@@ -222,6 +242,7 @@ Commander does not send an e-mail when a scheduled plan fails. To get the result
 ## Related topics
 
 - [Read a run and debug a failure](debug-a-run.md)
+- [Run modes: Adaptive, Hybrid and Strict](../concepts/run-modes.md)
 - [Customize the project's GitHub Actions workflow](github-actions-workflow.md)
 - [After your first analysis](../first-green-test/after-your-first-analysis.md)
 - [Intent-driven and Scripted Tests](../concepts/intent-and-scripted-tests.md)

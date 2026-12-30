@@ -2,7 +2,7 @@
 title: Read your first results
 description: "Tell a real bug from a test problem or a run with no result: Passed, Failed and Incomplete, the amber ring, what to fix and re-run, why the first board is red."
 type: How-to
-updated: 30 November 2026
+updated: 30 December 2026
 ---
 
 # Read your first results
@@ -98,11 +98,11 @@ Every test shows a coloured dot. Hover it for the label.
 | Steady amber dot             | _Test incomplete_                      | The run did not prove its result, or could not finish. It is not a bug in your app.                                                                                   |
 | Green dot with an amber ring | _Test passed · verdict gate disagreed_ | The agent reported a pass, but an evidence check found that something was not proven. The tooltip names the check, for example _Verdict gate disagreed: fabrication_. |
 | Blinking dot                 | _Queued_ or _Execution running_        | The test is still waiting or running.                                                                                                                                 |
-| Grey dot                     | _Not run_                              | The test has not run yet.                                                                                                                                             |
+| Grey dot                     | _Not run_                              | The test has not run yet, or it needs AI and was [not run in Strict](../concepts/run-modes.md#not-run).                                                                |
 
 The analysis overview counts the same way: **Passed**, **Incomplete**, **Failed**, **Running / queued** and **Not run**. Incomplete is never counted as a pass. Tests started together wait as _Queued_ and run one by one when the project's Run Queue is **Sequential**, the default. See [Run Queue](../concepts/agent-skills.md#run-queue).
 
-**The verdict gate** is a set of evidence checks that runs after every test. It compares the agent's verdict with what the run really recorded: no proof, no pass. The tooltip and the report name a check by a short code. In plain words:
+**The verdict gate** is a set of evidence checks that runs after every test the AI agent performs. It compares the agent's verdict with what the run really recorded: no proof, no pass. The tooltip and the report name a check by a short code. In plain words:
 
 | Code in the tooltip                                        | What the check found                                            |
 | ---------------------------------------------------------- | --------------------------------------------------------------- |

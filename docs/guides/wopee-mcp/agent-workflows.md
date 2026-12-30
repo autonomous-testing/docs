@@ -2,7 +2,7 @@
 title: Let a coding agent drive Wopee.io
 description: "Three end-to-end flows with the Wopee.io MCP server: spec to tests, bug fix to retest, failed tests to GitHub issues. Prompts, tools, checkpoints, costs."
 type: How-to
-updated: 22 December 2026
+updated: 30 December 2026
 ---
 
 # Let a coding agent drive Wopee.io
@@ -72,6 +72,7 @@ When you say "Run them", the agent calls:
 **Checkpoint: read the verdicts.** A new test that fails can be a bug in the app or a problem in the test. See [Read your first results](../../first-green-test/read-your-first-results.md).
 
 - **No need to generate steps first.** A test case without steps runs from its description, and a `PASSED` run saves the steps the agent took.
+- **Faster reruns.** Ask for "in Strict" to run saved steps with no AI model. A test that needs AI comes back as `NOT_RUN` with the reason. See [Run modes](../../concepts/run-modes.md).
 - **Adding to an existing suite?** The agent creates no suite, writes no app context and does not use `USER_STORIES_WITH_TEST_CASES`, which rebuilds every story of the suite. It finds the suite with `wopee_fetch_analysis_suites` and adds test cases with `wopee_generate_artifact` (`TEST_CASES`, `selectedUserStories`, `instructions`).
 
 ## 2. From a bug fix to a retest { #bug-fix-to-retest }

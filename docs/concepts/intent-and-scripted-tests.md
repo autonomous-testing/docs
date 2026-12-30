@@ -1,7 +1,7 @@
 ---
 title: Intent-driven and Scripted Tests
 description: "Intent-driven tests (description only) and scripted tests (saved steps) in Wopee.io: how each runs, when to use which and how to switch."
-updated: 8 December 2026
+updated: 30 December 2026
 type: Concept
 ---
 
@@ -30,7 +30,7 @@ Commander has no "intent" or "scripted" switch. The difference is whether the te
 | What it contains | A name and a description, no steps | A name, a description and saved steps |
 | How you recognise it | The steps panel shows **No steps yet**; the scenario card shows no step count | The scenario card shows the step count after the status, for example `Passed · 6 steps` |
 | What the agent does | Reads the name and description, plans, and finds every element on the live page | Follows the saved steps in order, starting from each step's recorded locator |
-| Run dialog | Shows *This test doesn't have detailed steps yet. It will be executed by an AI agent that interprets the description and performs the test autonomously.*, the **Save steps from this run** switch and the **Interactive run (headed)** switch | Shows *Run this test case with the AI agent.* and the **Interactive run (headed)** switch |
+| Run dialog | Shows *This test doesn't have detailed steps yet. It will be executed by an AI agent that interprets the description and performs the test autonomously.*, the **Save steps from this run** switch and the **Interactive run (headed)** switch | Shows *Run this test case now.*, the **Run mode** choice and, in Adaptive, the **Interactive run (headed)** switch |
 
 ## How each one runs
 
@@ -49,7 +49,7 @@ An intent test must still prove its result. If the agent tries to finish after i
 
 ### Scripted test
 
-The agent is told to follow the saved steps strictly and in order. The description still goes along as background.
+How the steps run depends on the [run mode](run-modes.md). In **Adaptive**, the default, the agent is told to follow the saved steps in order, and the description goes along as background. In **Strict**, the steps run exactly as written with no AI model, and in **Hybrid**, AI does only what a step does not have saved. The rest of this section describes Adaptive.
 
 - Saved steps keep the locator that worked on the recorded run. The agent tries it first.
 - If the recorded locator no longer matches, the fallback described in [Self-Healing](self-healing.md) applies, and the repair is listed under **Locator recoveries** in the report. A heal may change how the element is found, but never which element: a step recorded on **Finish** is never moved to **Continue**.
@@ -60,13 +60,13 @@ Integrity checks also confirm that every saved step and every saved assertion ac
 
 !!! note "Scripted is not the same as no AI"
 
-    A scripted test is still run by the AI agent; it follows the saved steps instead of planning its own. For the Playwright code Wopee.io can generate from a run, see [Tools & Assertions](tools-and-assertions.md).
+    In Adaptive, a scripted test is still run by the AI agent; it follows the saved steps instead of planning its own. To run it with no AI, use [Strict](run-modes.md). For the Playwright code Wopee.io can generate from a run, see [Tools & Assertions](tools-and-assertions.md).
 
 ## Pros and cons
 
 | | Intent-driven | Scripted |
 | --- | --- | --- |
-| UI changes (renamed button, new layout) | Adapts | Heals the locator, or fails the step and reports it |
+| UI changes (renamed button, new layout) | Adapts | In Adaptive, heals the locator, or fails the step and reports it. In Strict and Hybrid, fails the step; [Repair](run-modes.md#repair) updates the steps |
 | Same path every run | No, the route can differ between runs | Yes |
 | Values checked during the recorded run | Read fresh each run | A value checked as a literal is saved as that literal, and the replay fails when it changes. A change checked against a starting value (the balance decreased by the amount withdrawn, one more row than before) is saved as a relative check and replays |
 | Writing effort | A few lines of text | Recorded from a passing run or generated, then maintained |
@@ -158,17 +158,13 @@ A variable that does not exist is not filled in.
 3. To keep the test intent-driven, switch **Save steps from this run** off. It is on by default and turns back on every time the dialog opens.
 4. **Interactive run (headed)** is on when you run from the scenario card and off when you run from inside the test-case dialog. Switch it off for a headless run. *Opens a visible browser you can watch live. Send instructions mid-test or take over the browser. Off: headless run.*
 
-!!! warning "Runs that save steps or skip intent tests"
+!!! warning "Runs that save steps without asking"
 
     - The **Run all** link in an analysis e-mail opens a **Run all N tests?** confirmation with no switch. It saves steps for every test that has none, so a test that passes in that run becomes scripted. To keep it intent-driven, delete its steps afterwards (see [Switch a scripted test back to intent](#switch-a-scripted-test-back-to-intent)).
-    - A bulk run from the **Scenarios** tab skips tests without steps: the dialog marks them **(no steps)** and says they will be skipped.
+    - A bulk run from the **Scenarios** tab and every run of a **Test Plan**, by hand or on its schedule, save steps too for every test that has none, when the run passes.
     - Runs started from the **Assistant** or through the [MCP server](../guides/wopee-mcp/index.md) save steps for every test that has none, when the run passes. Through MCP, the agent can keep a test intent-driven by setting `stepsGenerationRequested: false` on it.
 
-!!! tip "Run intent tests repeatedly or on a schedule"
-
-    Put them in a **Test Plan**. A plan's run starts without a Save steps choice and saves no steps, so the tests stay intent-driven.
-
-The [project context](../guides/project-context.md) shapes how tests are written. It cannot stop steps from being saved. Switch **Save steps from this run** off, or run the tests from a Test Plan.
+The [project context](../guides/project-context.md) shapes how tests are written. It cannot stop steps from being saved. To keep a test intent-driven, run it on its own with **Save steps from this run** switched off.
 
 ---
 
@@ -222,11 +218,13 @@ When you generate scenarios again, keep **Keep existing scenarios** on. With it 
 | Tests that share one record | One test's data breaks another | Each test creates its own data with a unique suffix |
 | Leaving **Save steps from this run** on by habit | The test turns scripted after its first pass | Switch it off for tests that should stay intent-driven |
 | Saving steps from a run that checked a changing value as a literal | Replays fail on the value saved from the recorded run | State the expectation relative to a starting value, or keep the test intent-driven |
+| Repairing a test although the app should not have changed | The defect becomes the expected result | [Repair](run-modes.md#repair) only after a change you wanted; otherwise report the defect |
 | Editing a scripted test's description only | The old steps still run | Delete the steps, then generate them again or keep the test intent-driven |
 | Repeating shared rules in every test | Contradictions between tests and slower runs | Put shared rules in the [project context](../guides/project-context.md) once |
 
 ## Related topics
 
+- [Run modes: Adaptive, Hybrid and Strict](run-modes.md)
 - [Project Context](../guides/project-context.md)
 - [Verdict Integrity](verdict-integrity.md)
 - [Self-Healing](self-healing.md)

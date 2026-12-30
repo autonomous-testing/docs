@@ -2,7 +2,7 @@
 title: Verdict Integrity
 description: "How Wopee.io checks that an AI agent's Passed verdict rests on evidence the run observed: Passed, Failed and Incomplete, and the Report only and Enforce modes."
 type: Concept
-updated: 9 December 2026
+updated: 30 December 2026
 ---
 
 # Verdict Integrity
@@ -27,6 +27,8 @@ The idea behind verdict integrity, the three verdicts, the two project modes, wh
 ## How it works
 
 After every agent test run, Wopee.io compares the agent's claim with the record of the run: which steps really happened, which assertions really ran, which inputs really reached the page, and which values in the report were actually recorded. When the record does not support the claim, an **integrity check** flags the run and states why.
+
+Runs in the [Strict and Hybrid run modes](run-modes.md) are not part of this, whatever the project setting is. No agent draws a conclusion there: the verdict is what the saved steps themselves returned, so there is no claim to check.
 
 <figure markdown="span">
   [![Flow diagram: an agent run that claims Passed goes through integrity checks. If the evidence supports it, the run stays Passed. If evidence is missing, the pass is flagged: in Report only it stays Passed with an amber ring and a Verdict Integrity section in the report; in Enforce it becomes Incomplete, or Failed if one of the run's own assertions failed.](../img/concepts/verdict-integrity/verdict-flow.svg#only-light){ width="720" height="500" }](../img/concepts/verdict-integrity/verdict-flow.svg)
@@ -58,6 +60,8 @@ The set of integrity checks is improved continuously, so new runs may be judged 
 | **Incomplete** | Amber | The run did not establish the result it claimed, or could not finish. It is not a defect in your app.           |
 
 Incomplete also covers runs that could not finish, for example when the test browser was lost mid-run; the report then lists the cause apart from app issues (see [Test-environment problems](#test-environment-problems-are-listed-apart)). In totals, pass rates and filters, Incomplete is counted with the failures, so it never raises a pass rate.
+
+A fourth result, **Not run**, belongs to the [Strict run mode](run-modes.md#not-run): the test needs AI, so it was not started. It is neither a pass nor a failure.
 
 In Report only mode, a pass the integrity checks dispute stays **Passed** and carries an amber ring. See below.
 

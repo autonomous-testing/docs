@@ -2,7 +2,7 @@
 title: Self-Healing
 description: "How Wopee.io self-healing works: accessibility-first locators with automatic fallback, a self-troubleshooting sub-agent, and per-project agent skills."
 type: Concept
-updated: 8 December 2026
+updated: 30 December 2026
 ---
 
 # Self-Healing (Wopee.io)
@@ -12,6 +12,10 @@ Self-healing is how Wopee.io keeps tests running when your UI changes. Instead o
 ## What this page covers
 
 The mechanisms behind self-healing: how the agent locates elements, what happens when a step fails, and how the agent gets better at your app over time. For the full list of interaction tools and assertions, see [Tools & Assertions](tools-and-assertions.md).
+
+!!! note "Self-healing is part of Adaptive runs"
+
+    In the [Strict and Hybrid run modes](run-modes.md), saved steps run exactly as written: a saved locator that no longer matches fails the step instead of being healed. When your app has changed on purpose, [Repair](run-modes.md#repair) lets the agent heal the test once and saves the new steps.
 
 ---
 
@@ -85,6 +89,7 @@ Verdicts are guarded in the other direction too: a pass must rest on evidence th
 
 ## Related topics
 
+- [Run modes: Adaptive, Hybrid and Strict](run-modes.md)
 - [Agent Skills and Run Queue](agent-skills.md)
 - [Tools & Assertions](tools-and-assertions.md)
 - [Verdict Integrity](verdict-integrity.md)
