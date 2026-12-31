@@ -24,7 +24,7 @@ The free plan has no end date. Commander calls it **Free**; accounts from before
 | Steps                      | 50 every 5 hours                                                                        |
 | A run is refused below     | 5 steps left                                                                            |
 | Open projects              | 2, demo projects not counted                                                            |
-| First analysis             | Free, and free again after one that failed (twice at most)                              |
+| First analysis             | Free, and free again after one that failed                                              |
 | Several tests in one start | Yes, on every plan                                                                       |
 
 ## What a step is { #what-a-step-is }
@@ -53,7 +53,7 @@ _Also called: free crawl, first analysis free, why did the second analysis use m
 
 Your first analysis does not count against your steps, and neither do the tests it starts on its own. It does not matter how you start it: Commander starts it when you create a project with **Explore the app and generate tests** on, or you start it later from the **Analysis** tab or from your coding agent. The free analysis holds once per account:
 
-- **You get it back when the analysis failed**, for example because it couldn't reach your app, stopped at a login or ended without a report. Fix the cause and click **Re-run crawl**: the crawl and the tests it starts are free again. This works twice at most.
+- **You get it back when the analysis failed**, for example because it couldn't reach your app, stopped at a login or ended without a report. Fix the cause and click **Re-run crawl**: the crawl and the tests it starts are free again. There is no limit on how often.
 - It stays used when you stopped the analysis yourself.
 - **An analysis of a demo app doesn't use it.** A demo's analysis is always free on the free plan, and the first analysis of your own app is still free afterwards.
 - If the analysis could not start at all, you keep it.

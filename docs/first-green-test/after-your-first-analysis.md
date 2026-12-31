@@ -43,7 +43,7 @@ There are three ways to "run it again". They cost very different amounts of step
 
 **Re-run the tests you have first.** It is the cheapest option, and it is the right one after most fixes: a test that stopped at the sign-in page signs in once the [test account](test-behind-a-login.md#add-a-test-account) is set. Start a new analysis only when you need tests that do not exist yet.
 
-Only your very first analysis is free, once per account. When it failed, for example at a login or an unreachable URL, you get it back, twice at most: **Re-run crawl** is then free. An analysis of a demo app doesn't use it. See [Only the first analysis is free](../get-started/plans-and-limits.md#first-analysis-is-free).
+Only your very first analysis is free, once per account. When it failed, for example at a login or an unreachable URL, you get it back: **Re-run crawl** is then free. An analysis of a demo app doesn't use it. See [Only the first analysis is free](../get-started/plans-and-limits.md#first-analysis-is-free).
 
 ## Run them every day: a test plan { #daily-test-plan }
 

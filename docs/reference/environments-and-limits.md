@@ -63,7 +63,7 @@ Source: [Paid plans](../get-started/plans-and-limits.md#paid-plans).
 | Window the steps count in | 5 hours, fixed, not rolling | [The 5-hour window](../get-started/plans-and-limits.md#five-hour-window) |
 | A run is refused below | Steps left: Free 5, Starter 10, Basic 50, Premium 100 | [The free plan never expires](../get-started/plans-and-limits.md#free-plan) |
 | Steps of a typical test run | 5 to 10 | [What a step is](../get-started/plans-and-limits.md#what-a-step-is) |
-| Free analysis | The first one, once per account; given back when it failed, twice at most | [Only the first analysis is free](../get-started/plans-and-limits.md#first-analysis-is-free) |
+| Free analysis | The first one, once per account; given back whenever it failed | [Only the first analysis is free](../get-started/plans-and-limits.md#first-analysis-is-free) |
 | Demo projects | Not counted towards open projects, never locked | [Two open projects](../get-started/plans-and-limits.md#two-projects) |
 | Free plan duration | No end date | [The free plan never expires](../get-started/plans-and-limits.md#free-plan) |
 
