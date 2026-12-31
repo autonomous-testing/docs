@@ -51,7 +51,7 @@ During some promotions a **usage boost** raises the limit for a few days. The to
 
 _Also called: free crawl, first analysis free, why did the second analysis use my steps._
 
-Your first analysis does not count against your steps, and neither do the tests it starts on its own. It does not matter how you start it: Commander starts it when you create a project with **Explore the app and generate tests** on, or you start it later from the **Analysis** tab or from your coding agent. The free analysis holds once per account:
+Your first analysis does not count against your steps, and neither do the tests it starts on its own. It does not matter how you start it: Commander starts it when you create a project with **Explore the app and generate tests** on, or you start it later from the **Analysis** tab or from your coding agent. The free analysis is good for one analysis that works, per account:
 
 - **You get it back when the analysis failed**, for example because it couldn't reach your app, stopped at a login or ended without a report. Fix the cause and click **Re-run crawl**: the crawl and the tests it starts are free again. There is no limit on how often.
 - It stays used when you stopped the analysis yourself.
