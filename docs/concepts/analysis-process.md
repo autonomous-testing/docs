@@ -72,7 +72,7 @@ The workspace has no form before the crawl. The agent starts at the project URL 
 - **Put lasting rules in the [project context](../guides/project-context.md)**: how to sign in, cookie banners, areas to stay out of. The agent reads it on every crawl and run.
 
 !!! note "Free plan"
-    On the free plan, a crawl uses the testing agent's steps. Only your first analysis is free. See the note at the top of [Troubleshooting: Commander](../troubleshooting/commander.md).
+    On the free plan, a crawl uses the testing agent's steps. Only your first analysis is free, or its re-run when it failed. See the note at the top of [Troubleshooting: Commander](../troubleshooting/commander.md).
 
 ### Watch and steer the live agent { #workspace-live }
 
