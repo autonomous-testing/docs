@@ -44,7 +44,7 @@ You land on the **Projects** page. Every app you test lives here as one project.
 
 !!! tip "Your app needs a login?"
 
-    Give the agent a test account: open **More** › **Settings** › **Environment Variables** and add `TESTING_USERNAME` and `TESTING_PASSWORD`. The agent signs in with them, and your tests use them as `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`. The first Analysis starts without them, so if it stopped at your login, add the account and re-run the tests it generated before you start a new Analysis: on the free plan only your first Analysis is free of the step limit, and an Analysis uses more steps than a test run. See [Test an app behind a login](https://docs.wopee.io/first-green-test/test-behind-a-login/).
+    Give the agent a test account: open **More** › **Settings** › **Environment Variables** and add `TESTING_USERNAME` and `TESTING_PASSWORD`. The agent signs in with them, and your tests use them as `${TESTING_USERNAME}` and `${TESTING_PASSWORD}`. The first Analysis starts without them, so if it stopped at your login, add the account and click **Re-run crawl**: on the free plan you get the free Analysis back when it stopped at a login, twice at most. See [Test an app behind a login](https://docs.wopee.io/first-green-test/test-behind-a-login/).
 
 ## 3. Get access to the project repository { #repository-access }
 
