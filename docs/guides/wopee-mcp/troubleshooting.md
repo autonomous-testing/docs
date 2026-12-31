@@ -128,7 +128,7 @@ This is the plan's usage limit, not a test failure or an outage. Do not retry be
 
 The numbers and the time are your own. Trying again does not help before the time in `Session resets at`. Older versions end with `Suggest the user try again`, which does not help either.
 
-- **Only the first analysis is free.** On the free plan, the first analysis of your account does not count toward the limit, in Commander or through `wopee_dispatch_analysis`. Every later one does. See [Only the first analysis is free](../../get-started/plans-and-limits.md#first-analysis-is-free).
+- **Only the first analysis is free.** On the free plan, the first analysis of your account does not count toward the limit, in Commander or through `wopee_dispatch_analysis`. Every later one does, unless the first one failed: you then get it back, twice at most. See [Only the first analysis is free](../../get-started/plans-and-limits.md#first-analysis-is-free).
 - **Run one test at a time** and ask your agent not to start analyses or regenerate tests unless you ask.
 - **Wait for the reset**, or upgrade in Commander.
 

@@ -42,7 +42,7 @@ A red test that names one of these is a **real bug**, found the way it would be 
 
 The Banking demo shows the same seed data to every visitor: transactions from 2019, payment instructions from 2020, cards valid until 2020 or 2021. A test that checks this data against today's date fails, for example "the last 40 days list only recent payments" or "an expired card is not shown as Active".
 
-This is a **test problem**, not a bug in the demo and not in your app. To stop the generator from writing such checks, add a line to the **By design (not a bug)** section of the [project context](../guides/project-context.md#optional-sections), for example: _"This is a static demo. Dates, card validity and statuses are frozen seed data and are not defects. Do not check them against today's date."_ Then fix or delete the date checks in the red tests and re-run them. Tests from a later analysis follow the line too, but a new analysis uses your steps.
+This is a **test problem**, not a bug in the demo and not in your app. To stop the generator from writing such checks, add a line to the **By design (not a bug)** section of the [project context](../guides/project-context.md#optional-sections), for example: _"This is a static demo. Dates, card validity and statuses are frozen seed data and are not defects. Do not check them against today's date."_ Then fix or delete the date checks in the red tests and re-run them. Tests from a later analysis follow the line too. On the free plan, a new analysis of a demo app uses no steps.
 
 ### E-shop demo: a check the shop never promised { #eshop }
 
@@ -56,7 +56,7 @@ _Also called: demo used my free analysis, does a demo take a project, project li
 
 A demo is a full project, with one difference on the free plan:
 
-- **It uses your free first analysis.** Only the first analysis on your account is free. If it was the demo's, the first analysis of your own app counts against the 50 steps.
+- **Its analysis is free and leaves your free first analysis alone.** The first analysis of your own app is still free afterwards. Tests you start yourself on a demo count against the 50 steps.
 - **It does not take one of your 2 open projects.** A demo is never locked and does not count towards the limit.
 
 Details: [Plans and limits](plans-and-limits.md). If you have not created a project yet and you have a staging URL, start with your own app.
@@ -73,7 +73,7 @@ _Also called: test my own app, replace the demo, next step after the demo._
 
 !!! tip "Set the account before or after the first exploration"
 
-    The first analysis starts as soon as you create the project, before you can add a test account, so it may only see your sign-in page. That is usually fine: add the [test account](../first-green-test/test-behind-a-login.md#add-a-test-account) afterwards and re-run the tests it wrote. You can also open **Advanced settings** in the **NEW PROJECT** dialog, switch off **Explore the app and generate tests**, add the account and the [project context](../guides/project-context.md) first, then click **Create tests with AI** on the **Analysis** tab. On the free plan that exploration counts against your 50 steps: only the analysis the **NEW PROJECT** dialog starts is free.
+    The first analysis starts as soon as you create the project, before you can add a test account, so it may only see your sign-in page. That is usually fine: add the [test account](../first-green-test/test-behind-a-login.md#add-a-test-account) afterwards and re-run the tests it wrote. You can also open **Advanced settings** in the **NEW PROJECT** dialog, switch off **Explore the app and generate tests**, add the account and the [project context](../guides/project-context.md) first, then click **Create tests with AI** on the **Analysis** tab. If it is the first analysis of your own app, that exploration is free too.
 
 ## Related topics
 

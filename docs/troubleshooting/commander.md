@@ -11,7 +11,7 @@ Find the message Commander shows, then apply the fix. Each heading is the messag
 
 !!! note "Retries count on the free plan"
 
-    The free plan gives the testing agent 50 steps every 5 hours, counted across your projects. A run is refused when fewer than 5 steps are left. Your first analysis does not count, once per account, even when it ends early. Every later analysis, **Re-run crawl** and test run counts. So after a fix, re-run the tests you already have first, and start a new analysis only when you need new tests.
+    The free plan gives the testing agent 50 steps every 5 hours, counted across your projects. A run is refused when fewer than 5 steps are left. Your first analysis does not count, once per account. When it failed, you get it back, twice at most, and **Re-run crawl** says that it is free. Every other analysis, **Re-run crawl** and test run counts. So after a fix, re-run the tests you already have first, and start a new analysis only when you need new tests.
 
 ## Enter a full URL, for example https://example.com { #enter-a-full-url }
 

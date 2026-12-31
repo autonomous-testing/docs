@@ -46,7 +46,7 @@ No warning does not prove the agent gets in. The check counts any redirect as an
 The warning does not block you: **Create project and generate tests** still creates the project and starts the analysis.
 
 - **Go ahead** when the check from outside shows your app, for example an app that takes more than 3 seconds to answer the first request after a cold start.
-- **Fix the URL first** when the check from outside fails too. The agent cannot get further than your check did, and on the free plan a failed first analysis still uses up the free first analysis.
+- **Fix the URL first** when the check from outside fails too. The agent cannot get further than your check did. On the free plan, a first analysis that couldn't reach your app, or stopped at a login, gives the free analysis back (twice at most).
 - **Not sure yet?** Open **Advanced settings** and turn off **Explore the app and generate tests**; the button changes to **Create project**. When the URL opens from outside, start with **New analysis**.
 
 If the agent cannot open the URL, the analysis stops with **Crawling failed** › **Starting URL unreachable.** "The agent could not open the app's starting address." The callout shows the URL and the browser's error, for example `http://localhost:3000/ — net::ERR_CONNECTION_REFUSED` or `net::ERR_NAME_NOT_RESOLVED`. Fix the cause below, [update the project URL](expose-local-app.md#when-the-url-changes-update-the-project) if it changed, and click **Re-run crawl**.

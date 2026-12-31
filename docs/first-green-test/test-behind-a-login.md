@@ -51,7 +51,7 @@ Start a **new analysis** when you want tests for the pages behind the login. The
 
 !!! warning "A new analysis uses free-plan steps"
 
-    On the free plan, the testing agent has 50 steps every 5 hours, counted across your projects. Every action the agent takes in the browser counts as one step, and a new run is refused when fewer than 5 steps are left. Only your very first analysis is free, together with the tests it runs. It stays used even when it stopped at a login, and an analysis of a demo app uses it too. A new analysis explores the whole app again, so its exploration and the tests it runs all count against the 50 steps.
+    On the free plan, the testing agent has 50 steps every 5 hours, counted across your projects. Every action the agent takes in the browser counts as one step, and a new run is refused when fewer than 5 steps are left. Only your very first analysis is free, together with the tests it runs. When it stopped at a login, you get it back, twice at most, so add the test account and click **Re-run crawl**: that is free. Any other new analysis explores the whole app again, so its exploration and the tests it runs all count against the 50 steps.
 
 ## Which account to use { #which-account }
 

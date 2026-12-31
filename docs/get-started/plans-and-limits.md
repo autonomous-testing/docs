@@ -24,7 +24,7 @@ The free plan has no end date. Commander calls it **Free**; accounts from before
 | Steps                      | 50 every 5 hours                                                                        |
 | A run is refused below     | 5 steps left                                                                            |
 | Open projects              | 2, demo projects not counted                                                            |
-| First analysis             | Free, once per account                                                                  |
+| First analysis             | Free, and free again after one that failed (twice at most)                              |
 | Several tests in one start | Yes, on every plan                                                                       |
 
 ## What a step is { #what-a-step-is }
@@ -53,11 +53,12 @@ _Also called: free crawl, first analysis free, why did the second analysis use m
 
 Your first analysis does not count against your steps, and neither do the tests it starts on its own. It does not matter how you start it: Commander starts it when you create a project with **Explore the app and generate tests** on, or you start it later from the **Analysis** tab or from your coding agent. The free analysis holds once per account:
 
-- It stays used when the analysis stopped early, for example at a login or an unreachable URL.
-- **An analysis of a demo app uses it too.** If you try a demo first, the first analysis of your own app counts against the 50 steps.
+- **You get it back when the analysis failed**, for example because it couldn't reach your app, stopped at a login or ended without a report. Fix the cause and click **Re-run crawl**: the crawl and the tests it starts are free again. This works twice at most.
+- It stays used when you stopped the analysis yourself.
+- **An analysis of a demo app doesn't use it.** A demo's analysis is always free on the free plan, and the first analysis of your own app is still free afterwards.
 - If the analysis could not start at all, you keep it.
 
-Every later analysis, every **Re-run crawl** and every test you start yourself counts. After a fix, re-run the tests you already have before you start a new analysis: see [Re-run a test or start a new analysis?](../first-green-test/after-your-first-analysis.md#rerun-or-new-analysis)
+While you have it, the step meter in Commander shows **Free analysis**, and **Re-run crawl** says that it is free. Every other analysis, every other **Re-run crawl** and every test you start yourself counts. After a fix, re-run the tests you already have before you start a new analysis: see [Re-run a test or start a new analysis?](../first-green-test/after-your-first-analysis.md#rerun-or-new-analysis)
 
 ## Two open projects { #two-projects }
 
@@ -83,7 +84,7 @@ Every plan can start several tests in one go, with **Run (N)** in **Scenarios** 
 
 ## Get the most out of the free plan { #free-plan-tips }
 
-1. **Make the first analysis count.** Use your own app, not a demo, and set the [test account](../first-green-test/test-behind-a-login.md#add-a-test-account) right after you create the project, so the tests it writes can sign in when you re-run them. Make sure the URL [opens from outside your network](../guides/test-localhost.md#check-from-outside).
+1. **Make the first analysis count.** Set the [test account](../first-green-test/test-behind-a-login.md#add-a-test-account) right after you create the project, so the tests it writes can sign in when you re-run them. Make sure the URL [opens from outside your network](../guides/test-localhost.md#check-from-outside).
 2. **Re-run, don't re-explore.** A re-run of a test costs its own steps; a new analysis costs an exploration plus up to 4 test runs.
 3. **Pick a few tests for a daily plan.** A daily plan of 3 short tests (about 15 to 30 steps) fits the free plan with room left for your own runs.
 4. **Run one test at a time when you are close to the limit**, and wait for the window to reset rather than starting an analysis you cannot finish.
